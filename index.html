@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العين للبصريات</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560}
+@media(prefers-color-scheme:dark){:root{--bg:#1D2218;--ol:#C4DDA4;--ink:#F1F4E8;--card:#272E21;--line:#3A4430;--mut:#A3AD97}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 'Aref Ruqaa',serif;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:calc(28px + env(safe-area-inset-top)) 20px 18px;background:var(--pis);color:#23291C;border-radius:0 0 28px 28px}
+h1{margin:0;font-size:38px;line-height:1.2}header p{margin:6px 0 0;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:6px 16px;border-radius:99px}
+.chips button.on{background:var(--ol);color:var(--bg);border-color:var(--ol)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto}}
+.p{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-align:right;color:inherit;font:inherit;padding:0;cursor:pointer}
+.p img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
+.p div{padding:8px 12px 12px}.p b{display:block;font-size:16px}.p span{color:var(--ol)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+dialog{width:min(440px,94vw);border:0;border-radius:24px;padding:20px;background:var(--bg);color:var(--ink);font:inherit}
+dialog::backdrop{background:#0008}
+label{display:block;margin:12px 0 4px;font-size:15px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=tel]{direction:ltr;text-align:right}
+.file{display:block;border:2px dashed var(--ol);border-radius:14px;padding:14px;text-align:center;color:var(--ol);cursor:pointer;margin:0}
+.file img{max-width:100%;max-height:160px;border-radius:10px;display:block;margin:8px auto 0}
+.go{width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;background:var(--pis);color:#23291C;font:inherit;font-size:18px}
+.go:disabled{opacity:.6}.x{background:none;border:0;color:var(--mut);font:inherit;float:left;font-size:22px}
+#msg{margin-top:10px;min-height:1.6em;color:var(--ol)}#msg.err{color:#B3261E}
+</style></head><body>
+<header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<div class="chips" id="chips"></div><main class="grid" id="grid"></main>
+<dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
+<div id="sum"></div>
+<label>الاسم</label><input id="nm" autocomplete="name">
+<label>رقم الهاتف</label><input id="ph" type="tel" autocomplete="tel">
+<label>صورة فحص البصر</label>
+<label class="file"><span id="ft">اضغط لاختيار صورة الفحص</span><img id="fp" hidden><input id="fi" type="file" accept="image/*" hidden></label>
+<label>ملاحظات (اختياري)</label><textarea id="nt" rows="2"></textarea>
+<button class="go" id="go">إرسال الطلب</button><div id="msg"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
+let cats=[],prods=[],cat='all',cur=null,file=null;
+async function load(){
+ const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
+ cats=a.data||[];prods=b.data||[];
+ if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
+function draw(){
+ $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
+ const l=prods.filter(p=>cat=='all'||p.category_id==cat);
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span></div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw()}
+ const p=e.target.closest('[data-p]');if(p){cur=prods.find(x=>x.id==p.dataset.p);
+  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span>`;
+  file=null;$('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';$('msg').textContent='';$('go').disabled=false;$('go').textContent='إرسال الطلب';dlg.showModal()}});
+$('fi').onchange=e=>{file=e.target.files[0];if(file){$('fp').src=URL.createObjectURL(file);$('fp').hidden=false;$('ft').textContent='تم اختيار الصورة، اضغط للتغيير'}};
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.85)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
+function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
+$('go').onclick=async()=>{
+ const n=$('nm').value.trim(),ph=$('ph').value.trim();
+ if(!n||ph.length<7||!file)return say('اكتب اسمك ورقم هاتفك واختر صورة الفحص',1);
+ $('go').disabled=true;say('جارٍ الإرسال...');
+ const blob=await shrink(file),path=crypto.randomUUID()+'.jpg';
+ const u=await db.storage.from('prescriptions').upload(path,blob,{contentType:blob.type||'image/jpeg'});
+ if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}
+ const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,notes:$('nt').value.trim()||null,rx_path:path});
+ if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
+ say('وصلنا طلبك، سنتصل بك قريباً. شكراً لك');$('go').textContent='تم الإرسال'};
+load();
+</script></body></html>
