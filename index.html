@@ -6,8 +6,9 @@
 :root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560;--warn:#EEF4E2}
 @media(prefers-color-scheme:dark){:root{--bg:#1D2218;--ol:#C4DDA4;--ink:#F1F4E8;--card:#272E21;--line:#3A4430;--mut:#A3AD97;--warn:#2F3926}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 'Aref Ruqaa',serif;padding-bottom:env(safe-area-inset-bottom)}
-header{padding:calc(28px + env(safe-area-inset-top)) 20px 18px;background:var(--pis);color:#23291C;border-radius:0 0 28px 28px}
-h1{margin:0;font-size:38px;line-height:1.2}header p{margin:6px 0 0;font-size:16px}
+header{position:relative;height:clamp(250px,62vw,440px);background:#2b3320 url(hero.jpg) 30% 20%/cover;border-radius:0 0 28px 28px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 20px}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,24,12,.88),rgba(18,24,12,.35) 45%,rgba(18,24,12,0) 75%)}
+h1,header p{position:relative;text-shadow:0 2px 8px #0008}h1{margin:0;font-size:38px;line-height:1.2}header p{margin:6px 0 0;font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px}
 .chips button,.opt{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:6px 16px;border-radius:99px;cursor:pointer}
 .chips button.on,.opt.on{background:var(--ol);color:var(--bg);border-color:var(--ol)}
@@ -34,9 +35,17 @@ input[type=tel]{direction:ltr;text-align:right}
 .file img{max-width:100%;max-height:160px;border-radius:10px;display:block;margin:8px auto 0}
 .go{width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;background:var(--pis);color:#23291C;font:inherit;font-size:18px}
 .go:disabled{opacity:.6}.x{background:none;border:0;color:var(--mut);font:inherit;float:left;font-size:26px;line-height:1}
+section.about{max-width:640px;margin:auto;padding:16px 20px 0;font-size:16px}section.about p{margin:0}
+.cta{display:flex;gap:10px;max-width:640px;margin:auto;padding:12px 16px 0}
+.cta a,.cta button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:11px 8px;font:inherit;font-size:17px;cursor:pointer}
+.wa{background:#25D366;color:#0b2e13}.bk{background:var(--ol);color:var(--bg)}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:0 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:var(--ol)}
+.bknote{background:#FDECEA;border:2px solid #D93025;color:#C5221F;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px}
+@media(prefers-color-scheme:dark){.bknote{background:#3A1E1C;border-color:#FF8A80;color:#FF9C94}}
 #msg{margin-top:10px;min-height:1.6em;color:var(--ol)}#msg.err{color:#B3261E}
 </style></head><body>
 <header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
 <div class="chips" id="chips"></div><main class="grid" id="grid"></main>
 <dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
 <img id="gm" alt=""><div id="gt"></div>
@@ -53,6 +62,16 @@ input[type=tel]{direction:ltr;text-align:right}
 <div id="lcw" hidden><label>حدد اللون</label><div class="opts" id="lco"></div></div></div>
 <label>ملاحظات (اختياري)</label><textarea id="nt" rows="2"></textarea>
 <button class="go" id="go">إرسال الطلب</button><div id="msg"></div></dialog>
+<footer>📍 السماوة، شارع باتا، مقابل ميثم للستلايت<br>📞 <a href="tel:07864642409" style="direction:ltr;display:inline-block">07864642409</a></footer>
+<dialog id="bkd"><button class="x" onclick="bkd.close()" aria-label="إغلاق">×</button>
+<h3 style="margin-top:0">حجز موعد فحص</h3>
+<div class="bknote"><b>ملاحظة:</b> الحجز يكون قبل يوم المراجعة.</div>
+<label>الاسم</label><input id="bn" autocomplete="name">
+<label>العمر</label><input id="ba" type="number" inputmode="numeric" min="1" max="120">
+<label>رقم الهاتف</label><input id="bp" type="tel" autocomplete="tel">
+<label>حدد يوم المراجعة</label><input id="bd" type="date">
+<label>ملاحظات (اختياري)</label><textarea id="bt" rows="2"></textarea>
+<button class="go" id="bkgo">تأكيد الحجز</button><div id="bmsg" style="margin-top:10px;min-height:1.6em;color:var(--ol)"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
@@ -109,5 +128,14 @@ $('go').onclick=async()=>{
  const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:sm?null:x[0],lens_color:!sm&&x[1]?lc:null,notes:$('nt').value.trim()||null,rx_path:path});
  if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
  say(sm?'وصلنا طلبك، سنتواصل معكم قريباً. شكراً لك':'وصلنا طلبك، سنتواصل معكم لإبلاغكم بالسعر النهائي. شكراً لك');$('go').textContent='تم الإرسال'};
+const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+$('bkopen').onclick=()=>{const t=new Date(Date.now()+864e5),m=new Date(Date.now()+90*864e5);$('bd').min=dstr(t);$('bd').max=dstr(m);['bn','ba','bp','bd','bt'].forEach(i=>$(i).value='');$('bmsg').textContent='';$('bmsg').style.color='';$('bkgo').disabled=false;$('bkgo').textContent='تأكيد الحجز';bkd.showModal()};
+$('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').style.color=e?'#B3261E':''};
+ const n=$('bn').value.trim(),a=+$('ba').value,p=$('bp').value.trim(),d=$('bd').value;
+ if(!n)return bm('اكتب الاسم',1);if(!(a>=1&&a<=120))return bm('اكتب العمر بشكل صحيح',1);if(p.length<7)return bm('اكتب رقم الهاتف',1);if(!d||d<$('bd').min)return bm('حدد يوم المراجعة، ويكون من الغد فصاعداً',1);
+ $('bkgo').disabled=true;bm('جارٍ الحجز...');
+ const r=await db.from('appointments').insert({customer_name:n,age:a,phone:p,visit_date:d,notes:$('bt').value.trim()||null});
+ if(r.error){$('bkgo').disabled=false;return bm('تعذر الحجز، حاول مرة أخرى',1)}
+ bm('تم استلام حجزك، سنتواصل معكم لتأكيد الموعد. شكراً لك');$('bkgo').textContent='تم الحجز'};
 load();
 </script></body></html>
