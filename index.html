@@ -41,16 +41,16 @@ input[type=tel]{direction:ltr;text-align:right}
 <dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
 <img id="gm" alt=""><div id="gt"></div>
 <div id="sum"></div>
-<div class="note"><b>السعر المعروض هو سعر الإطار فقط</b>عند اختيار نوع العدسات وإرفاق الفحص نتواصل معكم لإبلاغكم بالسعر النهائي وتفاصيل أخرى.</div>
+<div class="note" id="fn"><b>السعر المعروض هو سعر الإطار فقط</b>عند اختيار نوع العدسات وإرفاق الفحص نتواصل معكم لإبلاغكم بالسعر النهائي وتفاصيل أخرى.</div>
 <div id="det"></div><div id="fcw"></div><div id="vid"></div>
 <h3>بيانات الطلب</h3>
 <label>الاسم</label><input id="nm" autocomplete="name">
 <label>رقم الهاتف</label><input id="ph" type="tel" autocomplete="tel">
 <label>العنوان</label><input id="ad" autocomplete="street-address" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
-<label>صورة فحص البصر</label>
+<div id="rxw"><label>صورة فحص البصر</label>
 <label class="file"><span id="ft">اضغط لاختيار صورة الفحص</span><img id="fp" hidden><input id="fi" type="file" accept="image/*" hidden></label>
 <label>نوع العدسات</label><select id="lt"></select>
-<div id="lcw" hidden><label>حدد اللون</label><div class="opts" id="lco"></div></div>
+<div id="lcw" hidden><label>حدد اللون</label><div class="opts" id="lco"></div></div></div>
 <label>ملاحظات (اختياري)</label><textarea id="nt" rows="2"></textarea>
 <button class="go" id="go">إرسال الطلب</button><div id="msg"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -61,6 +61,7 @@ const LENS=[['فوتو متغيرة مع الإضاءة، صيني'],['فوتو 
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
 const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
+const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
 let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[];
 async function load(){
  const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
@@ -69,7 +70,7 @@ async function load(){
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
  const l=prods.filter(p=>cat=='all'||p.category_id==cat);
- $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span><small>سعر الإطار فقط</small></div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span>${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
 function gal(i){$('gm').src=imgs[i];$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<img src="${E(u)}" data-g="${j}" class="${j==i?'on':''}" alt="">`).join(''):''}
 function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${dot(c)}${E(c)}</button>`).join('')}</div>`:''}
 function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${dot(c)}${c}</button>`).join('')}
@@ -79,9 +80,10 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts()}
  const l=e.target.closest('[data-lc]');if(l){lc=l.dataset.lc;lcol()}
  const p=e.target.closest('[data-p]');if(p){cur=prods.find(x=>x.id==p.dataset.p);
+  const sm=simple(cur);$('fn').hidden=sm;$('rxw').hidden=sm;
   imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;
   gal(0);opts();
-  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> <span class="mut" style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>`;
+  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span class="mut" style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
   $('det').innerHTML=cur.details?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(cur.details)}</div>`:'';
   $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
   $('lt').innerHTML='<option value="">اختر نوع العدسات</option>'+LENS.map((x,i)=>`<option value="${i}">${E(x[0])}</option>`).join('');
@@ -93,17 +95,19 @@ const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.m
 function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
 $('go').onclick=async()=>{
  const n=$('nm').value.trim(),ph=$('ph').value.trim(),ad=$('ad').value.trim(),x=LENS[$('lt').value];
- if(cols.length&&!fc)return say('اختر لون الإطار من الألوان المتوفرة',1);
+ const sm=simple(cur);
+ if(cols.length&&!fc)return say(sm?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة',1);
  if(!n||ph.length<7||!ad)return say('اكتب الاسم ورقم الهاتف والعنوان',1);
- if(!file)return say('اختر صورة الفحص',1);
+ if(!sm){if(!file)return say('اختر صورة الفحص',1);
  if(!x)return say('اختر نوع العدسات',1);
- if(x[1]&&!lc)return say('حدد لون العدسات',1);
+ if(x[1]&&!lc)return say('حدد لون العدسات',1)}
  $('go').disabled=true;say('جارٍ الإرسال...');
- const blob=await shrink(file),path=crypto.randomUUID()+'.jpg';
+ let path=null;
+ if(!sm){const blob=await shrink(file);path=crypto.randomUUID()+'.jpg';
  const u=await db.storage.from('prescriptions').upload(path,blob,{contentType:blob.type||'image/jpeg'});
- if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}
- const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:x[0],lens_color:x[1]?lc:null,notes:$('nt').value.trim()||null,rx_path:path});
+ if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}}
+ const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:sm?null:x[0],lens_color:!sm&&x[1]?lc:null,notes:$('nt').value.trim()||null,rx_path:path});
  if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
- say('وصلنا طلبك، سنتواصل معكم لإبلاغكم بالسعر النهائي. شكراً لك');$('go').textContent='تم الإرسال'};
+ say(sm?'وصلنا طلبك، سنتواصل معكم قريباً. شكراً لك':'وصلنا طلبك، سنتواصل معكم لإبلاغكم بالسعر النهائي. شكراً لك');$('go').textContent='تم الإرسال'};
 load();
 </script></body></html>
