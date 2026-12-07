@@ -22,8 +22,10 @@ dialog::backdrop{background:#0008}
 #gm{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--line);display:block}
 #gt{display:flex;gap:8px;overflow-x:auto;margin:8px 0}#gt img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:2px solid transparent;flex:none;cursor:pointer}#gt img.on{border-color:var(--ol)}
 video{width:100%;border-radius:14px;margin-top:8px;background:#000}
-.note{background:var(--warn);border:2px solid var(--pis);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px}
-.note b{display:block;font-size:18px;color:var(--ol)}
+.note{background:#FDECEA;border:2px solid #D93025;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px;color:#C5221F}
+.note b{display:block;font-size:18px;color:#C5221F}
+@media(prefers-color-scheme:dark){.note{background:#3A1E1C;border-color:#FF8A80;color:#FF9C94}.note b{color:#FF9C94}}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-left:6px;border:1.5px solid #8886}
 h3{margin:16px 0 6px;font-size:18px}.opts{display:flex;flex-wrap:wrap;gap:8px}
 label{display:block;margin:12px 0 4px;font-size:15px}
 input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -57,6 +59,8 @@ const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_pu
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
 const LENS=[['فوتو متغيرة مع الإضاءة، صيني'],['فوتو متغيرة مع الإضاءة، إيطالي LTL'],['فوتو متغيرة مع الإضاءة، ألماني ميلينسو'],['ملتي كوتيد (فلتر)، كوري'],['بلوكت، صيني'],['بلوكت، إيطالي LTL'],['بلوكت، ألماني ميلينسو'],['بلاشر (حدد اللون)',1],['لون ثابت (حدد اللون)',1]];
 const LC=['وردي','أزرق','رصاصي','بني'];
+const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
+const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
 let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[];
 async function load(){
  const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
@@ -67,8 +71,8 @@ function draw(){
  const l=prods.filter(p=>cat=='all'||p.category_id==cat);
  $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span><small>سعر الإطار فقط</small></div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
 function gal(i){$('gm').src=imgs[i];$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<img src="${E(u)}" data-g="${j}" class="${j==i?'on':''}" alt="">`).join(''):''}
-function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${E(c)}</button>`).join('')}</div>`:''}
-function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${c}</button>`).join('')}
+function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${dot(c)}${E(c)}</button>`).join('')}</div>`:''}
+function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${dot(c)}${c}</button>`).join('')}
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw()}
  const g=e.target.closest('[data-g]');if(g)gal(+g.dataset.g);
