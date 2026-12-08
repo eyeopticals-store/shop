@@ -48,24 +48,80 @@ footer{text-align:center;color:var(--mut);font-size:15px;padding:0 16px calc(30p
 #msg{margin-top:10px;min-height:1.6em;color:var(--ol)}#msg.err{color:#B3261E}
 select{background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:16px 55%,11px 55%;background-size:5px 5px;background-repeat:no-repeat;padding-left:30px !important}
 input[type=date]{min-height:48px;display:block;text-align:right}
+.tick{background:var(--ol);color:var(--bg);overflow:hidden;white-space:nowrap;font-size:15px;padding:7px 0;margin-top:12px}
+.tick div{display:inline-flex;animation:tk 35s linear infinite}.tick span{margin:0 18px}.tick span::before{content:'✓ ';color:var(--pis)}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none;padding:0}.tick{white-space:normal;text-align:center}}
+.fl{display:flex;gap:10px;align-items:center;max-width:1000px;margin:auto;padding:10px 16px 0}
+.fbtn{border:0;background:var(--ol);color:var(--bg);font:inherit;font-size:15px;border-radius:99px;padding:5px 16px;cursor:pointer}.fbtn i{font-style:normal;background:var(--pis);color:var(--ink);border-radius:99px;padding:0 8px;margin-right:6px}
+.clr{border:0;background:none;color:var(--ol);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.p{position:relative}.fit{position:absolute;top:8px;right:8px;background:#EEF4E2;color:var(--ol);border:1px solid var(--pis);border-radius:99px;padding:0 10px;font-size:12px}
+.meas{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.meas em{font-style:normal;background:var(--bg);border-radius:6px;padding:0 6px;font-size:12px;color:var(--mut)}
+#fsh{position:fixed;inset:auto 0 0 0;top:auto;width:100%;max-width:560px;margin:0 auto;max-height:85vh;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:#fff}
+dialog::backdrop{background:#0006}
+.lb2{font-size:14px;color:var(--mut);margin:10px 0 6px}
+.steps{display:flex;align-items:center;gap:6px;margin:0 0 14px}.steps[hidden]{display:none}
+.st{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--mut);flex:none}
+.st b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:#fff;font-size:13px}
+.st.on{color:var(--ink)}.st.on b{background:var(--ol);color:#fff;border-color:var(--ol)}.st.dn b{background:var(--pis);border-color:var(--pis)}
+.sl{flex:1;height:3px;background:var(--line);border-radius:3px;min-width:12px}.sl.dn{background:var(--pis)}
+.mini{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;text-align:right}
+.mini img{width:64px;height:64px;object-fit:contain;border-radius:10px;flex:none;background:#fff}.mini .chg{margin-right:auto;border:0;background:none;color:var(--ol);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.lc{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px;position:relative;cursor:pointer}
+.lc.on{border-color:var(--ol);background:#EEF4E2}.lc .t{display:flex;justify-content:space-between;gap:8px}.lc .pr{color:var(--ol);flex:none;font-size:15px}
+.lc p{margin:2px 0 0;font-size:13px;color:var(--mut)}.lc.bd{margin-top:16px}
+.bdg{position:absolute;top:-11px;left:14px;background:var(--pis);color:var(--ink);font-size:12px;padding:0 10px;border-radius:99px}
+.rad{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);margin-left:6px;vertical-align:-2px}.on>.t .rad{border:5px solid var(--ol)}
+.back{display:block;width:100%;border:0;background:none;color:var(--mut);font:inherit;margin-top:8px;cursor:pointer}
+.sum2{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.sum2 div{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed var(--line)}.sum2 div>span:last-child{text-align:left;flex:none;max-width:45%}.sum2 .tot{border:0;font-size:19px;color:var(--ol);padding-top:8px}
+.info{background:#EEF4E2;border-radius:12px;padding:8px 12px;font-size:14px;margin-top:10px}
+.gift{display:flex;gap:10px}.gift div{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;text-align:center;font-size:15px}.gift .ic{font-size:28px}.gift small{display:block;background:var(--pis);border-radius:99px;margin-top:4px;font-size:13px}
+.ask{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
+.ask .bt{display:flex;gap:8px;margin-top:8px}.ask .bt a{flex:1;text-align:center;border-radius:12px;padding:8px;text-decoration:none;font-size:15px}.ask .cl{background:var(--ol);color:var(--bg)}
+.ok{text-align:center;padding:16px 6px 4px}.ok .ck{width:84px;height:84px;border-radius:50%;background:var(--pis);margin:0 auto;display:grid;place-items:center;font-size:46px;color:var(--ol)}
+.ok h2{margin:14px 0 2px}.num{display:inline-block;background:#fff;border:2px dashed var(--ol);border-radius:14px;padding:4px 20px;font-size:24px;color:var(--ol);margin:8px 0;letter-spacing:2px;direction:ltr}
+.out{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px solid var(--ol);background:none;color:var(--ol);font:inherit;font-size:17px;cursor:pointer}
 </style></head><body>
 <header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
-<div class="chips" id="chips"></div><main class="grid" id="grid"></main>
+<div class="chips" id="chips"></div>
+<div class="fl"><button class="fbtn" id="fopen">⚙ فلترة<i id="fcnt">0</i></button><button class="clr" id="fclr" hidden>مسح الفلاتر</button></div>
+<main class="grid" id="grid"></main>
+<dialog id="fsh"><button class="x" onclick="fsh.close()" aria-label="إغلاق">×</button><h3 style="margin-top:0">فلترة</h3><div id="fbody"></div><button class="go" id="fgo">عرض النتائج</button></dialog>
 <dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
+<div class="steps" id="stp"></div>
+<section id="s1">
 <img id="gm" alt=""><div id="gt"></div>
-<div id="sum"></div>
-<div id="det"></div><div id="fcw"></div><div id="vid"></div>
-<h3>بيانات الطلب</h3>
-<label>الاسم</label><input id="nm" autocomplete="name">
-<label>رقم الهاتف</label><input id="ph" type="tel" autocomplete="tel">
-<label>العنوان</label><input id="ad" autocomplete="street-address" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
-<div id="rxw"><label>صورة فحص البصر</label>
+<div id="sum"></div><div id="fitw"></div>
+<div id="fcw"></div><div id="det"></div><div id="vid"></div>
+<div id="msg1" style="margin-top:10px;color:#B3261E"></div><button class="go" id="n1">التالي ←</button></section>
+<section id="s2" hidden>
+<div id="m2"></div>
+<h3>هل تحتاج عدسات طبية؟</h3><div id="rxq"></div>
+<div id="rxw" hidden><h3>صورة الوصفة أو الفحص</h3>
 <label class="file"><span id="ft">اضغط لاختيار صورة الفحص</span><img id="fp" hidden><input id="fi" type="file" accept="image/*" hidden></label>
-<label>نوع العدسات</label><select id="lt"></select>
-<div id="lcw" hidden><label>حدد اللون</label><div class="opts" id="lco"></div></div></div>
+<h3>اختر نوع العدسات</h3><div id="lns"></div>
+<div id="lcw" hidden><h3>حدد لون العدسات</h3><div class="opts" id="lco"></div></div></div>
+<div id="msg2" style="margin-top:10px;min-height:1.6em;color:#B3261E"></div>
+<button class="go" id="n2">التالي ←</button><button class="back" data-go="1">رجوع</button></section>
+<section id="s3" hidden>
+<label>الاسم الكامل *</label><input id="nm" autocomplete="name">
+<label>رقم الهاتف *</label><input id="ph" type="tel" autocomplete="tel">
+<label>العنوان *</label><input id="ad" autocomplete="street-address" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
 <label>ملاحظات (اختياري)</label><textarea id="nt" rows="2"></textarea>
-<button class="go" id="go">إرسال الطلب</button><div id="msg"></div></dialog>
+<div id="gfw"></div>
+<h3>ملخص طلبك</h3><div id="sm"></div>
+<div class="info">نتصل بك لتأكيد الطلب قبل تجهيزه.</div>
+<div class="ask"><b>عندك سؤال قبل ما تطلب؟</b><div style="font-size:14px;color:var(--mut)">راسلنا أو اتصل بنا ونجاوبك</div>
+<div class="bt"><a class="wa" id="askwa" target="_blank" rel="noopener">واتساب</a><a class="cl" href="tel:07864642409">اتصال</a></div></div>
+<button class="go" id="go">إتمام الطلب</button><div id="msg"></div><button class="back" id="b3">رجوع</button></section>
+<section id="s4" hidden><div class="ok"><div class="ck">✓</div><h2>وصلنا طلبك!</h2>
+<div style="color:var(--mut)">رقم طلبك</div><div class="num" id="oc"></div>
+<p id="okt" style="font-size:15px;margin:6px 0 12px"></p><div id="m4"></div>
+<button class="go" id="again">اطلب نظارة ثانية</button><button class="out" onclick="dlg.close()">العودة للمتجر</button></div></section>
+</dialog>
 <footer>📍 السماوة، شارع باتا، مقابل ميثم للستلايت<br>📞 <a href="tel:07864642409" style="direction:ltr;display:inline-block">07864642409</a></footer>
 <dialog id="bkd"><button class="x" onclick="bkd.close()" aria-label="إغلاق">×</button>
 <h3 style="margin-top:0">حجز موعد فحص</h3>
@@ -80,58 +136,126 @@ input[type=date]{min-height:48px;display:block;text-align:right}
 <script>
 const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
-const LENS=[['فوتو متغيرة مع الإضاءة، صيني'],['فوتو متغيرة مع الإضاءة، إيطالي LTL'],['فوتو متغيرة مع الإضاءة، ألماني ميلينسو'],['ملتي كوتيد (فلتر)، كوري'],['بلوكت، صيني'],['بلوكت، إيطالي LTL'],['بلوكت، ألماني ميلينسو'],['بلاشر (حدد اللون)',1],['لون ثابت (حدد اللون)',1]];
+// ===== إعدادات يسهل تعديلها =====
+// جمل شريط الثقة أعلى الصفحة
+const TRUST=['اطلب نظارتك وأنت في البيت','نتصل بك لتأكيد الطلب قبل التجهيز','احجز موعد فحص النظر أونلاين','نظارات طبية وشمسية وعدسات لاصقة','السماوة، شارع باتا'];
+// العدسات: [الاسم، وصف قصير، سعر الإضافة بالدينار (null = يُحدد بعد التواصل)، شارة، 1 إذا تحتاج لون]
+const LENS=[
+ ['بلوكت، صيني','حماية من ضوء الشاشات والموبايل',null,'للشاشات'],
+ ['بلوكت، إيطالي LTL','حماية من الشاشات بجودة أعلى',null],
+ ['بلوكت، ألماني ميلينسو','أعلى جودة للحماية من الشاشات',null,'جودة ألمانية'],
+ ['فوتو متغيرة مع الإضاءة، صيني','تغمق بالشمس وتصفى داخل البيت',null,'للشمس والبيت'],
+ ['فوتو متغيرة مع الإضاءة، إيطالي LTL','تتغير مع الإضاءة بجودة أعلى',null],
+ ['فوتو متغيرة مع الإضاءة، ألماني ميلينسو','أعلى جودة للعدسات المتغيرة',null],
+ ['ملتي كوتيد (فلتر)، كوري','تقلل الانعكاس والوهج',null],
+ ['بلاشر','لون متدرج، تختار اللون',null,'',1],
+ ['لون ثابت','لون واحد، تختار اللون',null,'',1]];
+// هدايا مع كل نظارة (اتركها [] لإخفاء القسم)
+const GIFTS=[['👓','جراب النظارة'],['🧽','قطعة تنظيف']];
+const WA='9647864642409';
+// ================================
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
 const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
-let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[];
+// خصائص المنتج تُقرأ من حقل التفاصيل (يكتبها برنامج الموظفين بسطور مثل "لمن: رجالي")
+const KEYS={g:'لمن',s:'الشكل',m:'المادة',f:'المقاس'},MS={l:'العدسة',b:'الجسر',t:'الذراع'};
+const KRX=new RegExp('^\\s*('+Object.values(KEYS).join('|')+'|القياس)\\s*:');
+function attrs(p){const d=p.details||'',a={};
+ for(const[k,v]of Object.entries(KEYS)){const r=d.match(new RegExp('^\\s*'+v+'\\s*:\\s*(.+)$','m'));if(r&&r[1].trim())a[k]=r[1].trim()}
+ for(const[k,v]of Object.entries(MS)){const r=d.match(new RegExp(v+'\\s*:?\\s*(\\d+)'));if(r)a[k]=r[1]}
+ a.rest=d.split('\n').filter(l=>!KRX.test(l)).join('\n').trim();return a}
+const meas=a=>(a.l||a.b||a.t)?`<div class="meas">${a.l?`<em>عدسة ${E(a.l)}</em>`:''}${a.b?`<em>جسر ${E(a.b)}</em>`:''}${a.t?`<em>ذراع ${E(a.t)}</em>`:''}</div>`:'';
+const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل من 25 ألف',0,24999],['25 - 50 ألف',25000,50000],['أكثر من 50 ألف',50001,1e12]];
+let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
+$('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
 async function load(){
  const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
- cats=a.data||[];prods=b.data||[];
+ cats=a.data||[];prods=b.data||[];prods.forEach(p=>p._a=attrs(p));
  if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
+const nF=()=>F.g.length+F.s.length+F.m.length+(F.pr>=0?1:0);
+const okF=p=>FG.every(([k])=>!F[k].length||F[k].includes(p._a[k]))&&(F.pr<0||(+p.price>=PR[F.pr][1]&&+p.price<=PR[F.pr][2]));
+const list=()=>prods.filter(p=>(cat=='all'||p.category_id==cat)&&okF(p));
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
- const l=prods.filter(p=>cat=='all'||p.category_id==cat);
- $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span>${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
+ const l=list(),n=nF();$('fcnt').textContent=n;$('fclr').hidden=!n;
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span>${meas(p._a)}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
+function fdraw(){
+ $('fbody').innerHTML=FG.map(([k,t])=>{const v=[...new Set(prods.map(p=>p._a[k]).filter(Boolean))];return v.length?`<div class="lb2">${t}</div><div class="opts">${v.map(x=>`<button type="button" class="opt ${F[k].includes(x)?'on':''}" data-fk="${k}" data-fv="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}).join('')
+ +`<div class="lb2">السعر</div><div class="opts">${PR.map((r,i)=>`<button type="button" class="opt ${F.pr==i?'on':''}" data-fpr="${i}">${r[0]}</button>`).join('')}</div>`;
+ $('fgo').textContent=`عرض ${list().length.toLocaleString('ar-IQ')} منتج`}
 function gal(i){$('gm').src=imgs[i];$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<img src="${E(u)}" data-g="${j}" class="${j==i?'on':''}" alt="">`).join(''):''}
 function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${dot(c)}${E(c)}</button>`).join('')}</div>`:''}
 function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${dot(c)}${c}</button>`).join('')}
+const mini=(t,chg)=>`<div class="mini"><img src="${E(cur.image_url)}" alt=""><div><b>${E(cur.name)}${t?' + '+E(t):''}</b><div style="color:var(--ol)">${M(cur.price)}</div></div>${chg?'<button type="button" class="chg" data-go="1">تغيير</button>':''}</div>`;
+const card=(k,v,i,on,t,d,pr,bd)=>`<button type="button" class="lc ${on?'on':''} ${bd?'bd':''}" data-${k}="${v}">${bd?`<span class="bdg">${E(bd)}</span>`:''}<div class="t"><span><i class="rad"></i>${E(t)}</span>${pr?`<span class="pr">${pr}</span>`:''}</div>${d?`<p>${E(d)}</p>`:''}</button>`;
+function rxdraw(){
+ $('rxq').innerHTML=[['rx','نعم، عندي وصفة أو فحص','ارفع صورة الوصفة واختر نوع العدسات'],['none','لا، الإطار فقط',''],['exam','أحتاج فحص نظر أولاً','نتواصل معك ونحدد العدسات بعد الفحص']].map(([v,t,d])=>card('rq',v,0,rxc==v,t,d)).join('');
+ $('rxw').hidden=rxc!='rx';
+ $('lns').innerHTML=LENS.map((x,i)=>card('li',i,i,li==i,x[0],x[1],x[2]?'+'+Number(x[2]).toLocaleString('ar-IQ'):'',x[3])).join('');
+ $('lcw').hidden=!(li>=0&&LENS[li][4])}
+function show(n){const sm=simple(cur);['s1','s2','s3','s4'].forEach((s,i)=>$(s).hidden=i+1!=n);
+ const L=sm?['المنتج','التوصيل']:['الإطار','العدسات','التوصيل'],at=sm?(n==1?0:1):n-1;
+ $('stp').hidden=n==4;$('stp').innerHTML=L.map((t,i)=>(i?`<span class="sl ${i<=at?'dn':''}"></span>`:'')+`<span class="st ${i<at?'dn':i==at?'on':''}"><b>${i<at?'✓':i+1}</b>${t}</span>`).join('');
+ if(n==2)$('m2').innerHTML=mini('',1);
+ if(n==3)sum3();
+ dlg.scrollTop=0}
+function lensPart(){if(simple(cur))return null;if(rxc=='none')return['العدسات','بدون عدسات',0];if(rxc=='exam')return['العدسات','تُحدد بعد الفحص',null];const x=LENS[li];return['العدسات: '+x[0]+(lc?'، '+lc:''),x[2]?M(x[2]):'يُحدد بعد التواصل',x[2]||null]}
+function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
+ $('gfw').innerHTML=g?`<h3>🎁 مع كل نظارة مجاناً</h3><div class="gift">${GIFTS.map(([i,t])=>`<div><div class="ic">${i}</div>${E(t)}<small>مجاناً</small></div>`).join('')}</div>`:'';
+ const tot=+cur.price+(lp&&lp[2]?+lp[2]:0),unk=lp&&lp[2]===null;
+ $('sm').innerHTML=`<div class="sum2"><div><span>${sm?'':'الإطار: '}${E(cur.name)}${fc?'، '+E(fc):''}</span><span>${M(cur.price)}</span></div>${lp?`<div><span>${E(lp[0])}</span><span>${E(lp[1])}</span></div>`:''}${g?`<div><span>${GIFTS.map(x=>E(x[1])).join(' + ')}</span><span>مجاناً</span></div>`:''}<div class="tot"><span>المجموع</span><span>${M(tot)}${unk?'<br><small style="font-size:13px;color:var(--mut)">+ سعر العدسات</small>':''}</span></div></div>`;
+ $('askwa').href=`https://wa.me/${WA}?text=`+encodeURIComponent('مرحباً، عندي سؤال عن '+cur.name)}
+function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
+ imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;rxc='';li=-1;
+ gal(0);opts();
+ $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
+ const tags=[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
+ $('fitw').innerHTML=(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+meas(a);
+ $('det').innerHTML=a.rest?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(a.rest)}</div>`:'';
+ $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
+ $('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';rxdraw();lcol();
+ ['nm','ph','ad','nt'].forEach(i=>$(i).value='');['msg','msg1','msg2'].forEach(i=>$(i).textContent='');$('go').disabled=false;$('go').textContent='إتمام الطلب';
+ show(1);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw()}
  const g=e.target.closest('[data-g]');if(g)gal(+g.dataset.g);
- const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts()}
+ const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts();$('msg1').textContent=''}
  const l=e.target.closest('[data-lc]');if(l){lc=l.dataset.lc;lcol()}
- const p=e.target.closest('[data-p]');if(p){cur=prods.find(x=>x.id==p.dataset.p);
-  const sm=simple(cur);$('rxw').hidden=sm;
-  imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;
-  gal(0);opts();
-  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span class="mut" style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
-  $('det').innerHTML=cur.details?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(cur.details)}</div>`:'';
-  $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
-  $('lt').innerHTML='<option value="">اختر نوع العدسات</option>'+LENS.map((x,i)=>`<option value="${i}">${E(x[0])}</option>`).join('');
-  $('lcw').hidden=true;$('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';
-  ['nm','ph','ad','nt'].forEach(i=>$(i).value='');$('msg').textContent='';$('go').disabled=false;$('go').textContent='إرسال الطلب';dlg.showModal();dlg.scrollTop=0}});
-$('lt').onchange=()=>{const x=LENS[$('lt').value];lc='';$('lcw').hidden=!(x&&x[1]);lcol()};
-$('fi').onchange=e=>{file=e.target.files[0];if(file){$('fp').src=URL.createObjectURL(file);$('fp').hidden=false;$('ft').textContent='تم اختيار الصورة، اضغط للتغيير'}};
+ const q=e.target.closest('[data-rq]');if(q){rxc=q.dataset.rq;rxdraw();$('msg2').textContent=''}
+ const n=e.target.closest('[data-li]');if(n){li=+n.dataset.li;lc='';rxdraw();lcol();$('msg2').textContent=''}
+ const bk=e.target.closest('[data-go]');if(bk)show(+bk.dataset.go);
+ const fk=e.target.closest('[data-fk]');if(fk){const k=fk.dataset.fk,v=fk.dataset.fv;F[k]=F[k].includes(v)?F[k].filter(x=>x!=v):[...F[k],v];fdraw();draw()}
+ const fp=e.target.closest('[data-fpr]');if(fp){const i=+fp.dataset.fpr;F.pr=F.pr==i?-1:i;fdraw();draw()}
+ const p=e.target.closest('[data-p]');if(p)open1(p.dataset.p)});
+$('fopen').onclick=()=>{fdraw();fsh.showModal()};$('fgo').onclick=()=>fsh.close();
+$('fclr').onclick=()=>{F={g:[],s:[],m:[],pr:-1};draw()};
+$('n1').onclick=()=>{if(cols.length&&!fc)return $('msg1').textContent=simple(cur)?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة';show(simple(cur)?3:2)};
+$('n2').onclick=()=>{const m=t=>$('msg2').textContent=t;
+ if(!rxc)return m('اختر أحد الخيارات');
+ if(rxc=='rx'){if(!file)return m('اختر صورة الفحص');if(li<0)return m('اختر نوع العدسات');if(LENS[li][4]&&!lc)return m('حدد لون العدسات')}
+ show(3)};
+$('b3').onclick=()=>show(simple(cur)?1:2);
+$('again').onclick=()=>{dlg.close();$('grid').scrollIntoView({behavior:'smooth'})};
+$('fi').onchange=e=>{file=e.target.files[0];if(file){$('fp').src=URL.createObjectURL(file);$('fp').hidden=false;$('ft').textContent='تم اختيار الصورة، اضغط للتغيير';$('msg2').textContent=''}};
 const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.85)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
 function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
 $('go').onclick=async()=>{
- const n=$('nm').value.trim(),ph=$('ph').value.trim(),ad=$('ad').value.trim(),x=LENS[$('lt').value];
- const sm=simple(cur);
- if(cols.length&&!fc)return say(sm?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة',1);
+ const n=$('nm').value.trim(),ph=$('ph').value.trim(),ad=$('ad').value.trim(),sm=simple(cur);
  if(!n||ph.length<7||!ad)return say('اكتب الاسم ورقم الهاتف والعنوان',1);
- if(!sm){if(!file)return say('اختر صورة الفحص',1);
- if(!x)return say('اختر نوع العدسات',1);
- if(x[1]&&!lc)return say('حدد لون العدسات',1)}
  $('go').disabled=true;say('جارٍ الإرسال...');
  let path=null;
- if(!sm){const blob=await shrink(file);path=crypto.randomUUID()+'.jpg';
+ if(!sm&&rxc=='rx'&&file){const blob=await shrink(file);path=crypto.randomUUID()+'.jpg';
  const u=await db.storage.from('prescriptions').upload(path,blob,{contentType:blob.type||'image/jpeg'});
  if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}}
- const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:sm?null:x[0],lens_color:!sm&&x[1]?lc:null,notes:$('nt').value.trim()||null,rx_path:path});
+ const code='EO-'+Math.floor(100000+Math.random()*900000);
+ const notes=['رقم الطلب: '+code,sm?'':rxc=='none'?'إطار فقط بدون عدسات':rxc=='exam'?'يحتاج فحص نظر قبل اختيار العدسات':'',$('nt').value.trim()].filter(Boolean).join(' | ');
+ const x=!sm&&rxc=='rx'?LENS[li]:null;
+ const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:x?x[0]:null,lens_color:x&&x[4]?lc:null,notes,rx_path:path});
  if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
- say(sm?'وصلنا طلبك، سنتواصل معكم قريباً. شكراً لك':'وصلنا طلبك، سنتواصل معكم لإبلاغكم بالسعر النهائي. شكراً لك');$('go').textContent='تم الإرسال'};
+ $('oc').textContent=code;
+ $('okt').textContent=(sm||rxc=='none'?'سنتصل بك قريباً لتأكيد الطلب.':'سنتصل بك قريباً لتأكيد الطلب وإبلاغك بالسعر النهائي.')+' احتفظ برقم الطلب للمتابعة.';
+ $('m4').innerHTML=mini(x?x[0]:'',0);show(4)};
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 $('bkopen').onclick=()=>{const t=new Date(Date.now()+864e5),m=new Date(Date.now()+90*864e5);$('bd').min=dstr(t);$('bd').max=dstr(m);['bn','ba','bp','bd','bt'].forEach(i=>$(i).value='');$('bmsg').textContent='';$('bmsg').style.color='';$('bkgo').disabled=false;$('bkgo').textContent='تأكيد الحجز';bkd.showModal()};
 $('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').style.color=e?'#B3261E':''};
