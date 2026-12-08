@@ -1,12 +1,17 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#FBF8EF">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الإدارة"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="الإدارة"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.json">
 <title>إدارة العين للبصريات</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
+html{color-scheme:only light;background:#FBF8EF;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+input,select,textarea,button{-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
 :root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560}
-@media(prefers-color-scheme:dark){:root{--bg:#1D2218;--ol:#C4DDA4;--ink:#F1F4E8;--card:#272E21;--line:#3A4430;--mut:#A3AD97}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.6 'Aref Ruqaa',serif;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
 #view{padding:16px;max-width:640px;margin:auto}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--pis);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -18,8 +23,10 @@ input,select,textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--lin
 button.b{font:inherit;border:0;border-radius:12px;background:var(--pis);color:#23291C;padding:9px 14px}
 button.g{font:inherit;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);padding:7px 12px}
 a{color:var(--ol)}.th{width:54px;height:54px;border-radius:12px;object-fit:cover;background:var(--line)}
-dialog{border:0;border-radius:20px;padding:14px;max-width:94vw;background:var(--bg)}dialog::backdrop{background:#000a}dialog img{max-width:100%;max-height:78vh;display:block}
+dialog{border:0;border-radius:20px;padding:14px;max-width:94vw;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog img{max-width:100%;max-height:78vh;display:block}
 h2{margin:0 0 12px}.hid{opacity:.5}#err{color:#B3261E;min-height:1.5em}
+select{background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:16px 55%,11px 55%;background-size:5px 5px;background-repeat:no-repeat;padding-left:30px !important}
+input[type=date]{min-height:48px;display:block;text-align:right}
 </style></head><body>
 <div id="view"></div><nav id="nav" hidden></nav><dialog id="dlg"><button class="g" onclick="dlg.close()">إغلاق</button><img id="rx" alt=""></dialog><dialog id="ed" style="width:480px"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

@@ -1,10 +1,15 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#FBF8EF">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>العين للبصريات</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
+html{color-scheme:only light;background:#FBF8EF;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+input,select,textarea,button{-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
 :root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560;--warn:#EEF4E2}
-@media(prefers-color-scheme:dark){:root{--bg:#1D2218;--ol:#C4DDA4;--ink:#F1F4E8;--card:#272E21;--line:#3A4430;--mut:#A3AD97;--warn:#2F3926}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 'Aref Ruqaa',serif;padding-bottom:env(safe-area-inset-bottom)}
 header{position:relative;height:clamp(250px,62vw,440px);background:#2b3320 url(hero.jpg) 30% 20%/cover;border-radius:0 0 28px 28px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 20px}
 header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,24,12,.88),rgba(18,24,12,.35) 45%,rgba(18,24,12,0) 75%)}
@@ -25,7 +30,6 @@ dialog::backdrop{background:#0008}
 video{width:100%;border-radius:14px;margin-top:8px;background:#000}
 .note{background:#FDECEA;border:2px solid #D93025;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px;color:#C5221F}
 .note b{display:block;font-size:18px;color:#C5221F}
-@media(prefers-color-scheme:dark){.note{background:#3A1E1C;border-color:#FF8A80;color:#FF9C94}.note b{color:#FF9C94}}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-left:6px;border:1.5px solid #8886}
 h3{margin:16px 0 6px;font-size:18px}.opts{display:flex;flex-wrap:wrap;gap:8px}
 label{display:block;margin:12px 0 4px;font-size:15px}
@@ -41,8 +45,9 @@ section.about{max-width:640px;margin:auto;padding:16px 20px 0;font-size:16px}sec
 .wa{background:#25D366;color:#0b2e13}.bk{background:var(--ol);color:var(--bg)}
 footer{text-align:center;color:var(--mut);font-size:15px;padding:0 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:var(--ol)}
 .bknote{background:#FDECEA;border:2px solid #D93025;color:#C5221F;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px}
-@media(prefers-color-scheme:dark){.bknote{background:#3A1E1C;border-color:#FF8A80;color:#FF9C94}}
 #msg{margin-top:10px;min-height:1.6em;color:var(--ol)}#msg.err{color:#B3261E}
+select{background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:16px 55%,11px 55%;background-size:5px 5px;background-repeat:no-repeat;padding-left:30px !important}
+input[type=date]{min-height:48px;display:block;text-align:right}
 </style></head><body>
 <header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
