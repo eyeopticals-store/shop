@@ -55,7 +55,6 @@ input[type=date]{min-height:48px;display:block;text-align:right}
 <dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
 <img id="gm" alt=""><div id="gt"></div>
 <div id="sum"></div>
-<div class="note" id="fn"><b>السعر المعروض هو سعر الإطار فقط</b>عند اختيار نوع العدسات وإرفاق الفحص نتواصل معكم لإبلاغكم بالسعر النهائي وتفاصيل أخرى.</div>
 <div id="det"></div><div id="fcw"></div><div id="vid"></div>
 <h3>بيانات الطلب</h3>
 <label>الاسم</label><input id="nm" autocomplete="name">
@@ -104,7 +103,7 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts()}
  const l=e.target.closest('[data-lc]');if(l){lc=l.dataset.lc;lcol()}
  const p=e.target.closest('[data-p]');if(p){cur=prods.find(x=>x.id==p.dataset.p);
-  const sm=simple(cur);$('fn').hidden=sm;$('rxw').hidden=sm;
+  const sm=simple(cur);$('rxw').hidden=sm;
   imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;
   gal(0);opts();
   $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span class="mut" style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
