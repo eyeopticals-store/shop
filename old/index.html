@@ -1,0 +1,145 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#FBF8EF">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العين للبصريات</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+html{color-scheme:only light;background:#FBF8EF;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+input,select,textarea,button{-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
+:root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560;--warn:#EEF4E2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 'Aref Ruqaa',serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:relative;height:clamp(250px,62vw,440px);background:#2b3320 url(../hero.jpg) 30% 20%/cover;border-radius:0 0 28px 28px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 20px}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,24,12,.88),rgba(18,24,12,.35) 45%,rgba(18,24,12,0) 75%)}
+h1,header p{position:relative;text-shadow:0 2px 8px #0008}h1{margin:0;font-size:38px;line-height:1.2}header p{margin:6px 0 0;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px}
+.chips button,.opt{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:6px 16px;border-radius:99px;cursor:pointer}
+.chips button.on,.opt.on{background:var(--ol);color:var(--bg);border-color:var(--ol)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto}}
+.p{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-align:right;color:inherit;font:inherit;padding:0;cursor:pointer}
+.p img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fff}
+.p div{padding:8px 12px 12px}.p b{display:block;font-size:16px}.p span{color:var(--ol)}.p small{display:block;color:var(--mut);font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+dialog{width:min(460px,95vw);max-height:92vh;border:0;border-radius:24px;padding:18px;background:var(--bg);color:var(--ink);font:inherit}
+dialog::backdrop{background:#0008}
+#gm{width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:16px;background:#fff;display:block}
+#gt{display:flex;gap:8px;overflow-x:auto;margin:8px 0}#gt img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;border:2px solid transparent;flex:none;cursor:pointer}#gt img.on{border-color:var(--ol)}
+video{width:100%;border-radius:14px;margin-top:8px;background:#000}
+.note{background:#FDECEA;border:2px solid #D93025;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px;color:#C5221F}
+.note b{display:block;font-size:18px;color:#C5221F}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-left:6px;border:1.5px solid #8886}
+h3{margin:16px 0 6px;font-size:18px}.opts{display:flex;flex-wrap:wrap;gap:8px}
+label{display:block;margin:12px 0 4px;font-size:15px}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=tel]{direction:ltr;text-align:right}
+.file{display:block;border:2px dashed var(--ol);border-radius:14px;padding:14px;text-align:center;color:var(--ol);cursor:pointer;margin:0}
+.file img{max-width:100%;max-height:160px;border-radius:10px;display:block;margin:8px auto 0}
+.go{width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;background:var(--pis);color:#23291C;font:inherit;font-size:18px}
+.go:disabled{opacity:.6}.x{background:none;border:0;color:var(--mut);font:inherit;float:left;font-size:26px;line-height:1}
+section.about{max-width:640px;margin:auto;padding:16px 20px 0;font-size:16px}section.about p{margin:0}
+.cta{display:flex;gap:10px;max-width:640px;margin:auto;padding:12px 16px 0}
+.cta a,.cta button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:11px 8px;font:inherit;font-size:17px;cursor:pointer}
+.wa{background:#25D366;color:#0b2e13}.bk{background:var(--ol);color:var(--bg)}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:0 16px calc(30px + env(safe-area-inset-bottom))}footer a{color:var(--ol)}
+.bknote{background:#FDECEA;border:2px solid #D93025;color:#C5221F;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px}
+#msg{margin-top:10px;min-height:1.6em;color:var(--ol)}#msg.err{color:#B3261E}
+select{background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:16px 55%,11px 55%;background-size:5px 5px;background-repeat:no-repeat;padding-left:30px !important}
+input[type=date]{min-height:48px;display:block;text-align:right}
+</style></head><body>
+<header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
+<div class="chips" id="chips"></div><main class="grid" id="grid"></main>
+<dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
+<img id="gm" alt=""><div id="gt"></div>
+<div id="sum"></div>
+<div id="det"></div><div id="fcw"></div><div id="vid"></div>
+<h3>بيانات الطلب</h3>
+<label>الاسم</label><input id="nm" autocomplete="name">
+<label>رقم الهاتف</label><input id="ph" type="tel" autocomplete="tel">
+<label>العنوان</label><input id="ad" autocomplete="street-address" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
+<div id="rxw"><label>صورة فحص البصر</label>
+<label class="file"><span id="ft">اضغط لاختيار صورة الفحص</span><img id="fp" hidden><input id="fi" type="file" accept="image/*" hidden></label>
+<label>نوع العدسات</label><select id="lt"></select>
+<div id="lcw" hidden><label>حدد اللون</label><div class="opts" id="lco"></div></div></div>
+<label>ملاحظات (اختياري)</label><textarea id="nt" rows="2"></textarea>
+<button class="go" id="go">إرسال الطلب</button><div id="msg"></div></dialog>
+<footer>📍 السماوة، شارع باتا، مقابل ميثم للستلايت<br>📞 <a href="tel:07864642409" style="direction:ltr;display:inline-block">07864642409</a></footer>
+<dialog id="bkd"><button class="x" onclick="bkd.close()" aria-label="إغلاق">×</button>
+<h3 style="margin-top:0">حجز موعد فحص</h3>
+<div class="bknote"><b>ملاحظة:</b> الحجز يكون قبل يوم المراجعة.</div>
+<label>الاسم</label><input id="bn" autocomplete="name">
+<label>العمر</label><input id="ba" type="number" inputmode="numeric" min="1" max="120">
+<label>رقم الهاتف</label><input id="bp" type="tel" autocomplete="tel">
+<label>حدد يوم المراجعة</label><input id="bd" type="date">
+<label>ملاحظات (اختياري)</label><textarea id="bt" rows="2"></textarea>
+<button class="go" id="bkgo">تأكيد الحجز</button><div id="bmsg" style="margin-top:10px;min-height:1.6em;color:var(--ol)"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
+const LENS=[['فوتو متغيرة مع الإضاءة، صيني'],['فوتو متغيرة مع الإضاءة، إيطالي LTL'],['فوتو متغيرة مع الإضاءة، ألماني ميلينسو'],['ملتي كوتيد (فلتر)، كوري'],['بلوكت، صيني'],['بلوكت، إيطالي LTL'],['بلوكت، ألماني ميلينسو'],['بلاشر (حدد اللون)',1],['لون ثابت (حدد اللون)',1]];
+const LC=['وردي','أزرق','رصاصي','بني'];
+const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
+const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
+const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
+let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[];
+async function load(){
+ const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
+ cats=a.data||[];prods=b.data||[];
+ if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
+function draw(){
+ $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
+ const l=prods.filter(p=>cat=='all'||p.category_id==cat);
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}"><img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span>${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):'<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'}
+function gal(i){$('gm').src=imgs[i];$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<img src="${E(u)}" data-g="${j}" class="${j==i?'on':''}" alt="">`).join(''):''}
+function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${dot(c)}${E(c)}</button>`).join('')}</div>`:''}
+function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${dot(c)}${c}</button>`).join('')}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw()}
+ const g=e.target.closest('[data-g]');if(g)gal(+g.dataset.g);
+ const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts()}
+ const l=e.target.closest('[data-lc]');if(l){lc=l.dataset.lc;lcol()}
+ const p=e.target.closest('[data-p]');if(p){cur=prods.find(x=>x.id==p.dataset.p);
+  const sm=simple(cur);$('rxw').hidden=sm;
+  imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;
+  gal(0);opts();
+  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span class="mut" style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
+  $('det').innerHTML=cur.details?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(cur.details)}</div>`:'';
+  $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
+  $('lt').innerHTML='<option value="">اختر نوع العدسات</option>'+LENS.map((x,i)=>`<option value="${i}">${E(x[0])}</option>`).join('');
+  $('lcw').hidden=true;$('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';
+  ['nm','ph','ad','nt'].forEach(i=>$(i).value='');$('msg').textContent='';$('go').disabled=false;$('go').textContent='إرسال الطلب';dlg.showModal();dlg.scrollTop=0}});
+$('lt').onchange=()=>{const x=LENS[$('lt').value];lc='';$('lcw').hidden=!(x&&x[1]);lcol()};
+$('fi').onchange=e=>{file=e.target.files[0];if(file){$('fp').src=URL.createObjectURL(file);$('fp').hidden=false;$('ft').textContent='تم اختيار الصورة، اضغط للتغيير'}};
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.85)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
+function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
+$('go').onclick=async()=>{
+ const n=$('nm').value.trim(),ph=$('ph').value.trim(),ad=$('ad').value.trim(),x=LENS[$('lt').value];
+ const sm=simple(cur);
+ if(cols.length&&!fc)return say(sm?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة',1);
+ if(!n||ph.length<7||!ad)return say('اكتب الاسم ورقم الهاتف والعنوان',1);
+ if(!sm){if(!file)return say('اختر صورة الفحص',1);
+ if(!x)return say('اختر نوع العدسات',1);
+ if(x[1]&&!lc)return say('حدد لون العدسات',1)}
+ $('go').disabled=true;say('جارٍ الإرسال...');
+ let path=null;
+ if(!sm){const blob=await shrink(file);path=crypto.randomUUID()+'.jpg';
+ const u=await db.storage.from('prescriptions').upload(path,blob,{contentType:blob.type||'image/jpeg'});
+ if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}}
+ const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:sm?null:x[0],lens_color:!sm&&x[1]?lc:null,notes:$('nt').value.trim()||null,rx_path:path});
+ if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
+ say(sm?'وصلنا طلبك، سنتواصل معكم قريباً. شكراً لك':'وصلنا طلبك، سنتواصل معكم لإبلاغكم بالسعر النهائي. شكراً لك');$('go').textContent='تم الإرسال'};
+const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+$('bkopen').onclick=()=>{const t=new Date(Date.now()+864e5),m=new Date(Date.now()+90*864e5);$('bd').min=dstr(t);$('bd').max=dstr(m);['bn','ba','bp','bd','bt'].forEach(i=>$(i).value='');$('bmsg').textContent='';$('bmsg').style.color='';$('bkgo').disabled=false;$('bkgo').textContent='تأكيد الحجز';bkd.showModal()};
+$('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').style.color=e?'#B3261E':''};
+ const n=$('bn').value.trim(),a=+$('ba').value,p=$('bp').value.trim(),d=$('bd').value;
+ if(!n)return bm('اكتب الاسم',1);if(!(a>=1&&a<=120))return bm('اكتب العمر بشكل صحيح',1);if(p.length<7)return bm('اكتب رقم الهاتف',1);if(!d||d<$('bd').min)return bm('حدد يوم المراجعة، ويكون من الغد فصاعداً',1);
+ $('bkgo').disabled=true;bm('جارٍ الحجز...');
+ const r=await db.from('appointments').insert({customer_name:n,age:a,phone:p,visit_date:d,notes:$('bt').value.trim()||null});
+ if(r.error){$('bkgo').disabled=false;return bm('تعذر الحجز، حاول مرة أخرى',1)}
+ bm('تم استلام حجزك، سنتواصل معكم لتأكيد الموعد. شكراً لك');$('bkgo').textContent='تم الحجز'};
+load();
+</script></body></html>
