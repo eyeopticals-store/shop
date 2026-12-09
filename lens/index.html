@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العين للبصريات — مركز العدسة</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مركز العدسة"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8f5;--card:#fff;--tx:#1d2a26;--mu:#5d6b66;--ac:#0f8a7e;--ac2:#e6f4f1;--bd:#d5ded9;--wn:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--card:#1b2420;--tx:#e8efec;--mu:#9aaaa4;--ac:#3fc6b7;--ac2:#1e3732;--bd:#2c3a35;--wn:#fbbf24}}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0 auto;max-width:900px;background:var(--bg);color:var(--tx);font:16px/1.5 Tahoma,"Segoe UI",Arial,sans-serif;padding:12px}
+h1{font-size:19px;margin:4px 0 12px}h1 small{display:block;font-size:13px;color:var(--mu);font-weight:400}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:2px}
+label.ck{display:flex;gap:6px;align-items:center;color:var(--tx);font-size:14px}label.ck input{width:auto}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{padding:12px 14px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.s{background:var(--ac2);color:var(--ac)}button:disabled{opacity:.4}
+canvas{width:100%;display:block;border-radius:10px;touch-action:none;background:#0002}
+#hint{background:var(--ac2);color:var(--tx);padding:10px;border-radius:10px;margin:8px 0;font-weight:700}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac);width:0}
+table{width:100%;border-collapse:collapse;direction:ltr;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:center}td:first-child,th:first-child{text-align:left}
+tr.k td{font-weight:700}
+.wn{color:var(--wn);font-size:14px;margin:6px 0}.mu{color:var(--mu);font-size:13px}
+#cm{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#cm.hide{display:none}
+#vw{position:relative;flex:1;overflow:hidden}#vd{width:100%;height:100%;object-fit:cover}.ov{position:absolute;inset:0;pointer-events:none}
+.ov i{position:absolute;left:50%;transform:translateX(-50%);border:2px dashed #fffc}
+#cs{position:absolute;left:8px;right:8px;bottom:8px;background:#000b;color:#fff;padding:8px;border-radius:10px;text-align:center;font-weight:700}
+.ov b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:#fff;font-weight:700}
+#tp{position:absolute;left:8px;right:8px;top:8px;background:#000b;color:#fff;padding:6px 8px;border-radius:10px;font-size:13px;line-height:1.6}
+#lk{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}#lk .card{width:100%;max-width:340px;margin:0}#lk.hide{display:none}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="lk"><div class="card"><h1>العين للبصريات<small>أدخل رمز الدخول</small></h1><input id="pn" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:6px"><button id="pb" style="width:100%;margin-top:8px">دخول</button><div id="pe" class="wn"></div></div></div>
+<h1>العين للبصريات<small>تحديد مركز العدسة في الإطار الجديد بالكاميرا</small></h1>
+
+<div class="card">
+ <div class="row">
+  <div><label>اسم الزبون</label><input id="nm" placeholder="الاسم"></div>
+  <div><label>نوع العدسة</label><select id="lt"><option value="s">مفردة</option><option value="p">تقدمية</option><option value="b">ثنائية البؤرة Bifocal</option></select></div>
+  <div id="cw" class="hide"><label>طول الممر (ملم)</label><input id="cor" type="number" value="14" step="1"></div>
+ </div>
+ <div id="bw" class="row hide" style="margin-top:8px">
+  <div><label>أعلى قطعة القراءة عند</label><select id="sgr"><option value="lid">حافة الجفن السفلي (المعتاد)</option><option value="lim">الحافة السفلى للقزحية</option></select></div>
+  <div><label>عرض قطعة القراءة (ملم)</label><select id="sgw"><option>25</option><option selected>28</option><option>35</option><option value="70">Executive (كامل العرض)</option></select></div>
+  <div><label>مسافة القراءة (سم)</label><input id="wd" type="number" value="40" step="1"></div>
+ </div>
+ <div class="row" style="margin-top:8px">
+  <div><label>مرجع القياس</label><select id="refm"><option value="card">بطاقة مرجعية (85.6 ملم)</option><option value="a">عرض عدسة الإطار A (من الذراع أو القالب)</option><option value="c">طول آخر معروف</option></select></div>
+  <div><label>الطول المعروف (ملم)</label><input id="refl" type="number" step="0.1" value="85.6"></div>
+  <div><label>مسافة الكاميرا عن الإطار (سم)</label><input id="cd" type="number" value="35" step="1"></div>
+ </div>
+ <label class="ck" style="margin-top:8px"><input type="checkbox" id="cv1" checked> الزبون ينظر إلى الكاميرا — صحّح PD للبعيد (تقارب العينين)</label>
+ <p class="mu" style="margin:8px 0 0">صوّر الزبون وهو ينظر للكاميرا من مسافة 30–40 سم والرأس مستقيم، والإطار الجديد على وجهه، والبطاقة ملاصقة للإطار أو الجبهة بنفس مستوى الوجه.</p>
+</div>
+
+<div class="row" style="margin-bottom:12px">
+ <button id="b1">📷 تصوير</button>
+ <button id="b2" class="s">🖼 من المعرض</button>
+</div>
+<input id="f1" type="file" accept="image/*" capture="user" class="hide">
+<input id="f2" type="file" accept="image/*" class="hide">
+
+<div class="card" id="stage" style="display:none">
+ <canvas id="cv"></canvas>
+ <div id="hint"></div><div class="bar"><i id="pg"></i></div>
+ <button id="au" style="width:100%;margin-top:8px">✨ تحديد النقاط تلقائيًا</button><p class="mu" style="margin:4px 0 0">يتم التحليل داخل الهاتف نفسه (بدون إرسال الصورة)، ثم تراجع النقاط وتعدّلها بالسحب.</p>
+ <div class="row" style="margin-top:8px"><button id="un" class="s">↩ تراجع</button><button id="rs" class="s">إعادة النقاط</button></div>
+ <p class="mu">اسحب أي نقطة لتعديلها؛ تظهر عدسة مكبّرة أثناء السحب.</p>
+</div>
+
+<div class="card hide" id="res">
+ <table id="tb"></table>
+ <div id="sm" style="margin:8px 0"></div><div id="wr"></div>
+ <button id="pdf" style="width:100%;margin-top:8px">📄 حفظ PDF بالحجم الحقيقي</button>
+ <p class="mu" id="pm"></p>
+</div>
+
+<div id="cm" class="hide"><div id="vw"><video id="vd" playsinline muted></video>
+<div class="ov"><i style="top:38%;width:74%;height:30%;border-radius:14px"><b>اجعل الإطار يملأ هذا المستطيل</b></i><i style="top:0;height:100%;width:0;border-width:0 0 0 2px"></i><i style="top:17%;width:26%;aspect-ratio:1.586;border-radius:6px;border-color:#f5a623"><b style="color:#f5a623">البطاقة</b></i></div>
+<div id="tp">١) البطاقة ملاصقة لجسر الإطار بمستوى الوجه ٢) الزبون ينظر للعدسة ورأسه مستقيم ٣) اقترب أو ابتعد حتى يملأ الإطار المستطيل ٤) الخط العمودي على منتصف الأنف ٥) الهاتف عمودي بلا ميلان، والزر أخضر عند الجاهزية</div>
+<div id="cs"></div></div>
+<div class="row" style="padding:10px"><button id="sh">📸 التقاط</button><button id="sw" class="s">🔄 تبديل الكاميرا</button><button id="cl" class="s">إغلاق</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), cx=cv.getContext('2d');
+let im=null, P=[], SH=[null,null], drag=-1, AUTO=null;
+const isB=()=>$('lt').value==='b', NP=()=>isB()?11:9;
+
+const LB=['','','مركز حدقة عين الزبون اليمنى OD (تظهر على يسار الصورة)','مركز حدقة عينه اليسرى OS','منتصف جسر الأنف بين العدستين','الزاوية العليا اليسرى لعدسة OD','الزاوية السفلى اليمنى لعدسة OD','الزاوية العليا اليسرى لعدسة OS','الزاوية السفلى اليمنى لعدسة OS',
+ 'أعلى قطعة القراءة OD (حافة الجفن السفلي تحت الحدقة)','أعلى قطعة القراءة OS (حافة الجفن السفلي تحت الحدقة)'];
+function instr(i){
+ if(i<2){const w=$('refm').value==='card'?'للبطاقة المرجعية':'للطول المعروف (نفس المستوى)';return (i?'اضغط الطرف الأيمن ':'اضغط الطرف الأيسر ')+w}
+ return LB[i];
+}
+$('refm').onchange=()=>{$('refl').value=$('refm').value==='card'?'85.6':'';upd();draw()};
+$('lt').onchange=()=>{$('cw').classList.toggle('hide',$('lt').value!=='p');$('bw').classList.toggle('hide',!isB());
+ if(isB()&&P.length===9&&AUTO)P.push(...segTops(AUTO));if(!isB()&&P.length>9)P.length=9;upd();draw()};
+$('sgr').onchange=()=>{if(AUTO&&P.length===11){const s=segTops(AUTO);P[9]=s[0];P[10]=s[1]}upd();draw()};
+['refl','cor','wd','cd','sgw','cv1'].forEach(i=>$(i).addEventListener(i==='sgw'||i==='cv1'?'change':'input',()=>{upd();draw()}));
+$('b2').onclick=()=>$('f2').click();
+$('f1').onchange=$('f2').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadImg(f)};
+async function loadImg(f){
+ let b; try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){
+  b=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
+ const m=Math.min(1,3000/Math.max(b.width,b.height)), c=document.createElement('canvas');
+ c.width=Math.round(b.width*m);c.height=Math.round(b.height*m);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ im=c;P=[];SH=[null,null];AUTO=null;
+ $('stage').style.display='block';fit();upd();draw();$('stage').scrollIntoView({behavior:'smooth'});
+ autoDetect();
+}
+function fit(){const w=Math.min(1600,Math.round(cv.clientWidth*(devicePixelRatio||1)));cv.width=w;cv.height=Math.round(w*im.height/im.width)}
+addEventListener('resize',()=>{if(im){fit();draw()}});
+
+function ptr(e){const r=cv.getBoundingClientRect(),k=im.width/r.width;return{x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k,k}}
+cv.onpointerdown=e=>{if(!im)return;cv.setPointerCapture(e.pointerId);const p=ptr(e);
+ let best=-1,bd=28*p.k;P.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=i}});
+ if(best>=0)drag=best;else if(P.length<NP()){P.push({x:p.x,y:p.y});drag=P.length-1}
+ draw()};
+cv.onpointermove=e=>{if(drag<0)return;const p=ptr(e);P[drag]={x:p.x,y:p.y};draw()};
+cv.onpointerup=cv.onpointercancel=()=>{drag=-1;upd();draw()};
+$('un').onclick=()=>{P.pop();upd();draw()}; $('rs').onclick=()=>{P=[];SH=[null,null];AUTO=null;upd();draw()};
+
+function line(c,a,b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+const bx=(a,b)=>({x1:Math.min(a.x,b.x),x2:Math.max(a.x,b.x),y1:Math.min(a.y,b.y),y2:Math.max(a.y,b.y)});
+// lens outline: detected shape scaled into the (possibly adjusted) box, else rounded box
+function lensPath(c,b,sh,f){c.beginPath();
+ if(sh){sh.forEach((s,i)=>{const p=f({x:b.x1+s[0]*(b.x2-b.x1),y:b.y1+s[1]*(b.y2-b.y1)});i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});c.closePath();return}
+ const p1=f({x:b.x1,y:b.y1}),p2=f({x:b.x2,y:b.y2}),x=p1.x,y=p1.y,w=p2.x-p1.x,h=p2.y-p1.y,r=Math.min(w/4,h/4);
+ c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+// D-seg (flat top) near segment: t = top-centre (target px), w = segment width px, b = lens box (target px) for clipping
+function segPath(c,t,w,b){const R=w/2;c.save();c.beginPath();c.rect(b.x1,b.y1,b.x2-b.x1,b.y2-b.y1);c.clip();c.beginPath();
+ if(w>=.95*(b.x2-b.x1)){c.rect(b.x1,t.y,b.x2-b.x1,b.y2-t.y)}/* executive: full width */
+ else{const off=R*.32,th=Math.asin(off/R);c.arc(t.x,t.y+off,R,-th,Math.PI+th);c.closePath()}c.stroke();c.restore()}
+// overlay: f maps image px -> target px, u = line unit, pdf = true for the printed sheet
+function overlay(c,f,u,pdf){
+ const q=P.map(p=>f(p));c.lineWidth=u;c.lineCap='round';c.setLineDash([]);
+ if(q[0]&&q[1]&&!pdf){c.strokeStyle='#f5a623';line(c,q[0],q[1])}
+ [[5,6,2,0],[7,8,3,1]].forEach(([a,b,e,s])=>{
+  if(!q[a]||!q[b])return;
+  const B=bx(q[a],q[b]);c.strokeStyle='#14b8c8';c.strokeRect(B.x1,B.y1,B.x2-B.x1,B.y2-B.y1);
+  if(SH[s]){c.setLineDash([u*2,u*2]);lensPath(c,bx(P[a],P[b]),SH[s],f);c.stroke();c.setLineDash([])}
+  if(q[e]){c.strokeStyle='#e11d48';c.setLineDash([u*4,u*3]);
+   line(c,{x:q[e].x,y:B.y1},{x:q[e].x,y:B.y2});line(c,{x:B.x1,y:q[e].y},{x:B.x2,y:q[e].y});c.setLineDash([])}
+ });
+ const o=calc();
+ if(o&&!o.err&&o.bif)[[9,'od',5,6],[10,'os',7,8]].forEach(([i,k,a,b])=>{if(!q[i])return;const e=o[k],B=bx(q[a],q[b]),t={x:f(e.segC).x,y:q[i].y};
+  c.strokeStyle='#16a34a';c.lineWidth=u;segPath(c,t,e.segWpx*(B.x2-B.x1)/(e.boxWpx),B)});
+ if(q[4]){c.strokeStyle='#8b5cf6';c.setLineDash([u*4,u*3]);
+  const ys=q.slice(5,9).map(p=>p.y);const a=ys.length?Math.min(...ys):q[4].y-u*30,b=ys.length?Math.max(...ys):q[4].y+u*30;
+  line(c,{x:q[4].x,y:a},{x:q[4].x,y:b});c.setLineDash([])}
+ [2,3].forEach(i=>{const p=q[i];if(!p)return;const r=u*6;c.strokeStyle='#e11d48';c.beginPath();c.arc(p.x,p.y,r,0,7);c.stroke();
+  line(c,{x:p.x-r*1.8,y:p.y},{x:p.x+r*1.8,y:p.y});line(c,{x:p.x,y:p.y-r*1.8},{x:p.x,y:p.y+r*1.8});
+  c.fillStyle='#e11d48';c.font='bold '+u*8+'px Arial';c.textAlign='center';c.fillText(i==2?'OD':'OS',p.x,p.y-r*2.2)});
+ if(!pdf)q.forEach((p,i)=>{if(i==2||i==3)return;c.fillStyle=i<2?'#f5a623':i==4?'#8b5cf6':i>8?'#16a34a':'#14b8c8';c.beginPath();c.arc(p.x,p.y,u*2.6,0,7);c.fill()});
+}
+function draw(){
+ if(!im)return;const d=cv.width/im.width;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+ overlay(cx,p=>({x:p.x*d,y:p.y*d}),Math.max(2,cv.width/420),false);
+ if(drag>=0&&P[drag]){const p=P[drag],r=cv.width*.15,z=3,s=r/(z*d),left=p.x*d>cv.width*.5||p.y*d>cv.height*.5?false:true;
+  const ox=left?cv.width-r-8:r+8,oy=r+8;cx.save();cx.beginPath();cx.arc(ox,oy,r,0,7);cx.clip();
+  cx.drawImage(im,p.x-s,p.y-s,2*s,2*s,ox-r,oy-r,2*r,2*r);cx.strokeStyle='#e11d48';cx.lineWidth=1.5;
+  line(cx,{x:ox-r,y:oy},{x:ox+r,y:oy});line(cx,{x:ox,y:oy-r},{x:ox,y:oy+r});cx.restore();
+  cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(ox,oy,r,0,7);cx.stroke()}
+}
+
+// ---- measurements ----
+const RC=25.5; // frame plane -> eye centre of rotation (12 vertex + 13.5) mm
+function calc(){
+ if(P.length<9)return null;const L=parseFloat($('refl').value);if(!(L>0))return{err:'أدخل الطول المعروف بالملم'};
+ const sc=Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y)/L, mm=v=>v/sc;
+ if(!isFinite(sc)||sc<=0)return{err:'نقطتا المرجع متطابقتان'};
+ const R=bx(P[5],P[6]),Lb=bx(P[7],P[8]),nose=P[4],D=(parseFloat($('cd').value)||35)*10,
+  cf=$('cv1').checked?(D+RC)/D:1,W=(parseFloat($('wd').value)||40)*10,bif=isB()&&P.length>=11,sgw=parseFloat($('sgw').value)||28;
+ const eye=(pu,b,st)=>{const cxb=(b.x1+b.x2)/2,cyb=(b.y1+b.y2)/2,raw=mm(Math.abs(pu.x-nose.x)),pd=raw*cf,fpd=mm(Math.abs(cxb-nose.x)),dir=Math.sign(nose.x-pu.x)||1;
+  const ocx=nose.x-dir*pd*sc; // far optical centre x (corrected) in image px
+  const cr=[[b.x1,b.y1],[b.x2,b.y1],[b.x1,b.y2],[b.x2,b.y2]],ed=2*mm(Math.max(...cr.map(c=>Math.hypot(c[0]-ocx,c[1]-pu.y))));
+  const e={pd,raw,ocx,h:mm(b.y2-pu.y),A:mm(b.x2-b.x1),B:mm(b.y2-b.y1),dec:fpd-pd,vo:mm(cyb-pu.y),bl:Math.ceil(ed+2),boxWpx:b.x2-b.x1};
+  if(st){e.inset=pd*RC/(W+RC);e.npd=pd-e.inset;e.seg=mm(b.y2-st.y);e.drop=mm(st.y-pu.y);e.segC={x:ocx+dir*e.inset*sc,y:st.y};e.segWpx=(sgw>=60?e.A:Math.min(sgw,e.A))*sc}
+  return e};
+ const o={sc,L,R,Lb,cf,D,W,bif,sgw,od:eye(P[2],R,bif&&P[9]),os:eye(P[3],Lb,bif&&P[10]),dbl:mm(Lb.x1-R.x2)};
+ o.pd=o.od.pd+o.os.pd;o.rawpd=mm(Math.abs(P[3].x-P[2].x));
+ o.tilt=Math.atan2(P[3].y-P[2].y,P[3].x-P[2].x)*180/Math.PI;o.rtilt=Math.atan2(P[1].y-P[0].y,P[1].x-P[0].x)*180/Math.PI;
+ o.prog=$('lt').value==='p';o.cor=parseFloat($('cor').value)||14;return o;
+}
+const f1=v=>v.toFixed(1), sg=v=>(v>0?'+':'')+v.toFixed(1);
+function rows(o){const r=[['Mono PD far (mm)',f1(o.od.pd),f1(o.os.pd),1],[o.prog?'Fitting cross height (mm)':'OC height from box bottom (mm)',f1(o.od.h),f1(o.os.h),1]];
+ if(o.bif)r.push(['Segment height (mm)',f1(o.od.seg),f1(o.os.seg),1],['Seg top below pupil (mm)',f1(o.od.drop),f1(o.os.drop)],['Near inset per eye (mm)',f1(o.od.inset),f1(o.os.inset),1],['Mono PD near (mm)',f1(o.od.npd),f1(o.os.npd)]);
+ return r.concat([['Box width A (mm)',f1(o.od.A),f1(o.os.A)],['Box height B (mm)',f1(o.od.B),f1(o.os.B)],['Decentration (+in / -out)',sg(o.od.dec),sg(o.os.dec)],
+ ['Vertical offset (+ pupil above center)',sg(o.od.vo),sg(o.os.vo)],['Min. blank diameter (mm)',o.od.bl,o.os.bl]])}
+function warns(o){const w=[];if(Math.abs(o.tilt)>3)w.push('ميلان الرأس '+f1(o.tilt)+'° — أعد التصوير بوضعية مستقيمة');
+ if(Math.abs(o.rtilt)>5)w.push('خط المرجع مائل — اجعل البطاقة أفقية');
+ if(Math.abs(o.od.A-o.os.A)>1.5||Math.abs(o.od.B-o.os.B)>1.5)w.push('أبعاد العدستين غير متطابقة — راجع نقاط الزوايا');
+ if(o.prog)['od','os'].forEach(k=>{if(o[k].h<o.cor)w.push((k=='od'?'OD':'OS')+': ارتفاع التركيب '+f1(o[k].h)+' أقل من طول الممر '+o.cor)});
+ if(o.bif)['od','os'].forEach(k=>{const e=o[k];if(e.seg<10)w.push((k=='od'?'OD':'OS')+': ارتفاع قطعة القراءة '+f1(e.seg)+' ملم صغير جدًا — الإطار ضيق لعدسة Bifocal');
+  if(e.drop<1||e.drop>9)w.push((k=='od'?'OD':'OS')+': أعلى قطعة القراءة على بعد '+f1(e.drop)+' ملم من الحدقة — راجع النقطة الخضراء')});
+ if(o.bif&&Math.abs(o.od.seg-o.os.seg)>1.5)w.push('فرق ارتفاع قطعة القراءة بين العينين '+f1(Math.abs(o.od.seg-o.os.seg))+' ملم — تأكد من استقامة الرأس والإطار');
+ if(AUTO){const ref=$('refm').value;if(ref==='card'&&!AUTO.card)w.push('لم تُكتشف البطاقة تلقائيًا — ضع النقطتين البرتقاليتين على طرفي البطاقة');
+  if(ref==='card'&&AUTO.card&&AUTO.irisPpm){const k=o.sc/AUTO.irisPpm;if(k<.86||k>1.16)w.push('مقياس البطاقة يختلف عن المتوقع من حجم القزحية — تأكد أن البطاقة بمستوى الإطار وأن النقطتين على طرفيها')}
+  AUTO.lowConf.forEach(t=>w.push(t));if(Math.abs(AUTO.yaw)>.06)w.push('الوجه ملتفت قليلًا لجهة — الأفضل إعادة التصوير والوجه مقابل للكاميرا تمامًا')}
+ return w}
+
+function upd(){
+ const n=P.length,N=NP();$('pg').style.width=(Math.min(n,N)/N*100)+'%';
+ if(!$('au').disabled||!im)$('hint').textContent=n<N?`الخطوة ${n+1}/${N}: ${instr(n)}`:'اكتملت النقاط ✓ راجعها بالسحب';
+ $('un').disabled=!n;const o=calc();$('res').classList.toggle('hide',!o);if(!o)return;
+ if(o.err){$('tb').innerHTML='';$('sm').textContent=o.err;$('wr').innerHTML='';$('pdf').disabled=true;return}
+ $('pdf').disabled=false;
+ $('tb').innerHTML='<tr><th></th><th>OD</th><th>OS</th></tr>'+rows(o).map(r=>`<tr${r[3]?' class="k"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ $('sm').textContent=`PD الكلي للبعيد ${f1(o.pd)} ملم`+(o.cf>1?` (المقاس في الصورة ${f1(o.rawpd)})`:'')+(o.bif?` — للقريب ${f1(o.od.npd+o.os.npd)} ملم`:'')+` — جسر الإطار DBL ${f1(o.dbl)} ملم`;
+ $('wr').innerHTML=warns(o).map(t=>`<div class="wn">⚠ ${t}</div>`).join('');
+ $('pm').textContent='اطبع الملف بحجم 100% (بدون ملاءمة الصفحة)، وتحقق أن الشريط المدرّج = 100 ملم.';
+}
+
+function sheet(o){
+ const k=8,W=210*k,H=297*k,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';
+ g.font='bold '+8*k+'px Tahoma,Arial';g.textAlign='right';g.direction='rtl';g.fillText('العين للبصريات',200*k,18*k);
+ g.direction='ltr';g.textAlign='left';g.font='bold '+5*k+'px Arial';g.fillText('Optical Center Measurement',10*k,13*k);
+ g.font=4*k+'px Tahoma,Arial';g.fillStyle='#444';
+ g.fillText('Patient: '+($('nm').value||'-'),10*k,21*k);g.textAlign='right';g.fillText(new Date().toISOString().slice(0,10),200*k,25*k);
+ g.fillStyle='#111';g.fillRect(10*k,28*k,190*k,.4*k);
+ const rs=rows(o);let y=34;g.textAlign='left';g.font='bold '+3.8*k+'px Arial';
+ g.textAlign='center';g.fillText('OD',150*k,y*k);g.fillText('OS',182*k,y*k);y+=7;
+ rs.forEach(r=>{g.font=(r[3]?'bold ':'')+3.4*k+'px Arial';g.textAlign='left';g.fillText(r[0],10*k,y*k);g.textAlign='center';g.fillText(r[1],150*k,y*k);g.fillText(r[2],182*k,y*k);
+  g.fillStyle='#ddd';g.fillRect(10*k,(y+2)*k,190*k,.2*k);g.fillStyle='#111';y+=6.5});
+ g.textAlign='left';g.font=3.4*k+'px Arial';
+ g.fillText(`Total PD far ${f1(o.pd)} mm${o.bif?'  near '+f1(o.od.npd+o.os.npd):''}  |  DBL ${f1(o.dbl)} mm  |  ${o.prog?'Progressive (corridor '+o.cor+' mm)':o.bif?'Bifocal D-seg '+(o.sgw>=60?'Executive':o.sgw+' mm')+', reading '+o.W/10+' cm':'Single vision'}  |  Ref ${o.L} mm`,10*k,y*k);y+=7;
+ // real-size photo
+ const pad=8*o.sc,sx=Math.max(0,Math.min(o.R.x1,o.Lb.x1)-pad),sy=Math.max(0,Math.min(o.R.y1,o.Lb.y1)-pad),
+  ex=Math.min(im.width,Math.max(o.R.x2,o.Lb.x2)+pad),ey=Math.min(im.height,Math.max(o.R.y2,o.Lb.y2)+pad),
+  kk=k/o.sc,sw=ex-sx,sh=ey-sy,ox=Math.max(0,(W-sw*kk)/2),oy=y*k;
+ g.save();g.beginPath();g.rect(ox,oy,sw*kk,sh*kk);g.clip();g.drawImage(im,sx,sy,sw,sh,ox,oy,sw*kk,sh*kk);
+ overlay(g,p=>({x:ox+(p.x-sx)*kk,y:oy+(p.y-sy)*kk}),2.2,true);g.restore();
+ g.strokeStyle='#999';g.lineWidth=1;g.strokeRect(ox,oy,sw*kk,sh*kk);
+ // true-size outline
+ const y0=oy+sh*kk+6*k;g.fillStyle='#111';g.textAlign='left';g.font='bold '+3.6*k+'px Arial';g.fillText('Frame outline - actual size (1:1)'+(SH[0]?', detected lens shape':', rounded-box approximation'),10*k,y0+4*k);
+ const top=Math.min(o.R.y1,o.Lb.y1),bot=Math.max(o.R.y2,o.Lb.y2),X=x=>W/2+(x-P[4].x)/o.sc*k,Y=y=>y0+12*k+(y-top)/o.sc*k,F=p=>({x:X(p.x),y:Y(p.y)});
+ g.strokeStyle='#111';g.lineWidth=2.2;lensPath(g,o.R,SH[0],F);g.stroke();lensPath(g,o.Lb,SH[1],F);g.stroke();
+ const t1=Math.min(o.R.y1,o.Lb.y1),by=Y(t1+(Math.min(o.R.y2,o.Lb.y2)-t1)*.25);line(g,{x:X(o.R.x2),y:by},{x:X(o.Lb.x1),y:by});
+ g.setLineDash([12,8]);g.strokeStyle='#8b5cf6';line(g,{x:X(P[4].x),y:Y(top)-4*k},{x:X(P[4].x),y:Y(bot)+4*k});
+ g.strokeStyle='#e11d48';[[2,o.R,o.od],[3,o.Lb,o.os]].forEach(([i,b,e])=>{line(g,{x:X(b.x1),y:Y(P[i].y)},{x:X(b.x2),y:Y(P[i].y)});line(g,{x:X(e.ocx),y:Y(b.y1)},{x:X(e.ocx),y:Y(b.y2)})});g.setLineDash([]);
+ if(o.bif)[[o.R,o.od],[o.Lb,o.os]].forEach(([b,e])=>{g.strokeStyle='#16a34a';g.lineWidth=2.2;segPath(g,F(e.segC),e.segWpx/o.sc*k,{x1:X(b.x1),x2:X(b.x2),y1:Y(b.y1),y2:Y(b.y2)});
+  g.fillStyle='#16a34a';g.font='bold '+2.8*k+'px Arial';g.textAlign='center';g.fillText(`SEG ${f1(e.seg)}  inset ${f1(e.inset)}`,X(e.segC.x),Y(b.y2)+16*k)});
+ [[2,o.R,o.od],[3,o.Lb,o.os]].forEach(([i,b,e])=>{const x=X(e.ocx),y=Y(P[i].y),r=2.5*k,cxm=(X(b.x1)+X(b.x2))/2;g.strokeStyle='#e11d48';g.lineWidth=2.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();line(g,{x:x-r*1.8,y},{x:x+r*1.8,y});line(g,{x,y:y-r*1.8},{x,y:y+r*1.8});
+  g.fillStyle='#e11d48';g.font='bold '+3.2*k+'px Arial';g.textAlign='center';g.fillText(`PD ${f1(e.pd)}   H ${f1(e.h)}`,cxm,Y(b.y2)+6*k);g.fillStyle='#111';g.fillText(`A ${f1(e.A)} x B ${f1(e.B)}`,cxm,Y(b.y2)+11*k)});
+ g.fillStyle='#111';g.textAlign='center';g.font='bold '+3.2*k+'px Arial';g.fillText('DBL '+f1(o.dbl),X(P[4].x),by-2*k);
+ let ry=Y(bot)+(o.bif?26:22)*k;g.strokeStyle='#000';g.fillStyle='#000';g.lineWidth=2;const rx=(W-100*k)/2;line(g,{x:rx,y:ry},{x:rx+100*k,y:ry});
+ for(let i=0;i<=100;i++){const h=i%10==0?4*k:i%5==0?3*k:1.8*k;line(g,{x:rx+i*k,y:ry},{x:rx+i*k,y:ry+h})}
+ g.font=3*k+'px Arial';g.textAlign='center';for(let i=0;i<=100;i+=10)g.fillText(i,rx+i*k,ry+8*k);
+ g.fillStyle='#555';g.font=3.2*k+'px Arial';g.fillText('Print at 100% (no fit-to-page). Ruler = 100 mm. Place the lens on the outline to compare.',W/2,ry+14*k);
+ return c;
+}
+$('pdf').onclick=async()=>{
+ const o=calc();if(!o||o.err)return;const c=sheet(o);
+ const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);
+ const name='optical-center-'+(($('nm').value||'client').replace(/[^\p{L}\p{N}]+/gu,'-'))+'.pdf';
+ if(window.claude&&claude.use){try{const d=await claude.use('downloads');if(d){await d.save({filename:name,data:doc.output('blob')});$('pm').textContent='تم الحفظ ✓';return}}catch(e){if(e&&e.code==='declined'){$('pm').textContent='تم الإلغاء.';return}}}
+ try{doc.save(name);$('pm').textContent='تم الحفظ ✓'}catch(_){$('pm').textContent='تعذّر الحفظ'}
+};
+
+// ================= on-device face analysis (MediaPipe Face Landmarker) =================
+const MPB=window.MP_BASE||'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+ MDL=window.MP_MODEL||'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+let MP=null,FLI=null,FLV=null;
+async function mpLoad(){if(!MP){const m=await import(MPB+'/vision_bundle.mjs');MP={m,fs:await m.FilesetResolver.forVisionTasks(MPB+'/wasm')}}return MP}
+async function mkLM(mode){const {m,fs}=await mpLoad();const mk=d=>m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MDL,delegate:d},runningMode:mode,numFaces:1});
+ try{return await mk('GPU')}catch(_){return await mk('CPU')}}
+const EYE=[[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],[263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466]],
+ LOWER=[[33,7,163,144,145,153,154,155,133],[263,249,390,373,374,380,381,382,362]];
+
+// grayscale crop of the photo: region (x,y,w,h) in image px, scaled by s
+function gray(x,y,w,h,s){x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));w=Math.min(im.width-x,Math.ceil(w));h=Math.min(im.height-y,Math.ceil(h));
+ const W=Math.max(8,Math.round(w*s)),H=Math.max(8,Math.round(h*s)),c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,x,y,w,h,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data,v=new Float32Array(W*H);for(let i=0;i<W*H;i++)v[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ const b=v.slice();for(let yy=1;yy<H-1;yy++)for(let xx=1;xx<W-1;xx++){let t=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)t+=v[(yy+j)*W+xx+i]*(i||j?(i&&j?1:2):4);b[yy*W+xx]=t/16}
+ const gx=new Float32Array(W*H),gy=new Float32Array(W*H);
+ for(let yy=1;yy<H-1;yy++)for(let xx=1;xx<W-1;xx++){const i=yy*W+xx;
+  gx[i]=(b[i-W+1]+2*b[i+1]+b[i+W+1]-b[i-W-1]-2*b[i-1]-b[i+W-1])/8;gy[i]=(b[i+W-1]+2*b[i+W]+b[i+W+1]-b[i-W-1]-2*b[i-W]-b[i-W+1])/8}
+ return{W,H,x,y,s,v:b,gx,gy,to:p=>({x:(p.x-x)*s,y:(p.y-y)*s}),from:p=>({x:p.x/s+x,y:p.y/s+y})}}
+const samp=(G,a,x,y)=>{if(x<0||y<0||x>G.W-2||y>G.H-2)return NaN;const i=x|0,j=y|0,fx=x-i,fy=y-j,k=j*G.W+i;
+ return a[k]*(1-fx)*(1-fy)+a[k+1]*fx*(1-fy)+a[k+G.W]*(1-fx)*fy+a[k+G.W+1]*fx*fy};
+function inPoly(p,pl){let c=false;for(let i=0,j=pl.length-1;i<pl.length;j=i++){const a=pl[i],b=pl[j];if((a.y>p.y)!=(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)c=!c}return c}
+function circleFit(pts){let sx=0,sy=0,sxx=0,syy=0,sxy=0,sxz=0,syz=0,sz=0;const n=pts.length;
+ pts.forEach(p=>{const z=p.x*p.x+p.y*p.y;sx+=p.x;sy+=p.y;sxx+=p.x*p.x;syy+=p.y*p.y;sxy+=p.x*p.y;sxz+=p.x*z;syz+=p.y*z;sz+=z});
+ const A=[[sxx,sxy,sx],[sxy,syy,sy],[sx,sy,n]],B=[-sxz,-syz,-sz],det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+ const d=det(A);if(!d)return null;const s=[0,1,2].map(c=>det(A.map((r,i)=>r.map((v,j)=>j===c?B[i]:v)))/d),x=-s[0]/2,y=-s[1]/2;return{x,y,r:Math.sqrt(Math.max(0,x*x+y*y-s[2]))}}
+// sub-pixel iris centre: fit a circle to the iris/sclera boundary along side rays (avoids eyelids)
+function refineIris(c0,r0){const s=Math.min(1,40/r0),G=gray(c0.x-2*r0,c0.y-2*r0,4*r0,4*r0,s),c=G.to(c0),r=r0*s,pts=[];
+ for(let a=-55;a<=235;a+=5){if(a>55&&a<125)continue;const t=a*Math.PI/180,dx=Math.cos(t),dy=Math.sin(t);let best=0,bt=0,prev=NaN,pr=[];
+  for(let q=.55*r;q<=1.5*r;q+=.5){const v=samp(G,G.v,c.x+dx*q,c.y+dy*q);pr.push([q,v])}
+  for(let i=2;i<pr.length-2;i++){const dv=pr[i+2][1]-pr[i-2][1];if(dv>best){best=dv;bt=i}}
+  if(best>6&&bt>2&&bt<pr.length-3){const f=i=>pr[i+2][1]-pr[i-2][1],a1=f(bt-1),a2=f(bt),a3=f(bt+1),off=(a1-a3)/(2*(a1-2*a2+a3)||1);const q=pr[bt][0]+Math.max(-1,Math.min(1,off))*.5;pts.push({x:c.x+dx*q,y:c.y+dy*q})}}
+ let fit=null,ps=pts;for(let it=0;it<3&&ps.length>=8;it++){fit=circleFit(ps);if(!fit)break;const res=ps.map(p=>Math.abs(Math.hypot(p.x-fit.x,p.y-fit.y)-fit.r)),lim=Math.max(.8,[...res].sort((a,b)=>a-b)[Math.floor(res.length*.7)]*1.8);ps=ps.filter((p,i)=>res[i]<=lim)}
+ if(!fit||ps.length<8||fit.r<.75*r||fit.r>1.3*r||Math.hypot(fit.x-c.x,fit.y-c.y)>.4*r)return{p:c0,r:r0,ok:false};
+ return{p:G.from(fit),r:fit.r/s,ok:true}}
+// inner rim of the frame opening around a pupil: optimal closed contour in polar edge map (dynamic programming)
+function rimContour(pu,ppm,eyePoly){const s=Math.min(1,4/ppm),q=ppm*s,G=gray(pu.x-48*ppm,pu.y-38*ppm,96*ppm,76*ppm,s),c=G.to(pu),
+ NA=120,r0=Math.round(5*q),r1=Math.round(42*q),NR=r1-r0+1,E=new Float32Array(NA*NR).fill(-1),SG=new Int8Array(NA*NR),I=new Float32Array(NA*NR),ep=eyePoly.map(G.to),ec={x:ep.reduce((a,p)=>a+p.x,0)/ep.length,y:ep.reduce((a,p)=>a+p.y,0)/ep.length},
+ epd=ep.map(p=>({x:ec.x+(p.x-ec.x)*1.35,y:ec.y+(p.y-ec.y)*1.6})),vals=[];
+ const ell=(t,a,b)=>q/Math.sqrt((Math.cos(t)/a)**2+(Math.sin(t)/b)**2);
+ for(let a=0;a<NA;a++){const t=a*2*Math.PI/NA,dx=Math.cos(t),dy=Math.sin(t),mn=ell(t,13,7.5),mx=ell(t,40,31);
+  for(let r=r0;r<=r1;r++){if(r<mn||r>mx)continue;const x=c.x+dx*r,y=c.y+dy*r,gxv=samp(G,G.gx,x,y);if(isNaN(gxv))continue;
+   const sv=gxv*dx+samp(G,G.gy,x,y)*dy;let v=Math.abs(sv);if(inPoly({x,y},epd))v*=.15;E[a*NR+r-r0]=v;SG[a*NR+r-r0]=sv>0?1:-1;I[a*NR+r-r0]=samp(G,G.v,x,y);vals.push(v)}}
+ if(vals.length<100)return null;vals.sort((a,b)=>a-b);const p95=vals[Math.floor(vals.length*.95)]||1;for(let i=0;i<E.length;i++)if(E[i]>=0)E[i]=Math.min(1.5,E[i]/p95);
+ const M=Math.round(NA*1.5),S=new Float32Array(M*NR),BK=new Int16Array(M*NR),lam=.25,mu=.04;
+ for(let i=0;i<M;i++){const a=i%NA;for(let r=0;r<NR;r++){const e=E[a*NR+r];const base=(e<0?-2:e)-lam*r/NR;
+  if(!i){S[r]=base;continue}const J=Math.max(2,Math.round((r+r0)*.09));let best=-1e9,bk=r;
+  for(let d=-J;d<=J;d++){const rr=r+d;if(rr<0||rr>=NR)continue;const v=S[(i-1)*NR+rr]-mu*Math.abs(d);if(v>best){best=v;bk=rr}}
+  S[i*NR+r]=base+best;BK[i*NR+r]=bk}}
+ let r=0;for(let k=1;k<NR;k++)if(S[(M-1)*NR+k]>S[(M-1)*NR+r])r=k;const path=new Int16Array(M);for(let i=M-1;i>=0;i--){path[i]=r;if(i)r=BK[i*NR+r]}
+ const st=Math.round(NA/4),rad=new Float32Array(NA),rp0=new Int16Array(NA),inn=new Int16Array(NA).fill(-1),T=Math.round(8*q),bm=(a,u,v)=>{let t=0,n=0;for(let r=Math.max(0,u);r<Math.min(NR,v);r++){t+=I[a*NR+r];n++}return n?t/n:NaN};let conf=0,nf=0;
+ for(let i=st;i<st+NA;i++){const a=i%NA,rp=path[i],e0=E[a*NR+rp],sg=SG[a*NR+rp];rp0[a]=rp;conf+=Math.max(0,e0);
+  // is the chosen edge the OUTER edge of the rim? look inward for an opposite-polarity edge bounding a rim band
+  for(let rr=rp-3;rr>=Math.max(1,rp-T);rr--){const k=a*NR+rr,e=E[k];if(e<.4*e0||SG[k]!==-sg||e<E[k-1]||e<E[k+1])continue;
+   const band=bm(a,rr+1,rp),ins=bm(a,rr-4,rr-1),out=bm(a,rp+1,rp+5);if((band<ins-6&&band<out-6)||(band>ins+6&&band>out+6)){inn[a]=rr;nf++;break}}}
+ const th=[];for(let a=0;a<NA;a++)if(inn[a]>=0)th.push(rp0[a]-inn[a]);th.sort((x,y)=>x-y);const mt=th.length?th[th.length>>1]:0;
+ // polarity of an outer rim edge = majority sign of edges where a rim band was found
+ let ps=0;for(let a=0;a<NA;a++)if(inn[a]>=0)ps+=SG[a*NR+rp0[a]];const os=ps>=0?1:-1;
+ for(let a=0;a<NA;a++){let r=rp0[a];if(inn[a]>=0&&Math.abs(rp0[a]-inn[a]-mt)<=Math.max(3,mt*.6))r=inn[a];else if(nf>=NA*.15&&SG[a*NR+r]===os)r=Math.max(0,r-mt);rad[a]=r+r0}
+ const sm=[...rad].map((_,a)=>{const v=[-2,-1,0,1,2].map(d=>rad[(a+d+NA)%NA]).sort((x,y)=>x-y);return v[2]});
+ const sm2=sm.map((_,a)=>[-2,-1,0,1,2].reduce((t,d)=>t+sm[(a+d+NA)%NA],0)/5);
+ const pts=sm2.map((rr,a)=>{const t=a*2*Math.PI/NA;return G.from({x:c.x+Math.cos(t)*rr,y:c.y+Math.sin(t)*rr})});
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),b={x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys)};
+ return{pts,b,conf:conf/NA,shape:pts.map(p=>[(p.x-b.x1)/(b.x2-b.x1),(p.y-b.y1)/(b.y2-b.y1)])}}
+// reference card: rectangle with aspect 85.6:54 whose size matches the iris-based scale; search with edge integrals
+function findCard(ppm,nose,pupY){const s=Math.min(1,2.6/ppm),q=ppm*s,G=gray(nose.x-115*ppm,pupY-125*ppm,230*ppm,185*ppm,s),W=G.W,H=G.H,
+ hx=new Float32Array((W+1)*H),vy=new Float32Array(W*(H+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)hx[y*(W+1)+x+1]=hx[y*(W+1)+x]+Math.abs(G.gy[y*W+x]);
+ for(let x=0;x<W;x++)for(let y=0;y<H;y++)vy[x*(H+1)+y+1]=vy[x*(H+1)+y]+Math.abs(G.gx[y*W+x]);
+ const ex=G.to({x:0,y:pupY}).y-6*q;let best=null;
+ for(let k=.8;k<=1.26;k+=.02){const w=Math.round(85.6*q*k),h=Math.round(54*q*k),m=Math.max(2,Math.round(w*.1)),mh=Math.max(2,Math.round(h*.15));
+  for(let y=1;y+h<H-1;y++){if(y+h>ex+20*q)break;for(let x=1;x+w<W-1;x++){
+   const T=(hx[y*(W+1)+x+w-m]-hx[y*(W+1)+x+m])/(w-2*m),Bt=(hx[(y+h)*(W+1)+x+w-m]-hx[(y+h)*(W+1)+x+m])/(w-2*m),
+    Lf=(vy[x*(H+1)+y+h-mh]-vy[x*(H+1)+y+mh])/(h-2*mh),Rt=(vy[(x+w)*(H+1)+y+h-mh]-vy[(x+w)*(H+1)+y+mh])/(h-2*mh);
+   const sc=Math.pow(T*Bt*Lf*Rt,.25);if(!best||sc>best.sc)best={sc,x,y,w,h}}}}
+ if(!best||best.sc<4)return null;
+ // sub-pixel refinement of left/right edges on full resolution
+ const tl=G.from({x:best.x,y:best.y}),br=G.from({x:best.x+best.w,y:best.y+best.h}),hh=br.y-tl.y,ys=tl.y+hh*.25,ye=tl.y+hh*.75,
+  edge=xc=>{const ww=Math.max(6,4/s),H2=gray(xc-ww,ys,2*ww,ye-ys,1),pr=new Float32Array(H2.W);
+   for(let x=1;x<H2.W-1;x++){let t=0;for(let y=1;y<H2.H-1;y++)t+=Math.abs(H2.gx[y*H2.W+x]);pr[x]=t}
+   let bi=1;for(let x=2;x<H2.W-2;x++)if(pr[x]>pr[bi])bi=x;const a1=pr[bi-1],a2=pr[bi],a3=pr[bi+1],off=(a1-a3)/(2*(a1-2*a2+a3)||1);return H2.x+bi+Math.max(-.5,Math.min(.5,off))};
+ const xl=edge(tl.x),xr=edge(br.x),ym=(tl.y+br.y)/2;return{l:{x:xl,y:ym},r:{x:xr,y:ym},sc:best.sc}}
+function rimFromPts(pts,conf){const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),b={x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys)};
+ return{pts,b,conf,shape:pts.map(p=>[(p.x-b.x1)/(b.x2-b.x1),(p.y-b.y1)/(b.y2-b.y1)])}}
+// mean edge strength along a contour (to compare candidate lens outlines on the same eye)
+function support(pts,ppm){const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),m=4*ppm,s=Math.min(1,4/ppm),G=gray(Math.min(...xs)-m,Math.min(...ys)-m,Math.max(...xs)-Math.min(...xs)+2*m,Math.max(...ys)-Math.min(...ys)+2*m,s);
+ let t=0,n=0;pts.forEach(p=>{const c=G.to(p);let best=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const a=samp(G,G.gx,c.x+dx,c.y+dy),b=samp(G,G.gy,c.x+dx,c.y+dy);if(!isNaN(a))best=Math.max(best,Math.hypot(a,b))}t+=best;n++});return n?t/n:0}
+function segTops(A){return[0,1].map(i=>{const pu=A.pupils[i];if($('sgr').value==='lim')return{x:pu.x,y:pu.y+A.irisR[i]};
+ const pl=A.lower[i];for(let j=0;j<pl.length-1;j++){const a=pl[j],b=pl[j+1];if((a.x-pu.x)*(b.x-pu.x)<=0&&a.x!==b.x)return{x:pu.x,y:a.y+(b.y-a.y)*(pu.x-a.x)/(b.x-a.x)}}
+ return{x:pu.x,y:Math.max(...pl.map(p=>p.y))}})}
+async function autoDetect(){
+ if(!im)return;$('au').disabled=true;const H=t=>$('hint').textContent=t;
+ try{H('جارٍ تحميل محلّل الوجه… (أول مرة فقط)');if(!FLI)FLI=await mkLM('IMAGE');
+  H('١/٣ تحديد ملامح الوجه والحدقتين…');await new Promise(r=>setTimeout(r,30));
+  const res=FLI.detect(im),lm=res.faceLandmarks&&res.faceLandmarks[0];if(!lm)throw{msg:'لم يُعثر على وجه في الصورة — صوّر الوجه بوضوح ومن الأمام'};
+  const L=i=>({x:lm[i].x*im.width,y:lm[i].y*im.height}),irisC=k=>L(k),irisRad=k=>[1,2,3,4].reduce((a,j)=>a+Math.hypot(L(k+j).x-L(k).x,L(k+j).y-L(k).y),0)/4;
+  let eyes=[{c:irisC(468),r:irisRad(468),poly:EYE[0],low:LOWER[0]},{c:irisC(473),r:irisRad(473),poly:EYE[1],low:LOWER[1]}];
+  // which is on the image left (= client's right eye, OD) — decide by position, not by model labels
+  eyes.forEach(e=>{e.polyPts=e.poly.map(L);e.lowPts=e.low.map(L)});eyes.sort((a,b)=>a.c.x-b.c.x);
+  const ref=eyes.map(e=>refineIris(e.c,e.r)),pupils=ref.map(r=>r.p),irisR=ref.map(r=>r.r),
+   ppm=(irisR[0]+irisR[1])/11.7; // px per mm from average iris diameter (≈11.7 mm)
+  const fl=L(234),fr=L(454),nt=L(1),yaw=(Math.hypot(nt.x-fl.x,nt.y-fl.y)-Math.hypot(fr.x-nt.x,fr.y-nt.y))/Math.hypot(fr.x-fl.x,fr.y-fl.y);
+  H('٢/٣ تتبّع حافة فتحة الإطار حول كل عين…');await new Promise(r=>setTimeout(r,30));
+  let rims=eyes.map((e,i)=>rimContour(pupils[i],ppm,e.polyPts));const lowConf=[];
+  const nb=L(168);let noseX;
+  if(rims[0]&&rims[1]){noseX=(rims[0].b.x2+rims[1].b.x1)/2;
+   const w=[0,1].map(i=>rims[i].b.x2-rims[i].b.x1),h=[0,1].map(i=>rims[i].b.y2-rims[i].b.y1);let bad=Math.abs(w[0]-w[1])>2*ppm||Math.abs(h[0]-h[1])>2*ppm;
+   if(bad){ // one lens probably mis-traced: test the mirror image of the other lens (about the face midline) against the edges
+    const mid=(L(168).x+(pupils[0].x+pupils[1].x)/2)/2,cand=[0,1].map(o=>{const mp=rims[1-o].pts.map(p=>({x:2*mid-p.x,y:p.y})),own=support(rims[o].pts,ppm),mir=support(mp,ppm);return{o,mp,k:mir/(own||1)}}).sort((a,b)=>b.k-a.k)[0];
+    if(cand.k>1.08){rims[cand.o]=rimFromPts(cand.mp,rims[1-cand.o].conf);noseX=(rims[0].b.x2+rims[1].b.x1)/2;bad=false;
+     lowConf.push('حافة عدسة '+(cand.o?'OS':'OD')+' غير واضحة — تم أخذها كصورة مرآة للعدسة الأخرى، راجعها')}}
+   if(bad)lowConf.push('العدستان المكتشفتان مختلفتان بالحجم — راجع زوايا الإطار');
+   if(Math.min(rims[0].conf,rims[1].conf)<.33)lowConf.push('حافة الإطار ضعيفة الوضوح (إطار رفيع أو شفاف؟) — راجع زوايا العدستين بدقة')}
+  else{noseX=nb.x;lowConf.push('تعذّر تتبّع حافة الإطار — ضع زوايا العدستين يدويًا');
+   rims=[0,1].map(i=>({b:{x1:pupils[i].x-25*ppm,x2:pupils[i].x+25*ppm,y1:pupils[i].y-18*ppm,y2:pupils[i].y+18*ppm},shape:null}))}
+  H('٣/٣ البحث عن البطاقة المرجعية…');await new Promise(r=>setTimeout(r,30));
+  const nose={x:noseX,y:(pupils[0].y+pupils[1].y)/2},refm=$('refm').value;let card=null,C0,C1;
+  if(refm==='card'){card=findCard(ppm,nose,Math.min(pupils[0].y,pupils[1].y));}
+  if(card){C0=card.l;C1=card.r}
+  else if(refm==='a'){const b=rims[0].b,y=(b.y1+b.y2)/2;C0={x:b.x1,y};C1={x:b.x2,y}}
+  else{const len=(parseFloat($('refl').value)||85.6)*ppm,y=Math.max(10,Math.min(rims[0].b.y1,rims[1].b.y1)-25*ppm);C0={x:nose.x-len/2,y};C1={x:nose.x+len/2,y}}
+  AUTO={pupils,irisR,irisPpm:ppm,lower:eyes.map(e=>e.lowPts),card,yaw,lowConf};
+  const bR=rims[0].b,bL=rims[1].b;SH=[rims[0].shape,rims[1].shape];
+  P=[C0,C1,pupils[0],pupils[1],nose,{x:bR.x1,y:bR.y1},{x:bR.x2,y:bR.y2},{x:bL.x1,y:bL.y1},{x:bL.x2,y:bL.y2}];
+  if(isB())P.push(...segTops(AUTO));
+  if(P.some(p=>!isFinite(p.x)||!isFinite(p.y)))throw{msg:'تعذّر التحديد التلقائي — حدّد النقاط يدويًا'};
+  $('au').disabled=false;upd();draw();
+  H('تم التحديد ✓ راجع النقاط بالسحب'+(refm==='card'&&!card?' — ضع النقطتين البرتقاليتين على طرفي البطاقة':refm==='c'?' — ضع النقطتين البرتقاليتين على طرفي الطول المعروف':'')+' ثم احفظ PDF')}
+ catch(e){console.error(e);$('au').disabled=false;upd();draw();H(e&&e.msg?e.msg:'تعذّر تحميل التحليل التلقائي (تحقق من الإنترنت) — حدّد النقاط يدويًا')}}
+$('au').onclick=autoDetect;
+
+// ---- camera with posture / distance guide (live face landmarks) ----
+let stm=null,fc='environment',ori={},fdT=0;
+function gd(){const t=[ori.t,ori.f].filter(Boolean);$('cs').textContent=t.length?t.join(' — '):'✓ الوضعية جيدة، ثبّت الهاتف وصوّر';$('sh').style.background=t.length?'':'#16a34a'}
+function ev(e){if(e.beta==null)return;const b=e.beta-90,g=e.gamma||0;ori.t=(Math.abs(b)<6&&Math.abs(g)<5)?'':`أمسك الهاتف عموديًا (${Math.round(b)}°، ${Math.round(g)}°)`;gd()}
+async function cam(){if(stm)stm.getTracks().forEach(t=>t.stop());
+ stm=await navigator.mediaDevices.getUserMedia({video:{facingMode:fc,width:{ideal:1920},height:{ideal:1440}},audio:false});
+ $('vd').srcObject=stm;$('vd').style.transform=fc==='user'?'scaleX(-1)':'none';await $('vd').play()}
+async function face(){try{if(!FLV)FLV=await mkLM('VIDEO')}catch(_){return}
+ fdT=setInterval(()=>{const v=$('vd');if(!v.videoWidth)return;try{const r=FLV.detectForVideo(v,performance.now()),lm=r.faceLandmarks&&r.faceLandmarks[0];
+  if(!lm)ori.f='وجّه الكاميرا نحو الوجه';else{const a=Math.atan2(lm[473].y-lm[468].y,lm[473].x-lm[468].x)*180/Math.PI,w=Math.abs(lm[454].x-lm[234].x),
+   yaw=(Math.abs(lm[1].x-lm[234].x)-Math.abs(lm[454].x-lm[1].x))/w;const roll=Math.abs(a)>90?180-Math.abs(a):Math.abs(a);
+   ori.f=roll>2.5?'عدّل ميلان رأس الزبون':Math.abs(yaw)>.06?'اجعل الوجه مقابلًا للكاميرا تمامًا (لا يلتفت)':w<.28?'اقترب قليلًا (≈35 سم)':w>.55?'ابتعد قليلًا (≈35 سم)':''}
+  gd()}catch(_){}},300)}
+$('b1').onclick=async()=>{
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission().catch(()=>0);await cam()}
+ catch(_){$('f1').click();return}
+ $('cm').classList.remove('hide');addEventListener('deviceorientation',ev);face();gd()};
+function closeCam(){clearInterval(fdT);ori={};removeEventListener('deviceorientation',ev);if(stm)stm.getTracks().forEach(t=>t.stop());stm=null;$('cm').classList.add('hide')}
+$('cl').onclick=closeCam;
+$('sw').onclick=async()=>{fc=fc==='user'?'environment':'user';try{await cam()}catch(_){}};
+$('sh').onclick=()=>{const v=$('vd'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+ c.toBlob(b=>{closeCam();loadImg(b)},'image/jpeg',.95)};
+// ---- PIN lock (deterrent only) ----
+const HP='0dbc0ec8bfe52fb885a36024bc4b740f3e893fada377a735a7bb7cf500f8d422';let bad=0,until=0;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function unlock(){$('lk').classList.add('hide')}
+try{if(sessionStorage.getItem('ok')===HP)unlock()}catch(_){}
+async function tryPin(){if(Date.now()<until){$('pe').textContent='انتظر دقيقة ثم أعد المحاولة';return}
+ if(await sha('alain-optics:'+$('pn').value.trim())===HP){try{sessionStorage.setItem('ok',HP)}catch(_){}unlock()}
+ else{bad++;$('pn').value='';$('pe').textContent='الرمز غير صحيح';if(bad>=5){until=Date.now()+60000;bad=0}}}
+$('pb').onclick=tryPin;$('pn').onkeydown=e=>{if(e.key==='Enter')tryPin()};
+upd();
+</script>
+</body>
+</html>
