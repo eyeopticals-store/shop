@@ -55,7 +55,7 @@ input[type=date]{min-height:48px;display:block;text-align:right}
 .fl{display:flex;gap:10px;align-items:center;max-width:1000px;margin:auto;padding:10px 16px 0}
 .fbtn{border:0;background:var(--ol);color:var(--bg);font:inherit;font-size:15px;border-radius:99px;padding:5px 16px;cursor:pointer}.fbtn i{font-style:normal;background:var(--pis);color:var(--ink);border-radius:99px;padding:0 8px;margin-right:6px}
 .clr{border:0;background:none;color:var(--ol);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-.p{position:relative}.fit{position:absolute;top:8px;right:8px;background:#EEF4E2;color:var(--ol);border:1px solid var(--pis);border-radius:99px;padding:0 10px;font-size:12px}
+.p{position:relative}.off{position:absolute;top:8px;left:8px;background:#C62828;color:#fff!important;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}s.was{color:var(--mut);font-size:.85em;margin-inline-start:6px}.fit{position:absolute;top:8px;right:8px;background:#EEF4E2;color:var(--ol);border:1px solid var(--pis);border-radius:99px;padding:0 10px;font-size:12px}
 .meas{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.meas em{font-style:normal;background:var(--bg);border-radius:6px;padding:0 6px;font-size:12px;color:var(--mut)}
 #fsh{position:fixed;inset:auto 0 0 0;top:auto;width:100%;max-width:560px;margin:0 auto;max-height:85vh;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:#fff}
 dialog::backdrop{background:#0006}
@@ -156,6 +156,8 @@ const WA='9647864642409';
 // ================================
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
+const hasOff=p=>+p.old_price>+p.price,offPct=p=>Math.round((1-p.price/p.old_price)*100);
+const PM=p=>M(p.price)+(hasOff(p)?`<s class="was">${M(p.old_price)}</s>`:'');
 const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
 // خصائص المنتج تُقرأ من حقل التفاصيل (يكتبها برنامج الموظفين بسطور مثل "لمن: رجالي")
@@ -170,7 +172,9 @@ const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل
 let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
 $('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
 async function load(){
- const[a,b]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false})]);
+ const[a,b,c]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').eq('key','lens_prices').maybeSingle()]);
+ // أسعار العدسات المحفوظة من برنامج الموظفين تتقدم على القيم أعلاه
+ const lp=c&&c.data&&c.data.value;if(lp)LENS.forEach(x=>{if(x[0] in lp)x[2]=lp[x[0]]===''||lp[x[0]]==null?null:+lp[x[0]]});
  cats=a.data||[];prods=b.data||[];prods.forEach(p=>p._a=attrs(p));
  if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
 const nF=()=>F.g.length+F.s.length+F.m.length+(F.pr>=0?1:0);
@@ -179,7 +183,7 @@ const list=()=>prods.filter(p=>(cat=='all'||p.category_id==cat)&&okF(p));
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
  const l=list(),n=nF();$('fcnt').textContent=n;$('fclr').hidden=!n;
- $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${M(p.price)}</span>${meas(p._a)}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${hasOff(p)?`<span class="off">خصم ${offPct(p)}%</span>`:''}${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${PM(p)}</span>${meas(p._a)}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
 function fdraw(){
  $('fbody').innerHTML=FG.map(([k,t])=>{const v=[...new Set(prods.map(p=>p._a[k]).filter(Boolean))];return v.length?`<div class="lb2">${t}</div><div class="opts">${v.map(x=>`<button type="button" class="opt ${F[k].includes(x)?'on':''}" data-fk="${k}" data-fv="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}).join('')
  +`<div class="lb2">السعر</div><div class="opts">${PR.map((r,i)=>`<button type="button" class="opt ${F.pr==i?'on':''}" data-fpr="${i}">${r[0]}</button>`).join('')}</div>`;
@@ -209,7 +213,7 @@ function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
 function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
  imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;rxc='';li=-1;
  gal(0);opts();
- $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${M(cur.price)}</span> ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
+ $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
  const tags=[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
  $('fitw').innerHTML=(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+meas(a);
  $('det').innerHTML=a.rest?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(a.rest)}</div>`:'';
