@@ -1,0 +1,56 @@
+name: Store health
+
+# Runs every day. It keeps the free Supabase project active (Supabase pauses
+# free projects after 7 days without use) and fails, so GitHub emails the
+# owner, if the store or its database stops answering.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SB_URL: https://fpqmfeuijjmcdoppyxtx.supabase.co
+      SB_KEY: sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG
+      SITE: https://eyeopticals-store.github.io/shop/
+    steps:
+      - name: Store page answers
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE")
+          echo "Store page: HTTP $code"
+          [ "$code" = 200 ]
+
+      - name: Database answers (also keeps the project active)
+        run: |
+          for t in products categories; do
+            out=$(curl -s -w '\n%{http_code}' "$SB_URL/rest/v1/$t?select=id" \
+              -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+              -H "Prefer: count=exact" -H "Range: 0-0" -D headers.txt)
+            code=$(echo "$out" | tail -1)
+            count=$(grep -i '^content-range' headers.txt | sed 's/.*\///' | tr -d '\r')
+            echo "$t: HTTP $code, rows: $count"
+            echo "- $t: $count rows" >> "$GITHUB_STEP_SUMMARY"
+            [ "$code" = 200 ] || [ "$code" = 206 ]
+          done
+
+      - name: Product files size
+        run: |
+          curl -s -X POST "$SB_URL/storage/v1/object/list/products" \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"prefix":"","limit":10000}' > files.json
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("files.json"))
+          if not isinstance(d, list):
+              print("- product files: list not allowed", d); raise SystemExit
+          size = sum((f.get("metadata") or {}).get("size", 0) for f in d)
+          big = sorted(d, key=lambda f: -(f.get("metadata") or {}).get("size", 0))[:5]
+          print(f"- product files: {len(d)} files, {size/1048576:.1f} MB of 1024 MB")
+          for f in big:
+              print(f"  - {f['name']}: {(f.get('metadata') or {}).get('size',0)/1048576:.1f} MB")
+          if size > 800 * 1048576:
+              print("- WARNING: product files above 800 MB"); raise SystemExit(1)
+          PY
