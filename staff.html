@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الإدارة"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.json">
 <title>إدارة العين للبصريات</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html{color-scheme:only light;background:#FBF8EF;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
@@ -12,7 +12,7 @@ html{color-scheme:only light;background:#FBF8EF;-webkit-text-size-adjust:100%;te
 input,select,textarea,button{-webkit-appearance:none;appearance:none}
 input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
 :root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--card:#fff;--line:#E3E8D5;--mut:#6B7560}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.6 'Aref Ruqaa',serif;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
 #view{padding:16px;max-width:640px;margin:auto}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--pis);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;border:0;background:none;font:inherit;color:#23291C;padding:10px 0;border-radius:12px}nav .on{background:#fff6}
@@ -32,6 +32,7 @@ select{background-color:var(--bg);background-image:linear-gradient(45deg,transpa
 a.wa{font:inherit;font-size:14px;border-radius:12px;background:#25D366;color:#fff;padding:6px 12px;text-decoration:none;flex:none}
 .off{background:#C62828;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-right:4px}
 input[type=date]{min-height:48px;display:block;text-align:right}
+h1,h2,h3,b,strong,.go{font-weight:700}
 </style></head><body>
 <div id="view"></div><nav id="nav" hidden></nav><dialog id="dlg"><button class="g" onclick="dlg.close()">إغلاق</button><img id="rx" alt=""></dialog><dialog id="ed" style="width:480px"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
