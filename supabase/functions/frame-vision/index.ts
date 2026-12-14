@@ -100,7 +100,12 @@ Deno.serve(async (req) => {
   const { data: u, error: ue } = await sb.auth.getUser(token);
   if (ue || !u?.user) return json({ error: "سجّل دخول الكادر أولاً" }, 401);
 
-  const key = Deno.env.get("ANTHROPIC_API_KEY");
+  // المفتاح: سرّ ANTHROPIC_API_KEY، وإلا من الجدول المحمي app_private_settings (لا يقرؤه إلا الخادم)
+  let key = Deno.env.get("ANTHROPIC_API_KEY");
+  if (!key) {
+    const { data } = await sb.from("app_private_settings").select("value").eq("key", "anthropic_api_key").maybeSingle();
+    key = data?.value || "";
+  }
   if (!key) return json({ error: "NO_KEY" }, 500);
   const client = new Anthropic({ apiKey: key });
 
