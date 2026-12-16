@@ -158,14 +158,15 @@ const LENS=[
 const GIFTS=[['👓','جراب النظارة'],['🧽','قطعة تنظيف']];
 const WA='9647864642409';
 // عرض النظارات الشمسية: سعر المجموع حسب العدد (1، 2، 3 نظارات). اجعل on:false لإيقاف العرض
-const OFFER={on:true,cat:'نظارات شمسية',title:'عرض راس السنة 🎉',tiers:[15000,25000,35000]};
+// cat: أي قسم يحتوي اسمه هذه الكلمات يدخل في العرض (مثل نظارات شمسية رجالية ونسائية)
+const OFFER={on:true,cat:'نظارات شمسية',title:'عرض راس السنة 🎉',head:'بمناسبة اعياد راس السنة 🎉',sub:'تخفيضات على النظارات الشمسية',tiers:[15000,25000,35000]};
 // ================================
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
 const hasOff=p=>+p.old_price>+p.price,offPct=p=>Math.round((1-p.price/p.old_price)*100);
 const PM=p=>M(p.price)+(hasOff(p)?`<s class="was">${M(p.old_price)}</s>`:'');
 const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
-const ofCat=()=>OFFER.on&&cats.find(c=>c.name==OFFER.cat),inOff=p=>{const c=ofCat();return !!c&&!!p&&p.category_id==c.id};
+const ofCats=()=>OFFER.on?cats.filter(c=>(c.name||'').includes(OFFER.cat)).map(c=>c.id):[],inOff=p=>!!p&&ofCats().includes(p.category_id);
 const ofItems=()=>[cur,...ext.map(id=>prods.find(x=>x.id==id)).filter(Boolean)],ofTot=()=>OFFER.tiers[Math.min(ofItems().length,OFFER.tiers.length)-1];
 const trs=()=>OFFER.tiers.map((t,i)=>`<span>${i?['نظارتين','3 نظارات','4 نظارات'][i-1]:'نظارة'} ${M(t)}</span>`).join('');
 function ofdraw(){if(!inOff(cur))return $('ofw').innerHTML='';const max=OFFER.tiers.length-1,oth=prods.filter(p=>inOff(p)&&p.id!=cur.id&&!p.hidden),its=ofItems();
@@ -175,7 +176,7 @@ function ofdraw(){if(!inOff(cur))return $('ofw').innerHTML='';const max=OFFER.ti
  +(ext.length<max&&oth.length?`<button type="button" class="add" data-pk>${pkOpen?'إخفاء النظارات':'➕ أضف نظارة شمسية '+(ext.length?'ثالثة':'ثانية')}</button>`:'')
  +(pkOpen&&ext.length<max?`<div class="pk">${oth.map(p=>`<img src="${E(p.image_url)}" class="${ext.includes(p.id)?'on':''}" data-ad="${p.id}" alt="${E(p.name)}" title="${E(p.name)}" loading="lazy">`).join('')}</div>`:'')
  +`<div class="now">${its.length==1?'نظارة واحدة':its.length==2?'نظارتين':its.length+' نظارات'} بسعر ${M(ofTot())}</div></div>`}
-function promo(){const c=ofCat(),n=c&&prods.some(p=>p.category_id==c.id);$('promo').hidden=!n;if(n)$('promo').innerHTML=`<b>${E(OFFER.title)}</b>على النظارات الشمسية<div class="tr">${trs()}</div><small>اضغط لمشاهدة النظارات ←</small>`}
+function promo(){const n=prods.some(p=>inOff(p)&&!p.hidden);$('promo').hidden=!n;if(n)$('promo').innerHTML=`<b>${E(OFFER.head)}</b>${E(OFFER.sub)}<div class="tr">${trs()}</div><small>اضغط لمشاهدة النظارات ←</small>`}
 // قسم عدسات لاصقة: categories.kind='contact' أو اسم فيه «لاصق»
 const isCL=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)))};
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
@@ -199,7 +200,7 @@ async function load(){
  if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
 const nF=()=>F.g.length+F.s.length+F.m.length+(F.pr>=0?1:0);
 const okF=p=>FG.every(([k])=>!F[k].length||F[k].includes(p._a[k]))&&(F.pr<0||(+p.price>=PR[F.pr][1]&&+p.price<=PR[F.pr][2]));
-const list=()=>prods.filter(p=>(cat=='all'||p.category_id==cat)&&okF(p));
+const list=()=>prods.filter(p=>(cat=='all'||(cat=='offer'?inOff(p):p.category_id==cat))&&okF(p));
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
  const l=list(),n=nF();$('fcnt').textContent=n;$('fclr').hidden=!n;
@@ -255,7 +256,7 @@ document.addEventListener('click',e=>{
  const rx=e.target.closest('[data-rx]');if(rx){ext=ext.filter(x=>x!=rx.dataset.rx);ofdraw()}
  if(e.target.closest('[data-pk]')){pkOpen=!pkOpen;ofdraw()}
  const p=e.target.closest('[data-p]');if(p)open1(p.dataset.p)});
-$('promo').onclick=()=>{const c=ofCat();if(!c)return;cat=c.id;F={g:[],s:[],m:[],pr:-1};draw();$('chips').scrollIntoView({behavior:'smooth'})};
+$('promo').onclick=()=>{const c=ofCats();if(!c.length)return;cat=c.length==1?c[0]:'offer';F={g:[],s:[],m:[],pr:-1};draw();$('chips').scrollIntoView({behavior:'smooth'})};
 $('fopen').onclick=()=>{fdraw();fsh.showModal()};$('fgo').onclick=()=>fsh.close();
 $('fclr').onclick=()=>{F={g:[],s:[],m:[],pr:-1};draw()};
 $('n1').onclick=()=>{if(cols.length&&!fc)return $('msg1').textContent=simple(cur)?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة';show(simple(cur)?3:2)};
