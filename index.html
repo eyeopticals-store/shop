@@ -17,16 +17,23 @@ h1,header p{position:relative;text-shadow:0 2px 8px #0008}h1{margin:0;font-size:
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px}
 .chips button,.opt{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:6px 16px;border-radius:99px;cursor:pointer}
 .chips button.on,.opt.on{background:var(--ol);color:var(--bg);border-color:var(--ol)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 40px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto}}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;padding:12px 16px 40px}.grid.cl{grid-template-columns:1fr 1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);max-width:1000px;margin:auto}.grid.cl{grid-template-columns:repeat(4,1fr)}}
 .p{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-align:right;color:inherit;font:inherit;padding:0;cursor:pointer}
-.p img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fff}
-.p div{padding:8px 12px 12px}.p b{display:block;font-size:16px}.p span{color:var(--ol)}.p small{display:block;color:var(--mut);font-size:13px}
+.im{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;background:#fff}.im img.wd,.cl .im img{object-fit:contain}.cl .im{aspect-ratio:1}
+.ms{position:absolute;inset:auto 8px 8px 8px;display:flex;justify-content:space-between;gap:4px;pointer-events:none;direction:rtl}.ms span{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(62,82,48,.18);color:var(--ol);border-radius:8px;padding:1px 8px;font-size:12px;line-height:1.7;white-space:nowrap}.ms span i{font-style:normal;color:var(--mut);font-size:11px;margin-inline-end:3px}.ms span:only-child{margin:auto}
+.p .tx{padding:8px 12px 12px}.p b{display:block;font-size:16px}.p span{color:var(--ol)}.p small{display:block;color:var(--mut);font-size:13px}
+.rows{padding:4px 0 30px;max-width:1000px;margin:auto}.row{margin-top:18px}.rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 16px 8px}.rh h2{margin:0;font-size:19px}.rh h2 small{color:var(--mut);font-size:14px;font-weight:500;margin-inline-start:6px}.rh button{border:0;background:none;color:var(--ol);font:inherit;font-size:15px;cursor:pointer;flex:none;text-decoration:underline}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 10px;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail>*{flex:0 0 82%;max-width:330px;scroll-snap-align:start}.rail.cl>*{flex-basis:46%;max-width:210px}
+.more{border:1.5px dashed var(--pis);border-radius:18px;background:var(--warn);color:var(--ol);font:inherit;font-size:17px;display:grid;place-items:center;cursor:pointer;min-height:200px}.more b{display:block;font-size:30px}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 dialog{width:min(460px,95vw);max-height:92vh;border:0;border-radius:24px;padding:18px;background:var(--bg);color:var(--ink);font:inherit}
 dialog::backdrop{background:#0008}
-#gm{width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:16px;background:#fff;display:block}
-#gt{display:flex;gap:8px;overflow-x:auto;margin:8px 0}#gt img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;border:2px solid transparent;flex:none;cursor:pointer}#gt img.on{border-color:var(--ol)}
+#gw{position:relative}#gr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:#fff;scrollbar-width:none}#gr::-webkit-scrollbar{display:none}#gr .im{flex:0 0 100%;scroll-snap-align:center;cursor:zoom-in}#gw .ms{bottom:10px}.zm{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.86);border-radius:99px;padding:0 10px;font-size:12px;color:var(--ol);pointer-events:none}
+#lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#000}#lb::backdrop{background:#000}#lr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#lr::-webkit-scrollbar{display:none}#lr div{flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;overflow:auto}#lr img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}
+#lb .x{position:fixed;top:calc(10px + env(safe-area-inset-top));left:14px;color:#fff;font-size:34px;z-index:2;float:none;background:rgba(0,0,0,.4);border-radius:50%;width:44px;height:44px}#lc{direction:ltr;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:15px;pointer-events:none}
+#gt{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}#gt i{width:7px;height:7px;border-radius:50%;background:var(--line)}#gt i.on{background:var(--ol);width:18px;border-radius:9px}
 video{width:100%;border-radius:14px;margin-top:8px;background:#000}
 .note{background:#FDECEA;border:2px solid #D93025;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:16px;color:#C5221F}
 .note b{display:block;font-size:18px;color:#C5221F}
@@ -93,11 +100,12 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <div class="chips" id="chips"></div>
 <div class="fl"><button class="fbtn" id="fopen">⚙ فلترة<i id="fcnt">0</i></button><button class="clr" id="fclr" hidden>مسح الفلاتر</button></div>
 <main class="grid" id="grid"></main>
+<dialog id="lb"><button class="x" onclick="lb.close()" aria-label="إغلاق">×</button><div id="lr"></div><div id="lc"></div></dialog>
 <dialog id="fsh"><button class="x" onclick="fsh.close()" aria-label="إغلاق">×</button><h3 style="margin-top:0">فلترة</h3><div id="fbody"></div><button class="go" id="fgo">عرض النتائج</button></dialog>
 <dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="إغلاق">×</button>
 <div class="steps" id="stp"></div>
 <section id="s1">
-<img id="gm" alt=""><div id="gt"></div>
+<div id="gw"><div id="gr"></div><div id="gms"></div></div><div id="gt"></div>
 <div id="sum"></div><div id="fitw"></div>
 <div id="fcw"></div><div id="ofw"></div><div id="det"></div><div id="vid"></div>
 <div id="msg1" style="margin-top:10px;color:#B3261E"></div><button class="go" id="n1">التالي ←</button></section>
@@ -186,8 +194,15 @@ const KRX=new RegExp('^\\s*('+Object.values(KEYS).join('|')+'|القياس)\\s*:
 function attrs(p){const d=p.details||'',a={};
  for(const[k,v]of Object.entries(KEYS)){const r=d.match(new RegExp('^\\s*'+v+'\\s*:\\s*(.+)$','m'));if(r&&r[1].trim())a[k]=r[1].trim()}
  for(const[k,v]of Object.entries(MS)){const r=d.match(new RegExp(v+'\\s*:?\\s*(\\d+)'));if(r)a[k]=r[1]}
+ const t3=(a.f||'').match(/(\d{2})\D{1,3}(\d{2})\D{1,3}(\d{3})/);if(t3){a.l=a.l||t3[1];a.b=a.b||t3[2];a.t=a.t||t3[3];delete a.f}
  a.rest=d.split('\n').filter(l=>!KRX.test(l)).join('\n').trim();return a}
 const meas=a=>(a.l||a.b||a.t)?`<div class="meas">${a.l?`<em>عدسة ${E(a.l)}</em>`:''}${a.b?`<em>جسر ${E(a.b)}</em>`:''}${a.t?`<em>ذراع ${E(a.t)}</em>`:''}</div>`:'';
+// القياسات مكتوبة على الحافة السفلى للصورة: العدسة يميناً، الجسر بالوسط، الذراع يساراً (بالملم)
+const msr=a=>(a.l||a.b||a.t)?`<div class="ms">${a.l?`<span><i>عدسة</i>${E(a.l)}</span>`:''}${a.b?`<span><i>جسر</i>${E(a.b)}</span>`:''}${a.t?`<span><i>ذراع</i>${E(a.t)}</span>`:''}</div>`:'';
+// الصورة العريضة (أعرض من 4:3) تُعرض كاملة بدون قص حتى لا تنقطع أذرع النظارة
+window.fitImg=i=>{if(i.naturalWidth>i.naturalHeight*1.34)i.classList.add('wd')};
+const pimg=(u,lz)=>`<img src="${E(u)}" alt=""${lz?' loading="lazy"':''} onload="fitImg(this)">`;
+const CARDS=12;
 const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل من 25 ألف',0,24999],['25 - 50 ألف',25000,50000],['أكثر من 50 ألف',50001,1e12]];
 let ext=[],pkOpen=false,cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
 $('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
@@ -201,15 +216,28 @@ async function load(){
 const nF=()=>F.g.length+F.s.length+F.m.length+(F.pr>=0?1:0);
 const okF=p=>FG.every(([k])=>!F[k].length||F[k].includes(p._a[k]))&&(F.pr<0||(+p.price>=PR[F.pr][1]&&+p.price<=PR[F.pr][2]));
 const list=()=>prods.filter(p=>(cat=='all'||(cat=='offer'?inOff(p):p.category_id==cat))&&okF(p));
+const catOf=p=>cats.find(x=>x.id==p.category_id),clCat=c=>!!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)));
+const pcard=p=>`<button class="p${isCL(p)?' cl':''}" data-p="${p.id}"><div class="im">${pimg(p.image_url,1)}${hasOff(p)?`<span class="off">خصم ${offPct(p)}%</span>`:''}${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}${isCL(p)?'':msr(p._a)}</div><div class="tx"><b>${E(p.name)}</b><span>${PM(p)}</span>${isCL(p)&&(p._a.mk||p._a.og)?`<small>${E([p._a.mk,p._a.og].filter(Boolean).join(' · '))}</small>`:''}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`;
+// الصفحة الرئيسية: كل قسم صف يُسحب أفقياً. عند اختيار قسم أو فلتر تظهر القائمة الطولية
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
  const l=list(),n=nF();$('fcnt').textContent=n;$('fclr').hidden=!n;
- $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${hasOff(p)?`<span class="off">خصم ${offPct(p)}%</span>`:''}${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${PM(p)}</span>${meas(p._a)}${isCL(p)&&(p._a.mk||p._a.og)?`<small>${E([p._a.mk,p._a.og].filter(Boolean).join(' · '))}</small>`:''}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
+ const home=cat=='all'&&!n;$('grid').className=home?'rows':'grid'+(clCat(cats.find(c=>c.id==cat))?' cl':'');
+ if(home){const r=cats.map(c=>{const ps=prods.filter(p=>p.category_id==c.id);if(!ps.length)return'';const cl=clCat(c);
+  return `<section class="row"><div class="rh"><h2>${E(c.name)} <small>${ps.length.toLocaleString('ar-IQ')} منتج</small></h2><button data-c="${E(c.id)}" data-top>عرض الكل ←</button></div><div class="rail${cl?' cl':''}">${ps.slice(0,CARDS).map(pcard).join('')}${ps.length>CARDS?`<button class="more" data-c="${E(c.id)}" data-top><span><b>+${(ps.length-CARDS).toLocaleString('ar-IQ')}</b>عرض الكل</span></button>`:''}</div></section>`}).join('');
+  $('grid').innerHTML=r||'<div class="empty">لا توجد منتجات حالياً</div>';return}
+ $('grid').innerHTML=l.length?l.map(pcard).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
 function fdraw(){
  $('fbody').innerHTML=FG.map(([k,t])=>{const v=[...new Set(prods.map(p=>p._a[k]).filter(Boolean))];return v.length?`<div class="lb2">${t}</div><div class="opts">${v.map(x=>`<button type="button" class="opt ${F[k].includes(x)?'on':''}" data-fk="${k}" data-fv="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}).join('')
  +`<div class="lb2">السعر</div><div class="opts">${PR.map((r,i)=>`<button type="button" class="opt ${F.pr==i?'on':''}" data-fpr="${i}">${r[0]}</button>`).join('')}</div>`;
  $('fgo').textContent=`عرض ${list().length.toLocaleString('ar-IQ')} منتج`}
-function gal(i){$('gm').src=imgs[i];$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<img src="${E(u)}" data-g="${j}" class="${j==i?'on':''}" alt="">`).join(''):''}
+// صور المنتج تُسحب أفقياً، والضغط على الصورة يفتحها بالحجم الكامل
+function gal(){const cl=isCL(cur);$('gw').className=cl?'cl':'';$('gr').innerHTML=imgs.map((u,j)=>`<div class="im" data-z="${j}">${pimg(u,j>0)}</div>`).join('');$('gr').scrollLeft=0;
+ $('gms').innerHTML=(cl?'':msr(cur._a))+'<span class="zm">اضغط للتكبير 🔍</span>';gdots(0)}
+function gdots(i){$('gt').innerHTML=imgs.length>1?imgs.map((u,j)=>`<i class="${j==i?'on':''}"></i>`).join(''):''}
+const gidx=r=>Math.round(Math.abs(r.scrollLeft)/Math.max(1,r.clientWidth));
+$('gr').addEventListener('scroll',()=>{const i=gidx($('gr'));if(!$('gt').children[i]||!$('gt').children[i].classList.contains('on'))gdots(i)},{passive:true});
+function zoom(i){$('lr').innerHTML=imgs.map(u=>`<div><img src="${E(u)}" alt=""></div>`).join('');const lt=()=>$('lc').textContent=imgs.length>1?(gidx($('lr'))+1)+' / '+imgs.length:'';lb.showModal();$('lr').onscroll=lt;const sl=$('lr').children[i];if(sl)sl.scrollIntoView({block:'nearest',inline:'start'});lt()}
 function opts(){$('fcw').innerHTML=cols.length?`<h3>الألوان المتوفرة</h3><div class="opts">${cols.map(c=>`<button type="button" class="opt ${c==fc?'on':''}" data-fc="${E(c)}">${dot(c)}${E(c)}</button>`).join('')}</div>`:''}
 function lcol(){$('lco').innerHTML=LC.map(c=>`<button type="button" class="opt ${c==lc?'on':''}" data-lc="${c}">${dot(c)}${c}</button>`).join('')}
 const mini=(t,chg)=>`<div class="mini"><img src="${E(cur.image_url)}" alt=""><div><b>${E(cur.name)}${t?' + '+E(t):''}</b><div style="color:var(--ol)">${M(cur.price)}</div></div>${chg?'<button type="button" class="chg" data-go="1">تغيير</button>':''}</div>`;
@@ -233,18 +261,18 @@ function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
  $('askwa').href=`https://wa.me/${WA}?text=`+encodeURIComponent('مرحباً، عندي سؤال عن '+cur.name)}
 function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
  imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
- gal(0);opts();
+ gal();opts();
  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
  const cl=isCL(cur),tags=cl?[]:[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
- $('fitw').innerHTML=(cl&&(a.mk||a.og)?`<div class="opts" style="margin-top:8px">${a.mk?`<span class="opt" style="font-size:14px">الشركة المصنعة: <b>${E(a.mk)}</b></span>`:''}${a.og?`<span class="opt" style="font-size:14px">المنشأ: <b>${E(a.og)}</b></span>`:''}</div>`:'')+(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+meas(a);
+ $('fitw').innerHTML=(cl&&(a.mk||a.og)?`<div class="opts" style="margin-top:8px">${a.mk?`<span class="opt" style="font-size:14px">الشركة المصنعة: <b>${E(a.mk)}</b></span>`:''}${a.og?`<span class="opt" style="font-size:14px">المنشأ: <b>${E(a.og)}</b></span>`:''}</div>`:'')+(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+((a.l||a.b||a.t)?`<div style="font-size:14px;color:var(--mut);margin-top:8px">قياس الإطار بالملم: ${[a.l?'العدسة '+E(a.l):'',a.b?'الجسر '+E(a.b):'',a.t?'الذراع '+E(a.t):''].filter(Boolean).join('، ')}</div>`:'');
  $('det').innerHTML=a.rest?`<h3>${cl?'التفاصيل':'تفاصيل القياس'}</h3><div style="white-space:pre-line">${E(a.rest)}</div>`:'';
  $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
  $('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';rxdraw();lcol();
  ['nm','ph','ad','nt'].forEach(i=>$(i).value='');['msg','msg1','msg2'].forEach(i=>$(i).textContent='');$('go').disabled=false;$('go').textContent='إتمام الطلب';
  show(1);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 document.addEventListener('click',e=>{
- const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw()}
- const g=e.target.closest('[data-g]');if(g)gal(+g.dataset.g);
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;draw();if(c.hasAttribute('data-top'))$('chips').scrollIntoView({behavior:'smooth'})}
+ const z=e.target.closest('[data-z]');if(z)zoom(+z.dataset.z);
  const f=e.target.closest('[data-fc]');if(f){fc=f.dataset.fc;opts();$('msg1').textContent=''}
  const l=e.target.closest('[data-lc]');if(l){lc=l.dataset.lc;lcol()}
  const q=e.target.closest('[data-rq]');if(q){rxc=q.dataset.rq;rxdraw();$('msg2').textContent=''}
