@@ -191,7 +191,7 @@ const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل
 let ext=[],pkOpen=false,cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
 $('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
 async function load(){
- const[a,b,c]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').eq('key','lens_prices').maybeSingle()]);
+ const[a,b,c]=await Promise.all([db.from('categories').select('*').order('sort').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').eq('key','lens_prices').maybeSingle()]);
  // أسعار العدسات المحفوظة من برنامج الموظفين تتقدم على القيم أعلاه
  const lp=c&&c.data&&c.data.value;if(lp)LENS.forEach(x=>{if(x[0] in lp)x[2]=lp[x[0]]===''||lp[x[0]]==null?null:+lp[x[0]]});
  cats=a.data||[];prods=b.data||[];prods.forEach(p=>p._a=attrs(p));
