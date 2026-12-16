@@ -1,4 +1,4 @@
-// تطبيق الرفع الجماعي: يتعرف على صور النظارات بنموذج Claude.
+// تطبيق الرفع الجماعي: يتعرف على صور النظارات والعدسات اللاصقة بنموذج Claude.
 // المفتاح ANTHROPIC_API_KEY سرّ في Supabase ولا يصل إلى المتصفح أبداً.
 // يقبل فقط موظفاً مسجّل الدخول (نفس دخول برنامج الإدارة).
 import Anthropic from "npm:@anthropic-ai/sdk";
@@ -56,24 +56,32 @@ const ID_SCHEMA = {
     rim: { type: "string", enum: ["كامل", "نصف إطار", "بدون حواف"] },
     sunglasses: { type: "boolean" },
     kids: { type: "boolean" },
+    contact_lens: { type: "boolean" },
+    maker: { type: "string" },
+    origin_ar: { type: "string" },
     name_ar: { type: "string" },
     duplicate_of: { type: "string" },
     note_ar: { type: "string" },
   },
   required: [
     "brand_en", "brand_ar", "model", "lens_mm", "bridge_mm", "temple_mm", "color_ar", "gender",
-    "shape", "material", "rim", "sunglasses", "kids", "name_ar", "duplicate_of", "note_ar",
+    "shape", "material", "rim", "sunglasses", "kids", "contact_lens", "maker", "origin_ar", "name_ar", "duplicate_of", "note_ar",
   ],
   additionalProperties: false,
 };
 
-const GROUP_PROMPT = (n: number) => `These ${n} photos (numbered 0 to ${n - 1} in order) were taken in an optical shop to add eyeglass frames to an online store.
+const GROUP_PROMPT = (n: number) => `These ${n} photos (numbered 0 to ${n - 1} in order) were taken in an optical shop to add products to an online store: eyeglass frames or coloured contact lenses.
 Usually each physical frame has 2 photos (a front view and a side/temple view), mostly taken one after the other, but some frames may have 1 or 3+ photos and order is not guaranteed.
 Group the photos so that each group is ONE physical frame (same model AND same colour). A different colour of the same model is a different group.
+Contact lenses: photos may be a model's face/eye close-up wearing coloured lenses, the lens box/packaging, or the lens itself. Group them per lens colour/product (one group = one lens colour), and give as "front" the photo that best shows the eye wearing the lens (else the box). Contact-lens photos are products, never put them in "not_glasses".
 For each group give "front": the photo index that best shows the frame from the front (this becomes the main store image).
-Put any photo that does not show glasses (or is unusable) in "not_glasses". Every index must appear exactly once.`;
+Put any photo that shows neither glasses nor contact lenses (or is unusable) in "not_glasses". Every index must appear exactly once.`;
 
-const ID_PROMPT = (existing: string) => `These photos show ONE eyeglass frame (front and side views) to be listed in an Iraqi optical store (العين للبصريات). Read the printed text on the inside of the temple carefully, e.g. "FRED ZGJ008 53□18-137" means brand FRED, model ZGJ008, lens 53 mm, bridge 18 mm, temple 137 mm.
+const ID_PROMPT = (existing: string) => `These photos show ONE product to be listed in an Iraqi optical store (العين للبصريات): usually ONE eyeglass frame (front and side views), or ONE coloured contact lens product (a model's eye/face wearing the lens, its box, or the lens).
+
+If it is a CONTACT LENS (contact_lens: true): read the box/label if visible. brand_en/brand_ar = lens brand, model = colour name as printed (e.g. "ANGELIC BLUE"), maker = manufacturer company (Latin, as printed, e.g. "Desio"; "" if not visible), origin_ar = country of origin in Arabic (e.g. "Made in Italy" → إيطاليا; "" if not printed, never guess), color_ar = lens colour in Arabic, gender usually نسائي. Set lens_mm/bridge_mm/temple_mm 0, shape "دائري", material "مختلط", rim "بدون حواف", sunglasses false, kids false (these are ignored for lenses). name_ar like "عدسات لاصقة ملونة Angelic Blue أزرق".
+
+If it is an EYEGLASS FRAME (contact_lens: false, maker "", origin_ar ""): read the printed text on the inside of the temple carefully, e.g. "FRED ZGJ008 53□18-137" means brand FRED, model ZGJ008, lens 53 mm, bridge 18 mm, temple 137 mm.
 Fill:
 - brand_en: brand as printed/logo (Latin). "" if no brand visible.
 - brand_ar: the brand written in Arabic letters as Iraqis say it (e.g. Ray-Ban → ريبان, Gucci → غوتشي, Prada → برادا). "" if none.
@@ -84,7 +92,7 @@ Fill:
 - shape, material, rim: best match.
 - sunglasses: true only if lenses are tinted sunglasses. kids: true if clearly a children's frame.
 - name_ar: short store title like "ريبان Ray-Ban 7056 مستطيل كحلي شفاف" (Arabic brand, Latin brand, model, shape, colour). Without a brand: "إطار مستطيل معدني ذهبي".
-- duplicate_of: if this is clearly the SAME product (same brand, same model and same colour) as one in the existing list below, put its id; otherwise "".
+- duplicate_of: if this is clearly the SAME product (same brand, same model and same colour; for contact lenses the same colour name) as one in the existing list below, put its id; otherwise "".
 - note_ar: one short Arabic note only if something is uncertain (e.g. "رقم الموديل غير واضح"), else "".
 
 Existing store products (id | name | colours | details):

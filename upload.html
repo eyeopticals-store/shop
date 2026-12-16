@@ -45,6 +45,12 @@ const app=$('app');
 // القسم الافتراضي للإطارات. لا يُستخدم قسم «ماستر كوالتي» إلا إذا اختاره الموظف بنفسه.
 const DEF_CAT='النظارات الطبية',MASTER=/ماستر/;
 const GEN=['رجالي','نسائي','للجنسين','أطفال'];
+// أقسام العدسات اللاصقة (categories.kind='contact' أو اسم فيه «لاصق»): تُكتب لها الشركة المصنعة والمنشأ بدل مواصفات الإطار
+const isCL=id=>{const c=cats.find(x=>x.id==id);return !!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)))};
+const clCat=()=>(cats.find(c=>isCL(c.id)&&!c.hidden)||cats.find(c=>isCL(c.id))||{}).id;
+// القيمة الأكثر تكراراً في القسم (مثلاً Desio / إيطاليا) تُقترح لما لا تظهر على العلبة
+const clDef=(cid,v)=>{const n={};prods.filter(p=>p.category_id==cid).forEach(p=>{const r=(p.details||'').match(new RegExp('^\\s*'+v+'\\s*:\\s*(.+)$','m'));if(r)n[r[1].trim()]=(n[r[1].trim()]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||''};
+function clFill(it){if(!isCL(it.cat))return;if(!it.mk)it.mk=(it.ai&&it.ai.maker)||clDef(it.cat,'الشركة المصنعة');if(!it.og)it.og=(it.ai&&it.ai.origin_ar)||clDef(it.cat,'المنشأ')}
 let cats=[],prods=[],photos=[],items=[],loose=[];
 
 // ---------- الدخول ----------
@@ -56,7 +62,7 @@ const catSel=(id,sel)=>`<select id="${id}">${cats.map(c=>`<option value="${c.id}
 
 // ---------- الشاشة الأولى ----------
 function home(){photos=[];items=[];loose=[];
- app.innerHTML=`<h1>رفع النظارات الذكي</h1><div class="mut" style="margin-bottom:12px">ارفع صور الإطارات دفعة واحدة (حتى ١٠٠ صورة). صوّر كل إطار من الأمام ومن الجانب حتى يظهر المكتوب على الذراع. البرنامج يجمع صور كل إطار، ويقرأ الماركة والموديل والمقاس واللون، ثم تراجع وتنشر.</div>
+ app.innerHTML=`<h1>رفع النظارات الذكي</h1><div class="mut" style="margin-bottom:12px">ارفع صور الإطارات دفعة واحدة (حتى ١٠٠ صورة). صوّر كل إطار من الأمام ومن الجانب حتى يظهر المكتوب على الذراع. البرنامج يجمع صور كل إطار، ويقرأ الماركة والموديل والمقاس واللون، ثم تراجع وتنشر. صور العدسات اللاصقة (عين المودل أو العلبة) تُصنَّف تلقائياً في قسم العدسات اللاصقة مع الشركة المصنعة والمنشأ.</div>
  <label class="drop"><input id="files" type="file" accept="image/*" multiple><b>📷 اختر الصور</b><div class="mut" id="cnt">لم تُختر صور بعد</div></label>
  <div class="card"><div class="grid"><label><span class="mut">السعر لكل إطار (دينار)</span><input id="price" type="number" inputmode="numeric" value="25000"></label><label><span class="mut">القسم</span>${catSel('cat',defCat())}</label></div>
  <div class="mut">تقدر تغيّر السعر والقسم لكل إطار في شاشة المراجعة.</div></div>
@@ -109,11 +115,14 @@ async function identify(it){try{
   it.ai=r;it.name=r.name_ar||'إطار نظارة';it.color=r.color_ar||'';it.gender=GEN.includes(r.gender)?r.gender:'للجنسين';
   const d=prods.find(p=>p.id==r.duplicate_of);it.dup=d||null;it.upd=!!d;
   if(d&&d.category_id)it.cat=d.category_id;
+  else if(r.contact_lens){const c=clCat();if(c)it.cat=c;if(!r.name_ar)it.name='عدسات لاصقة ملونة'}
   else if(r.sunglasses){const c=cats.find(c=>/شمس/.test(c.name));if(c)it.cat=c.id}
   else if(r.kids){const c=cats.find(c=>/اطفال|أطفال/.test(c.name));if(c)it.cat=c.id}
+  clFill(it);
  }catch(e){it.name=it.name||'إطار نظارة';it.gender=it.gender||'للجنسين';it.color=it.color||'';it.err=e.message}}
 
 function details(it){const a=it.ai||{},L=[];
+ if(isCL(it.cat)){L.push('لمن: '+it.gender);if(it.mk&&it.mk.trim())L.push('الشركة المصنعة: '+it.mk.trim());if(it.og&&it.og.trim())L.push('المنشأ: '+it.og.trim());if(a.model)L.push('الموديل: '+a.model);return L.join('\n')}
  L.push('لمن: '+it.gender);if(a.shape)L.push('الشكل: '+a.shape);if(a.material)L.push('المادة: '+a.material);
  const m=[];if(a.lens_mm)m.push('العدسة '+a.lens_mm);if(a.bridge_mm)m.push('الجسر '+a.bridge_mm);if(a.temple_mm)m.push('الذراع '+a.temple_mm);if(m.length)L.push('القياس: '+m.join('، '));
  if(a.model)L.push('الموديل: '+a.model);if(a.rim&&a.rim!='كامل')L.push('نوع الإطار: '+a.rim);return L.join('\n')}
@@ -137,11 +146,12 @@ function card(it,k){const a=it.ai||{};
  <div class="grid"><label><span class="mut">السعر</span><input data-f="price" data-k="${k}" type="number" inputmode="numeric" value="${E(it.price)}"></label>
  <label><span class="mut">القسم</span><select data-f="cat" data-k="${k}">${cats.map(c=>`<option value="${c.id}" ${c.id==it.cat?'selected':''}>${E(c.name)}</option>`).join('')}</select></label>
  <label><span class="mut">لمن</span><select data-f="gender" data-k="${k}">${GEN.map(g=>`<option ${g==it.gender?'selected':''}>${g}</option>`).join('')}</select></label>
- <label><span class="mut">اللون</span><input data-f="color" data-k="${k}" value="${E(it.color)}"></label></div>
+ <label><span class="mut">اللون</span><input data-f="color" data-k="${k}" value="${E(it.color)}"></label>
+ ${isCL(it.cat)?`<label><span class="mut">الشركة المصنعة</span><input data-f="mk" data-k="${k}" value="${E(it.mk||'')}" placeholder="مثل Desio"></label><label><span class="mut">المنشأ</span><input data-f="og" data-k="${k}" value="${E(it.og||'')}" placeholder="مثل إيطاليا"></label>`:''}</div>
  <div class="mut" style="white-space:pre-line">${E(details(it).split('\n').slice(1).join(' · '))}</div></div>`}
 function bind(){
  $('setall').onclick=()=>{const v=$('allp').value;if(!v)return;items.forEach(x=>x.price=v);review()};
- app.querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=()=>{items[el.dataset.k][el.dataset.f]=el.value});
+ app.querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=e=>{const it=items[el.dataset.k];it[el.dataset.f]=el.value;if(el.dataset.f=='cat'&&e.type=='change'){clFill(it);review()}});
  app.querySelectorAll('[data-on]').forEach(el=>el.onchange=()=>{items[el.dataset.on].on=el.checked;review()});
  app.querySelectorAll('[data-upd]').forEach(el=>el.onchange=()=>{items[el.dataset.upd].upd=el.checked});
  app.querySelectorAll('[data-main]').forEach(el=>el.onclick=()=>{const[k,j]=el.dataset.main.split(':').map(Number),p=items[k].photos;p.unshift(p.splice(j,1)[0]);review()});
