@@ -56,7 +56,7 @@ let cats=[],prods=[],photos=[],items=[],loose=[];
 // ---------- الدخول ----------
 function login(m=''){app.innerHTML=`<div class="card"><h2>تسجيل دخول الكادر</h2><input id="em" type="email" placeholder="البريد الإلكتروني" style="direction:ltr"><input id="pw" type="password" placeholder="كلمة المرور" style="direction:ltr"><button class="b" id="in" style="width:100%">دخول</button><div id="err">${m}</div></div>`;
  $('in').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?login('البريد أو كلمة المرور غير صحيحة'):start()}}
-async function start(){const r=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('id,name,colors,details,image_url,images,hidden,price,category_id')]);cats=r[0].data||[];prods=r[1].data||[];home()}
+async function start(){const r=await Promise.all([db.from('categories').select('*').order('sort').order('created_at'),db.from('products').select('id,name,colors,details,image_url,images,hidden,price,category_id')]);cats=r[0].data||[];prods=r[1].data||[];home()}
 const defCat=()=>(cats.find(c=>c.name.trim()==DEF_CAT)||cats.find(c=>!MASTER.test(c.name))||cats[0]||{}).id;
 const catSel=(id,sel)=>`<select id="${id}">${cats.map(c=>`<option value="${c.id}" ${c.id==sel?'selected':''}>${E(c.name)}</option>`).join('')}</select>`;
 
