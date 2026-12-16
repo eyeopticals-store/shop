@@ -22,7 +22,7 @@ h1,header p{position:relative;text-shadow:0 2px 8px #0008}h1{margin:0;font-size:
 @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);max-width:1000px;margin:auto}}
 .p{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-align:right;color:inherit;font:inherit;padding:0;cursor:pointer}
-.im{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;background:#fff}.im img.wd{object-fit:contain}.cl .im{aspect-ratio:3/4}.gn .im{aspect-ratio:1}
+.im{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;background:#fff}.im img.wd{object-fit:contain}.cl .im{aspect-ratio:3/4}.cl .im img{object-position:50% 30%}.gn .im{aspect-ratio:1}
 .ms{position:absolute;inset:auto 8px 8px 8px;display:flex;justify-content:space-between;gap:4px;pointer-events:none;direction:rtl}.ms span{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(62,82,48,.18);color:var(--ol);border-radius:8px;padding:1px 8px;font-size:12px;line-height:1.7;white-space:nowrap}.ms span i{font-style:normal;color:var(--mut);font-size:11px;margin-inline-end:3px}.ms span:only-child{margin:auto}
 .p .tx{padding:8px 12px 12px}.p b{display:block;font-size:16px}.p span{color:var(--ol)}.p small{display:block;color:var(--mut);font-size:13px}
 .rows{padding:4px 0 30px;max-width:1000px;margin:auto}.row{margin-top:18px}.rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 16px 8px}.rh h2{margin:0;font-size:19px}.rh h2 small{color:var(--mut);font-size:14px;font-weight:500;margin-inline-start:6px}.rh button{border:0;background:none;color:var(--ol);font:inherit;font-size:15px;cursor:pointer;flex:none;text-decoration:underline}
@@ -204,7 +204,7 @@ const msr=a=>(a.l||a.b||a.t)?`<div class="ms">${a.l?`<span><i>عدسة</i>${E(a.
 window.fitImg=i=>{const b=i.closest('.cl,.gn'),r=i.naturalWidth/i.naturalHeight;
  if(!b){if(r>1.34)i.classList.add('wd');return}
  // العدسات اللاصقة وباقي المنتجات: تملأ الإطار إذا كان شكل الصورة قريباً منه، وإلا تُعرض كاملة بدون قص
- const box=i.parentNode.clientWidth/Math.max(1,i.parentNode.clientHeight);if(r/box>1.25||r/box<0.8)i.classList.add('wd')};
+ const box=i.parentNode.clientWidth/Math.max(1,i.parentNode.clientHeight),lo=b.classList.contains('cl')?0.6:0.8;if(r/box>1.25||r/box<lo)i.classList.add('wd')};
 const pimg=(u,lz)=>`<img src="${E(u)}" alt=""${lz?' loading="lazy"':''} onload="fitImg(this)">`;
 const CARDS=12;
 const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل من 25 ألف',0,24999],['25 - 50 ألف',25000,50000],['أكثر من 50 ألف',50001,1e12]];
