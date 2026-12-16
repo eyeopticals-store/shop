@@ -1,6 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#FBF8EF">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>العين للبصريات</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -324,4 +325,9 @@ $('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').s
  if(r.error){$('bkgo').disabled=false;return bm('تعذر الحجز، حاول مرة أخرى',1)}
  bm('تم استلام حجزك، سنتواصل معكم لتأكيد الموعد. شكراً لك');$('bkgo').textContent='تم الحجز'};
 load();
+// تحديث تلقائي: إذا كان الجوال يعرض نسخة قديمة محفوظة من الصفحة، تُجلب النسخة الأحدث وتُعاد الصفحة مرة واحدة
+const BUILD='2026-12-16b';
+async function fresh(){try{const r=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/const BUILD='([^']+)'/);
+ if(m&&m[1]!==BUILD&&sessionStorage.getItem('rl')!==m[1]){sessionStorage.setItem('rl',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}}
+fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 </script></body></html>
