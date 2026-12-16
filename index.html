@@ -80,6 +80,8 @@ dialog::backdrop{background:#0006}
 .ask{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
 .ask .bt{display:flex;gap:8px;margin-top:8px}.ask .bt a{flex:1;text-align:center;border-radius:12px;padding:8px;text-decoration:none;font-size:15px}.ask .cl{background:var(--ol);color:var(--bg)}
 .ok{text-align:center;padding:16px 6px 4px}.ok .ck{width:84px;height:84px;border-radius:50%;background:var(--pis);margin:0 auto;display:grid;place-items:center;font-size:46px;color:var(--ol)}
+.promo{display:block;width:calc(100% - 32px);margin:14px 16px 0;border:0;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#B3261E,#7A1A14);color:#fff;font:inherit;text-align:center;cursor:pointer;box-shadow:0 6px 18px #b3261e33}.promo b{display:block;font-size:19px}.promo .tr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.promo .tr span{background:#fff;color:#7A1A14;border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700}.promo small{display:block;margin-top:4px;opacity:.9;font-size:13px}
+.ofr{background:#FDF1EF;border:1.5px solid #E8B4AE;border-radius:16px;padding:10px 12px;margin-top:14px}.ofr h3{margin:0 0 4px;color:#7A1A14}.ofr .tip{font-size:14px;color:var(--mut);margin:0 0 6px}.ofr .sel{display:flex;gap:8px;flex-wrap:wrap}.ofr .sel div{position:relative;width:72px;text-align:center;font-size:11px}.ofr .sel img{width:72px;height:54px;object-fit:contain;background:#fff;border-radius:10px;border:2px solid #B3261E}.ofr .sel button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#B3261E;color:#fff;font-size:14px;line-height:1;cursor:pointer}.ofr .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;max-height:220px;overflow-y:auto}.ofr .pk img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;border:2px solid var(--line);cursor:pointer}.ofr .pk img.on{border-color:#B3261E}.ofr .add{border:1.5px dashed #B3261E;background:#fff;color:#7A1A14;font:inherit;font-size:15px;border-radius:12px;padding:6px 12px;cursor:pointer;margin-top:6px}.ofr .now{margin-top:6px;font-weight:700;color:#7A1A14}
 .ok h2{margin:14px 0 2px}.num{display:inline-block;background:#fff;border:2px dashed var(--ol);border-radius:14px;padding:4px 20px;font-size:24px;color:var(--ol);margin:8px 0;letter-spacing:2px;direction:ltr}
 .out{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px solid var(--ol);background:none;color:var(--ol);font:inherit;font-size:17px;cursor:pointer}
 h1,h2,h3,b,strong,.go{font-weight:700}
@@ -87,6 +89,7 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
+<button class="promo" id="promo" hidden></button>
 <div class="chips" id="chips"></div>
 <div class="fl"><button class="fbtn" id="fopen">⚙ فلترة<i id="fcnt">0</i></button><button class="clr" id="fclr" hidden>مسح الفلاتر</button></div>
 <main class="grid" id="grid"></main>
@@ -96,7 +99,7 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <section id="s1">
 <img id="gm" alt=""><div id="gt"></div>
 <div id="sum"></div><div id="fitw"></div>
-<div id="fcw"></div><div id="det"></div><div id="vid"></div>
+<div id="fcw"></div><div id="ofw"></div><div id="det"></div><div id="vid"></div>
 <div id="msg1" style="margin-top:10px;color:#B3261E"></div><button class="go" id="n1">التالي ←</button></section>
 <section id="s2" hidden>
 <div id="m2"></div>
@@ -154,12 +157,25 @@ const LENS=[
 // هدايا مع كل نظارة (اتركها [] لإخفاء القسم)
 const GIFTS=[['👓','جراب النظارة'],['🧽','قطعة تنظيف']];
 const WA='9647864642409';
+// عرض النظارات الشمسية: سعر المجموع حسب العدد (1، 2، 3 نظارات). اجعل on:false لإيقاف العرض
+const OFFER={on:true,cat:'نظارات شمسية',title:'عرض راس السنة 🎉',tiers:[15000,25000,35000]};
 // ================================
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
 const hasOff=p=>+p.old_price>+p.price,offPct=p=>Math.round((1-p.price/p.old_price)*100);
 const PM=p=>M(p.price)+(hasOff(p)?`<s class="was">${M(p.old_price)}</s>`:'');
 const dot=n=>{const k=Object.keys(CM).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));return k?`<span class="dot" style="background:${CM[k]}"></span>`:''};
+const ofCat=()=>OFFER.on&&cats.find(c=>c.name==OFFER.cat),inOff=p=>{const c=ofCat();return !!c&&!!p&&p.category_id==c.id};
+const ofItems=()=>[cur,...ext.map(id=>prods.find(x=>x.id==id)).filter(Boolean)],ofTot=()=>OFFER.tiers[Math.min(ofItems().length,OFFER.tiers.length)-1];
+const trs=()=>OFFER.tiers.map((t,i)=>`<span>${i?['نظارتين','3 نظارات','4 نظارات'][i-1]:'نظارة'} ${M(t)}</span>`).join('');
+function ofdraw(){if(!inOff(cur))return $('ofw').innerHTML='';const max=OFFER.tiers.length-1,oth=prods.filter(p=>inOff(p)&&p.id!=cur.id&&!p.hidden),its=ofItems();
+ $('ofw').innerHTML=`<div class="ofr"><h3>${E(OFFER.title)}</h3><div class="promo" style="margin:0 0 8px;width:100%;padding:6px;cursor:default;box-shadow:none"><div class="tr" style="margin:0">${trs()}</div></div>`
+ +(max?`<p class="tip">اختر حتى ${max==1?'نظارة إضافية':max+' نظارات إضافية'} من النظارات الشمسية وادفع سعر العرض</p>`:'')
+ +(ext.length?`<div class="sel">${its.slice(1).map(p=>`<div><img src="${E(p.image_url)}" alt=""><button type="button" data-rx="${p.id}" aria-label="إزالة">×</button></div>`).join('')}</div>`:'')
+ +(ext.length<max&&oth.length?`<button type="button" class="add" data-pk>${pkOpen?'إخفاء النظارات':'➕ أضف نظارة شمسية '+(ext.length?'ثالثة':'ثانية')}</button>`:'')
+ +(pkOpen&&ext.length<max?`<div class="pk">${oth.map(p=>`<img src="${E(p.image_url)}" class="${ext.includes(p.id)?'on':''}" data-ad="${p.id}" alt="${E(p.name)}" title="${E(p.name)}" loading="lazy">`).join('')}</div>`:'')
+ +`<div class="now">${its.length==1?'نظارة واحدة':its.length==2?'نظارتين':its.length+' نظارات'} بسعر ${M(ofTot())}</div></div>`}
+function promo(){const c=ofCat(),n=c&&prods.some(p=>p.category_id==c.id);$('promo').hidden=!n;if(n)$('promo').innerHTML=`<b>${E(OFFER.title)}</b>على النظارات الشمسية<div class="tr">${trs()}</div><small>اضغط لمشاهدة النظارات ←</small>`}
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
 // خصائص المنتج تُقرأ من حقل التفاصيل (يكتبها برنامج الموظفين بسطور مثل "لمن: رجالي")
 const KEYS={g:'لمن',s:'الشكل',m:'المادة',f:'المقاس'},MS={l:'العدسة',b:'الجسر',t:'الذراع'};
@@ -170,13 +186,14 @@ function attrs(p){const d=p.details||'',a={};
  a.rest=d.split('\n').filter(l=>!KRX.test(l)).join('\n').trim();return a}
 const meas=a=>(a.l||a.b||a.t)?`<div class="meas">${a.l?`<em>عدسة ${E(a.l)}</em>`:''}${a.b?`<em>جسر ${E(a.b)}</em>`:''}${a.t?`<em>ذراع ${E(a.t)}</em>`:''}</div>`:'';
 const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل من 25 ألف',0,24999],['25 - 50 ألف',25000,50000],['أكثر من 50 ألف',50001,1e12]];
-let cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
+let ext=[],pkOpen=false,cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
 $('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
 async function load(){
  const[a,b,c]=await Promise.all([db.from('categories').select('*').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').eq('key','lens_prices').maybeSingle()]);
  // أسعار العدسات المحفوظة من برنامج الموظفين تتقدم على القيم أعلاه
  const lp=c&&c.data&&c.data.value;if(lp)LENS.forEach(x=>{if(x[0] in lp)x[2]=lp[x[0]]===''||lp[x[0]]==null?null:+lp[x[0]]});
  cats=a.data||[];prods=b.data||[];prods.forEach(p=>p._a=attrs(p));
+ promo();
  if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
 const nF=()=>F.g.length+F.s.length+F.m.length+(F.pr>=0?1:0);
 const okF=p=>FG.every(([k])=>!F[k].length||F[k].includes(p._a[k]))&&(F.pr<0||(+p.price>=PR[F.pr][1]&&+p.price<=PR[F.pr][2]));
@@ -208,11 +225,11 @@ function show(n){const sm=simple(cur);['s1','s2','s3','s4'].forEach((s,i)=>$(s).
 function lensPart(){if(simple(cur))return null;if(rxc=='none')return['العدسات','بدون عدسات',0];if(rxc=='exam')return['العدسات','تُحدد بعد الفحص',null];const x=LENS[li];return['العدسات: '+x[0]+(lc?'، '+lc:''),x[2]?M(x[2]):'يُحدد بعد التواصل',x[2]||null]}
 function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
  $('gfw').innerHTML=g?`<h3>🎁 مع كل نظارة مجاناً</h3><div class="gift">${GIFTS.map(([i,t])=>`<div><div class="ic">${i}</div>${E(t)}<small>مجاناً</small></div>`).join('')}</div>`:'';
- const tot=+cur.price+(lp&&lp[2]?+lp[2]:0),unk=lp&&lp[2]===null;
- $('sm').innerHTML=`<div class="sum2"><div><span>${sm?'':'الإطار: '}${E(cur.name)}${fc?'، '+E(fc):''}</span><span>${M(cur.price)}</span></div>${lp?`<div><span>${E(lp[0])}</span><span>${E(lp[1])}</span></div>`:''}${g?`<div><span>${GIFTS.map(x=>E(x[1])).join(' + ')}</span><span>مجاناً</span></div>`:''}<div class="tot"><span>المجموع</span><span>${M(tot)}${unk?'<br><small style="font-size:13px;color:var(--mut)">+ سعر العدسات</small>':''}</span></div></div>`;
+ const off=inOff(cur),its=off?ofItems():[cur],tot=off?ofTot():+cur.price+(lp&&lp[2]?+lp[2]:0),unk=lp&&lp[2]===null;
+ $('sm').innerHTML=`<div class="sum2">${off?its.map((p,i)=>`<div><span>${E(p.name)}${!i&&fc?'، '+E(fc):''}</span><span>${i?'ضمن العرض':''}</span></div>`).join('')+`<div><span>${E(OFFER.title)}: ${its.length} ${its.length==1?'نظارة':'نظارات'}</span><span>${M(tot)}</span></div>`:`<div><span>${sm?'':'الإطار: '}${E(cur.name)}${fc?'، '+E(fc):''}</span><span>${M(cur.price)}</span></div>`}${lp?`<div><span>${E(lp[0])}</span><span>${E(lp[1])}</span></div>`:''}${g?`<div><span>${GIFTS.map(x=>E(x[1])).join(' + ')}</span><span>مجاناً</span></div>`:''}<div class="tot"><span>المجموع</span><span>${M(tot)}${unk?'<br><small style="font-size:13px;color:var(--mut)">+ سعر العدسات</small>':''}</span></div></div>`;
  $('askwa').href=`https://wa.me/${WA}?text=`+encodeURIComponent('مرحباً، عندي سؤال عن '+cur.name)}
 function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
- imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);fc='';lc='';file=null;rxc='';li=-1;
+ imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
  gal(0);opts();
  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
  const tags=[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
@@ -232,7 +249,11 @@ document.addEventListener('click',e=>{
  const bk=e.target.closest('[data-go]');if(bk)show(+bk.dataset.go);
  const fk=e.target.closest('[data-fk]');if(fk){const k=fk.dataset.fk,v=fk.dataset.fv;F[k]=F[k].includes(v)?F[k].filter(x=>x!=v):[...F[k],v];fdraw();draw()}
  const fp=e.target.closest('[data-fpr]');if(fp){const i=+fp.dataset.fpr;F.pr=F.pr==i?-1:i;fdraw();draw()}
+ const ad=e.target.closest('[data-ad]');if(ad){const id=ad.dataset.ad;ext=ext.includes(id)?ext.filter(x=>x!=id):[...ext,id].slice(0,OFFER.tiers.length-1);if(ext.length>=OFFER.tiers.length-1)pkOpen=false;ofdraw()}
+ const rx=e.target.closest('[data-rx]');if(rx){ext=ext.filter(x=>x!=rx.dataset.rx);ofdraw()}
+ if(e.target.closest('[data-pk]')){pkOpen=!pkOpen;ofdraw()}
  const p=e.target.closest('[data-p]');if(p)open1(p.dataset.p)});
+$('promo').onclick=()=>{const c=ofCat();if(!c)return;cat=c.id;F={g:[],s:[],m:[],pr:-1};draw();$('chips').scrollIntoView({behavior:'smooth'})};
 $('fopen').onclick=()=>{fdraw();fsh.showModal()};$('fgo').onclick=()=>fsh.close();
 $('fclr').onclick=()=>{F={g:[],s:[],m:[],pr:-1};draw()};
 $('n1').onclick=()=>{if(cols.length&&!fc)return $('msg1').textContent=simple(cur)?'اختر اللون':'اختر لون الإطار من الألوان المتوفرة';show(simple(cur)?3:2)};
@@ -254,9 +275,10 @@ $('go').onclick=async()=>{
  const u=await db.storage.from('prescriptions').upload(path,blob,{contentType:blob.type||'image/jpeg'});
  if(u.error){$('go').disabled=false;return say('تعذر رفع الصورة، حاول مرة أخرى',1)}}
  const code='EO-'+Math.floor(100000+Math.random()*900000);
- const notes=['رقم الطلب: '+code,sm?'':rxc=='none'?'إطار فقط بدون عدسات':rxc=='exam'?'يحتاج فحص نظر قبل اختيار العدسات':'',$('nt').value.trim()].filter(Boolean).join(' | ');
+ const off=inOff(cur),its=off?ofItems():[cur];
+ const notes=['رقم الطلب: '+code,off&&its.length>1?OFFER.title+': '+its.length+' نظارات بـ '+M(ofTot()):'',sm?'':rxc=='none'?'إطار فقط بدون عدسات':rxc=='exam'?'يحتاج فحص نظر قبل اختيار العدسات':'',$('nt').value.trim()].filter(Boolean).join(' | ');
  const x=!sm&&rxc=='rx'?LENS[li]:null;
- const o=await db.from('orders').insert({product_id:cur.id,product_name:cur.name,price:cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:x?x[0]:null,lens_color:x&&x[4]?lc:null,notes,rx_path:path});
+ const o=await db.from('orders').insert({product_id:cur.id,product_name:its.map(p=>p.name).join(' + '),price:off?ofTot():cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:x?x[0]:null,lens_color:x&&x[4]?lc:null,notes,rx_path:path});
  if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
  $('oc').textContent=code;
  $('okt').textContent=(sm||rxc=='none'?'سنتصل بك قريباً لتأكيد الطلب.':'سنتصل بك قريباً لتأكيد الطلب وإبلاغك بالسعر النهائي.')+' احتفظ برقم الطلب للمتابعة.';
