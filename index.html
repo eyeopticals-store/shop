@@ -176,9 +176,11 @@ function ofdraw(){if(!inOff(cur))return $('ofw').innerHTML='';const max=OFFER.ti
  +(pkOpen&&ext.length<max?`<div class="pk">${oth.map(p=>`<img src="${E(p.image_url)}" class="${ext.includes(p.id)?'on':''}" data-ad="${p.id}" alt="${E(p.name)}" title="${E(p.name)}" loading="lazy">`).join('')}</div>`:'')
  +`<div class="now">${its.length==1?'نظارة واحدة':its.length==2?'نظارتين':its.length+' نظارات'} بسعر ${M(ofTot())}</div></div>`}
 function promo(){const c=ofCat(),n=c&&prods.some(p=>p.category_id==c.id);$('promo').hidden=!n;if(n)$('promo').innerHTML=`<b>${E(OFFER.title)}</b>على النظارات الشمسية<div class="tr">${trs()}</div><small>اضغط لمشاهدة النظارات ←</small>`}
+// قسم عدسات لاصقة: categories.kind='contact' أو اسم فيه «لاصق»
+const isCL=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)))};
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
 // خصائص المنتج تُقرأ من حقل التفاصيل (يكتبها برنامج الموظفين بسطور مثل "لمن: رجالي")
-const KEYS={g:'لمن',s:'الشكل',m:'المادة',f:'المقاس'},MS={l:'العدسة',b:'الجسر',t:'الذراع'};
+const KEYS={g:'لمن',s:'الشكل',m:'المادة',f:'المقاس',mk:'الشركة المصنعة',og:'المنشأ'},MS={l:'العدسة',b:'الجسر',t:'الذراع'};
 const KRX=new RegExp('^\\s*('+Object.values(KEYS).join('|')+'|القياس)\\s*:');
 function attrs(p){const d=p.details||'',a={};
  for(const[k,v]of Object.entries(KEYS)){const r=d.match(new RegExp('^\\s*'+v+'\\s*:\\s*(.+)$','m'));if(r&&r[1].trim())a[k]=r[1].trim()}
@@ -201,7 +203,7 @@ const list=()=>prods.filter(p=>(cat=='all'||p.category_id==cat)&&okF(p));
 function draw(){
  $('chips').innerHTML=[{id:'all',name:'الكل'},...cats].map(c=>`<button class="${c.id==cat?'on':''}" data-c="${E(c.id)}">${E(c.name)}</button>`).join('');
  const l=list(),n=nF();$('fcnt').textContent=n;$('fclr').hidden=!n;
- $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${hasOff(p)?`<span class="off">خصم ${offPct(p)}%</span>`:''}${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${PM(p)}</span>${meas(p._a)}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
+ $('grid').innerHTML=l.length?l.map(p=>`<button class="p" data-p="${p.id}">${hasOff(p)?`<span class="off">خصم ${offPct(p)}%</span>`:''}${p._a.f?`<span class="fit">${E(p._a.f)}</span>`:''}<img src="${E(p.image_url)}" alt="" loading="lazy"><div><b>${E(p.name)}</b><span>${PM(p)}</span>${meas(p._a)}${isCL(p)&&(p._a.mk||p._a.og)?`<small>${E([p._a.mk,p._a.og].filter(Boolean).join(' · '))}</small>`:''}${simple(p)?'':'<small>سعر الإطار فقط</small>'}</div></button>`).join(''):`<div class="empty">${n?'لا توجد منتجات تطابق الفلاتر':'لا توجد منتجات في هذا القسم حالياً'}</div>`}
 function fdraw(){
  $('fbody').innerHTML=FG.map(([k,t])=>{const v=[...new Set(prods.map(p=>p._a[k]).filter(Boolean))];return v.length?`<div class="lb2">${t}</div><div class="opts">${v.map(x=>`<button type="button" class="opt ${F[k].includes(x)?'on':''}" data-fk="${k}" data-fv="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}).join('')
  +`<div class="lb2">السعر</div><div class="opts">${PR.map((r,i)=>`<button type="button" class="opt ${F.pr==i?'on':''}" data-fpr="${i}">${r[0]}</button>`).join('')}</div>`;
@@ -232,9 +234,9 @@ function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=
  imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
  gal(0);opts();
  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
- const tags=[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
- $('fitw').innerHTML=(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+meas(a);
- $('det').innerHTML=a.rest?`<h3>تفاصيل القياس</h3><div style="white-space:pre-line">${E(a.rest)}</div>`:'';
+ const cl=isCL(cur),tags=cl?[]:[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);
+ $('fitw').innerHTML=(cl&&(a.mk||a.og)?`<div class="opts" style="margin-top:8px">${a.mk?`<span class="opt" style="font-size:14px">الشركة المصنعة: <b>${E(a.mk)}</b></span>`:''}${a.og?`<span class="opt" style="font-size:14px">المنشأ: <b>${E(a.og)}</b></span>`:''}</div>`:'')+(tags.length?`<div class="opts" style="margin-top:8px">${tags.map(t=>`<span class="opt" style="font-size:14px">${E(t)}</span>`).join('')}</div>`:'')+meas(a);
+ $('det').innerHTML=a.rest?`<h3>${cl?'التفاصيل':'تفاصيل القياس'}</h3><div style="white-space:pre-line">${E(a.rest)}</div>`:'';
  $('vid').innerHTML=cur.video_url?`<h3>فيديو المنتج</h3><video src="${E(cur.video_url)}" controls playsinline preload="metadata"></video>`:'';
  $('fi').value='';$('fp').hidden=true;$('ft').textContent='اضغط لاختيار صورة الفحص';rxdraw();lcol();
  ['nm','ph','ad','nt'].forEach(i=>$(i).value='');['msg','msg1','msg2'].forEach(i=>$(i).textContent='');$('go').disabled=false;$('go').textContent='إتمام الطلب';
