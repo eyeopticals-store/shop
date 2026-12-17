@@ -109,6 +109,14 @@ Deno.serve(async (req) => {
   if (ue || !u?.user) return json({ error: "سجّل دخول الكادر أولاً" }, 401);
 
   // المفتاح: سرّ ANTHROPIC_API_KEY، وإلا من الجدول المحمي app_private_settings (لا يقرؤه إلا الخادم)
+  let body: { mode?: string; images?: Img[]; existing?: string; msg?: unknown };
+  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  // تشخيص: صفحة الرفع ترسل مراحلها وأخطاءها هنا حتى نراها في سجلات الدالة
+  if (body.mode === "log") {
+    console.log("CLIENT " + u.user.email + " " + JSON.stringify(body.msg).slice(0, 1500));
+    return json({ ok: true });
+  }
+
   let key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) {
     const { data } = await sb.from("app_private_settings").select("value").eq("key", "anthropic_api_key").maybeSingle();
@@ -117,8 +125,6 @@ Deno.serve(async (req) => {
   if (!key) return json({ error: "NO_KEY" }, 500);
   const client = new Anthropic({ apiKey: key });
 
-  let body: { mode?: string; images?: Img[]; existing?: string };
-  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
   const imgs = (body.images || []).slice(0, 100);
   if (!imgs.length) return json({ error: "no images" }, 400);
 

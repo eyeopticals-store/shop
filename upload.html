@@ -68,7 +68,7 @@ function home(){photos=[];items=[];loose=[];
  <div class="mut">تقدر تغيّر السعر والقسم لكل إطار في شاشة المراجعة.</div></div>
  <button class="b" id="go" style="width:100%" disabled>ابدأ التعرّف على الصور</button><div id="err"></div>
  <p class="mut" style="text-align:center"><a href="staff.html">← الرجوع لبرنامج الإدارة</a></p>`;
- $('files').onchange=e=>{const f=[...e.target.files].filter(x=>/^image\//.test(x.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(x.name));photos=f.slice(0,100).map(file=>({file}));$('cnt').textContent=photos.length?`${photos.length} صورة مختارة`+(f.length>100?' (الحد ١٠٠، أُخذت أول ١٠٠)':''):'لم تُختر صور بعد';$('go').disabled=!photos.length};
+ $('files').onchange=e=>{const f=[...e.target.files].filter(x=>/^image\//.test(x.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(x.name));photos=f.slice(0,100).map(file=>({file}));$('cnt').textContent=photos.length?`${photos.length} صورة مختارة`+(f.length>100?' (الحد ١٠٠، أُخذت أول ١٠٠)':''):'لم تُختر صور بعد';$('go').disabled=!photos.length;rlog({s:'picked',n:f.length,mb:Math.round(f.reduce((a,x)=>a+x.size,0)/1048576),types:[...new Set(f.map(x=>x.type||x.name.split('.').pop()))].join(',')})};
  $('go').onclick=run}
 
 // ---------- تجهيز الصور: تصغير قبل أي رفع (حفاظاً على مساحة التخزين) ----------
@@ -86,6 +86,8 @@ async function prep(p){const i=await loadImg(p.file);try{p.big=await draw(i,1200
 async function rot(b,q){const i=await createImageBitmap(b),c=document.createElement('canvas');c.width=i.height;c.height=i.width;const x=c.getContext('2d');x.translate(0,c.height);x.rotate(-Math.PI/2);x.drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 async function rotate(p){p.big=await rot(p.big,.82);p.small=await rot(p.small,.6);URL.revokeObjectURL(p.url);p.url=URL.createObjectURL(p.small);p.tall=!p.tall}
 
+// يرسل مرحلة العمل أو الخطأ إلى سجلات الخادم (للتشخيص فقط، بدون صور)
+const T0=Date.now();function rlog(m){try{db.functions.invoke('frame-vision',{body:{mode:'log',msg:{t:Math.round((Date.now()-T0)/1000),ua:navigator.userAgent.slice(0,60),...m}}}).catch(()=>{})}catch(e){}}
 async function call(body){const{data,error}=await db.functions.invoke('frame-vision',{body});
  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}
   throw new Error({NO_KEY:'مفتاح Claude API غير مضاف بعد في أسرار Supabase (ANTHROPIC_API_KEY).',BAD_KEY:'مفتاح Claude API غير صحيح، أعد نسخه وإضافته.',NO_CREDIT:'رصيد حساب Claude API انتهى، أضف رصيداً من platform.claude.com.',BUSY:'الخدمة مشغولة الآن، أعد المحاولة بعد دقيقة.'}[m]||m)}
@@ -98,14 +100,17 @@ const setP=(t,p)=>{$('pt').textContent=t;$('pb').style.width=p+'%'};
 const existing=()=>prods.map(p=>`${p.id} | ${p.name} | ${p.colors||''} | ${(p.details||'').replace(/\n/g,'; ')}`).join('\n');
 
 async function run(){const price=$('price').value,cat=$('cat').value;
- progress('تجهيز الصور…',2);
+ progress('تجهيز الصور…',2);rlog({s:'start',n:photos.length});
  try{
-  const bad=[];for(let k=0;k<photos.length;k++){try{await Promise.race([prep(photos[k]),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),25000))])}catch(e){bad.push(photos[k].file&&photos[k].file.name||k+1);photos[k].bad=1}setP(`تجهيز الصور… ${k+1}/${photos.length}`,2+18*(k+1)/photos.length);await new Promise(r=>setTimeout(r,0))}
+  const bad=[];for(let k=0;k<photos.length;k++){try{await Promise.race([prep(photos[k]),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),25000))])}catch(e){bad.push(photos[k].file&&photos[k].file.name||k+1);photos[k].bad=1;rlog({s:'prepfail',k,err:String(e&&e.message||e)})}if(k%10==9)rlog({s:'prep',k:k+1});setP(`تجهيز الصور… ${k+1}/${photos.length}`,2+18*(k+1)/photos.length);await new Promise(r=>setTimeout(r,0))}
   photos=photos.filter(p=>!p.bad);if(!photos.length)throw new Error('تعذر فتح الصور على هذا الهاتف. جرّب اختيار عدد أقل من الصور');
   if(bad.length)$('pm').textContent='تعذر فتح '+bad.length+' صورة وتم تجاوزها. لا تغلق الصفحة حتى ينتهي.';
+  rlog({s:'prepdone',n:photos.length,bad:bad.length});
   setP('جمع صور كل إطار مع بعضها…',22);
   const imgs=await Promise.all(photos.map(async p=>({data:await b64(p.small),media_type:'image/jpeg'})));
+  rlog({s:'group',kb:Math.round(imgs.reduce((a,x)=>a+x.data.length,0)/1024)});
   const g=await retry(()=>call({mode:'group',images:imgs}));
+  rlog({s:'grouped',groups:(g.groups||[]).length});
   const used=new Set();
   items=(g.groups||[]).map(x=>{const ph=[...new Set(x.photos)].filter(i=>i>=0&&i<photos.length&&!used.has(i));ph.forEach(i=>used.add(i));
    const f=ph.includes(x.front)?x.front:ph[0];return{photos:[f,...ph.filter(i=>i!=f)],price,cat,on:true}}).filter(x=>x.photos.length&&x.photos[0]!=null);
@@ -115,7 +120,7 @@ async function run(){const price=$('price').value,cat=$('cat').value;
   async function worker(){while(q.length){const it=q.shift();await identify(it);done++;setP(`التعرّف على الإطارات… ${done}/${items.length}`,30+70*done/items.length)}}
   await Promise.all([worker(),worker(),worker()]);
   review()
- }catch(e){$('err').innerHTML=E(e.message)+'<br><button class="g" onclick="home()">ابدأ من جديد</button>'}}
+ }catch(e){rlog({s:'error',err:String(e&&e.message||e)});$('err').innerHTML=E(e.message)+'<br><button class="g" onclick="home()">ابدأ من جديد</button>'}}
 
 async function identify(it){try{
   const imgs=await Promise.all(it.photos.slice(0,4).map(async i=>({data:await b64(photos[i].big),media_type:'image/jpeg'})));
@@ -186,7 +191,7 @@ async function publish(){const list=items.filter(x=>x.on);
  $('again').onclick=start}
 
 // أي خطأ غير متوقع يظهر على الشاشة بدل أن تتوقف الصفحة بصمت
-const showErr=m=>{const e=$('err');if(e)e.innerHTML=E('حدث خطأ: '+m)+'<br><button class="g" onclick="home()">ابدأ من جديد</button>'};
+const showErr=m=>{rlog({s:'jserror',err:String(m)});const e=$('err');if(e)e.innerHTML=E('حدث خطأ: '+m)+'<br><button class="g" onclick="home()">ابدأ من جديد</button>'};
 window.addEventListener('error',e=>showErr(e.message));window.addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
 db.auth.getSession().then(({data})=>data.session?start():login());
 </script></body></html>
