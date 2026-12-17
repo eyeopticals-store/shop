@@ -211,9 +211,11 @@ const FG=[['g','لمن؟'],['s','الشكل'],['m','المادة']],PR=[['أقل
 let ext=[],pkOpen=false,cats=[],prods=[],cat='all',cur=null,file=null,fc='',lc='',imgs=[],cols=[],rxc='',li=-1,F={g:[],s:[],m:[],pr:-1};
 $('tk').innerHTML=(TRUST.map(t=>`<span>${E(t)}</span>`).join('')).repeat(2);
 async function load(){
- const[a,b,c]=await Promise.all([db.from('categories').select('*').order('sort').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').eq('key','lens_prices').maybeSingle()]);
+ const[a,b,c]=await Promise.all([db.from('categories').select('*').order('sort').order('created_at'),db.from('products').select('*').order('created_at',{ascending:false}),db.from('store_settings').select('*').in('key',['lens_prices','lens_types'])]);
  // أسعار العدسات المحفوظة من برنامج الموظفين تتقدم على القيم أعلاه
- const lp=c&&c.data&&c.data.value;if(lp)LENS.forEach(x=>{if(x[0] in lp)x[2]=lp[x[0]]===''||lp[x[0]]==null?null:+lp[x[0]]});
+ // أنواع العدسات وترتيبها من برنامج الموظفين (إذا حُفظت) تحل محل القائمة أعلاه
+ const sv=k=>((c&&c.data)||[]).find(x=>x.key==k),lt=sv('lens_types');if(lt&&Array.isArray(lt.value)&&lt.value.length)LENS.splice(0,LENS.length,...lt.value.filter(o=>o&&o.n).map(o=>[String(o.n),String(o.d||''),null,String(o.b||''),o.c?1:0]));
+ const lp=sv('lens_prices')&&sv('lens_prices').value;if(lp)LENS.forEach(x=>{if(x[0] in lp)x[2]=lp[x[0]]===''||lp[x[0]]==null?null:+lp[x[0]]});
  cats=a.data||[];prods=b.data||[];prods.forEach(p=>p._a=attrs(p));
  promo();
  if(a.error||b.error)$('grid').innerHTML='<div class="empty">تعذر تحميل المنتجات، حدّث الصفحة</div>';else draw()}
@@ -330,7 +332,7 @@ $('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').s
  bm('تم استلام حجزك، سنتواصل معكم لتأكيد الموعد. شكراً لك');$('bkgo').textContent='تم الحجز'};
 load();
 // تحديث تلقائي: إذا كان الجوال يعرض نسخة قديمة محفوظة من الصفحة، تُجلب النسخة الأحدث وتُعاد الصفحة مرة واحدة
-const BUILD='2026-12-16c';
+const BUILD='2026-12-17a';
 async function fresh(){try{const r=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/const BUILD='([^']+)'/);
  if(m&&m[1]!==BUILD&&sessionStorage.getItem('rl')!==m[1]){sessionStorage.setItem('rl',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}}
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
