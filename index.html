@@ -88,7 +88,7 @@ dialog::backdrop{background:#0006}
 .ask{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
 .ask .bt{display:flex;gap:8px;margin-top:8px}.ask .bt a{flex:1;text-align:center;border-radius:12px;padding:8px;text-decoration:none;font-size:15px}.ask .cl{background:var(--ol);color:var(--bg)}
 .ok{text-align:center;padding:16px 6px 4px}.ok .ck{width:84px;height:84px;border-radius:50%;background:var(--pis);margin:0 auto;display:grid;place-items:center;font-size:46px;color:var(--ol)}
-.promo[hidden]{display:none}.promo{display:block;width:calc(100% - 32px);margin:14px 16px 0;border:0;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#B3261E,#7A1A14);color:#fff;font:inherit;text-align:center;cursor:pointer;box-shadow:0 6px 18px #b3261e33}.promo b{display:block;font-size:19px}.promo .tr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.promo .tr span{background:#fff;color:#7A1A14;border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700}.promo small{display:block;margin-top:4px;opacity:.9;font-size:13px}
+.promo[hidden]{display:none}.promo{display:block;width:calc(100% - 32px);margin:14px 16px 0;border:0;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#B3261E,#7A1A14);color:#fff;font:inherit;text-align:center;cursor:pointer;box-shadow:0 6px 18px #b3261e33}.promo b{display:block;font-size:19px}.promo .tr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}.promo .tr span{background:#fff;color:#7A1A14;border-radius:99px;padding:1px 10px;font-size:14px;font-weight:700}.promo small{display:block;margin-top:4px;opacity:.9;font-size:13px}#promo{background:#FFF5F3;color:#8B1A12;border:1px solid #F1CFCA;box-shadow:none;border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700;line-height:1.5}#promo span{opacity:.7;font-weight:400;margin-right:4px}
 .ofr{background:#FDF1EF;border:1.5px solid #E8B4AE;border-radius:16px;padding:10px 12px;margin-top:14px}.ofr h3{margin:0 0 4px;color:#7A1A14}.ofr .tip{font-size:14px;color:var(--mut);margin:0 0 6px}.ofr .sel{display:flex;gap:8px;flex-wrap:wrap}.ofr .sel div{position:relative;width:72px;text-align:center;font-size:11px}.ofr .sel img{width:72px;height:54px;object-fit:contain;background:#fff;border-radius:10px;border:2px solid #B3261E}.ofr .sel button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#B3261E;color:#fff;font-size:14px;line-height:1;cursor:pointer}.ofr .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;max-height:220px;overflow-y:auto}.ofr .pk img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;border:2px solid var(--line);cursor:pointer}.ofr .pk img.on{border-color:#B3261E}.ofr .add{border:1.5px dashed #B3261E;background:#fff;color:#7A1A14;font:inherit;font-size:15px;border-radius:12px;padding:6px 12px;cursor:pointer;margin-top:6px}.ofr .now{margin-top:6px;font-weight:700;color:#7A1A14}
 .ok h2{margin:14px 0 2px}.num{display:inline-block;background:#fff;border:2px dashed var(--ol);border-radius:14px;padding:4px 20px;font-size:24px;color:var(--ol);margin:8px 0;letter-spacing:2px;direction:ltr}
 .out{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px solid var(--ol);background:none;color:var(--ol);font:inherit;font-size:17px;cursor:pointer}
@@ -168,7 +168,7 @@ const GIFTS=[['👓','جراب النظارة'],['🧽','قطعة تنظيف']];
 const WA='9647864642409';
 // عرض النظارات الشمسية: سعر المجموع حسب العدد (1، 2، 3 نظارات). اجعل on:false لإيقاف العرض
 // cat: أي قسم يحتوي اسمه هذه الكلمات يدخل في العرض (مثل نظارات شمسية رجالية ونسائية)
-const OFFER={on:true,cat:'نظارات شمسية',title:'عرض راس السنة 🎉',head:'بمناسبة اعياد راس السنة 🎉',sub:'تخفيضات على النظارات الشمسية',tiers:[15000,25000,35000]};
+const OFFER={on:true,cat:'نظارات شمسية',title:'عرض راس السنة 🎉',head:'بمناسبة اعياد راس السنة 🎉',sub:'تخفيضات على النظارات الشمسية',banner:'عرض خاص على جميع النظارات الشمسية بمناسبة رأس السنة',tiers:[15000,25000,35000]};
 // ================================
 const LC=['وردي','أزرق','رصاصي','بني'];
 const CM={'أسود':'#111','اسود':'#111','ذهبي':'#D4AF37','دهبي':'#D4AF37','فضي':'#C0C0C0','بني':'#6B4423','أحمر':'#C62828','احمر':'#C62828','أزرق':'#1E5FBF','ازرق':'#1E5FBF','أخضر':'#2E7D32','اخضر':'#2E7D32','وردي':'#E58FB1','رصاصي':'#808890','رمادي':'#808890','بنفسجي':'#7B3FA0','أبيض':'#fff','ابيض':'#fff','شفاف':'#DCEAF0','بيج':'#D9C7A3','برتقالي':'#EF7D1A','أصفر':'#F2C811','اصفر':'#F2C811','كحلي':'#1B2A4A','عسلي':'#B5772B','نحاسي':'#B87333','ذهبي وردي':'#E0B4A0'};
@@ -185,7 +185,7 @@ function ofdraw(){if(!inOff(cur))return $('ofw').innerHTML='';const max=OFFER.ti
  +(ext.length<max&&oth.length?`<button type="button" class="add" data-pk>${pkOpen?'إخفاء النظارات':'➕ أضف نظارة شمسية '+(ext.length?'ثالثة':'ثانية')}</button>`:'')
  +(pkOpen&&ext.length<max?`<div class="pk">${oth.map(p=>`<img src="${E(p.image_url)}" class="${ext.includes(p.id)?'on':''}" data-ad="${p.id}" alt="${E(p.name)}" title="${E(p.name)}" loading="lazy">`).join('')}</div>`:'')
  +`<div class="now">${its.length==1?'نظارة واحدة':its.length==2?'نظارتين':its.length+' نظارات'} بسعر ${M(ofTot())}</div></div>`}
-function promo(){const n=prods.some(p=>inOff(p)&&!p.hidden);$('promo').hidden=!n;if(n)$('promo').innerHTML=`<b>${E(OFFER.head)}</b>${E(OFFER.sub)}<div class="tr">${trs()}</div><small>اضغط لمشاهدة النظارات ←</small>`}
+function promo(){const n=prods.some(p=>inOff(p)&&!p.hidden);$('promo').hidden=!n;if(n)$('promo').innerHTML=`🎉 ${E(OFFER.banner||OFFER.sub)}<span>←</span>`}
 // قسم عدسات لاصقة: categories.kind='contact' أو اسم فيه «لاصق»
 const isCL=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)))};
 const simple=p=>{const c=cats.find(x=>x.id==p.category_id);return !!c&&c.needs_rx===false};
@@ -332,7 +332,7 @@ $('bkgo').onclick=async()=>{const bm=(t,e)=>{$('bmsg').textContent=t;$('bmsg').s
  bm('تم استلام حجزك، سنتواصل معكم لتأكيد الموعد. شكراً لك');$('bkgo').textContent='تم الحجز'};
 load();
 // تحديث تلقائي: إذا كان الجوال يعرض نسخة قديمة محفوظة من الصفحة، تُجلب النسخة الأحدث وتُعاد الصفحة مرة واحدة
-const BUILD='2026-12-17b';
+const BUILD='2026-12-17c';
 async function fresh(){try{const r=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/const BUILD='([^']+)'/);
  if(m&&m[1]!==BUILD&&sessionStorage.getItem('rl')!==m[1]){sessionStorage.setItem('rl',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}}
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
