@@ -148,6 +148,8 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
+// عداد الزوار: معرّف مجهول لكل جهاز، يُحسب مرة لكل فتح للصفحة (أجهزة الموظفين لا تُحسب)
+try{if(!localStorage.eo_staff&&!/bot|crawl|spider|preview/i.test(navigator.userAgent)){let vid=localStorage.eo_vid;if(!vid){vid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.eo_vid=vid}db.rpc('track_visit',{p_vid:vid}).then(()=>{},()=>{})}}catch(e){}
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
 // ===== إعدادات يسهل تعديلها =====
 // جمل شريط الثقة أعلى الصفحة
