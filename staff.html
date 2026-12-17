@@ -40,7 +40,7 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <script>
 const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
-const KEYS=[['g','لمن',['رجالي','نسائي','أطفال','للجنسين']],['s','الشكل',['مربع','مستطيل','دائري','بيضوي','فراشة','عين القطة','طيار','سداسي']],['m','المادة',['بلاستيك','معدن','تيتانيوم','أسيتات','مختلط']],['f','المقاس',['عريض','متوسط','ضيق']]],MS=[['l','العدسة'],['b','الجسر'],['t','الذراع']],KRX=/^\s*(لمن|الشكل|المادة|المقاس|القياس|الشركة المصنعة|المنشأ)\s*:/;
+const KEYS=[['g','لمن',['رجالي','نسائي','أطفال','للجنسين']],['s','الشكل',['مربع','مستطيل','دائري','بيضوي','فراشة','طيار','سداسي']],['m','المادة',['بلاستيك','معدن','تيتانيوم','أسيتات','مختلط']],['f','المقاس',['عريض','متوسط','ضيق']]],MS=[['l','العدسة'],['b','الجسر'],['t','الذراع']],KRX=/^\s*(لمن|الشكل|المادة|المقاس|القياس|الشركة المصنعة|المنشأ)\s*:/;
 // أقسام العدسات اللاصقة: categories.kind='contact' (أو اسم القسم فيه «لاصق»). تظهر لها حقول الشركة المصنعة والمنشأ
 const CLK=[['mk','الشركة المصنعة'],['og','المنشأ']],isCL=id=>{const c=cats.find(x=>x.id==id);return !!c&&(c.kind=='contact'||(!c.kind&&/لاصق/.test(c.name)))};
 const clVals=k=>{const v=CLK.find(x=>x[0]==k)[1],n={};prods.forEach(p=>{const r=(p.details||'').match(new RegExp('^\\s*'+v+'\\s*:\\s*(.+)$','m'));if(r)n[r[1].trim()]=(n[r[1].trim()]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])};

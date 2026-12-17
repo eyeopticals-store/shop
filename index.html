@@ -267,7 +267,7 @@ function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
  $('sm').innerHTML=`<div class="sum2">${off?its.map((p,i)=>`<div><span>${E(p.name)}${!i&&fc?'، '+E(fc):''}</span><span>${i?'ضمن العرض':''}</span></div>`).join('')+`<div><span>${E(OFFER.title)}: ${its.length} ${its.length==1?'نظارة':'نظارات'}</span><span>${M(tot)}</span></div>`:`<div><span>${sm?'':'الإطار: '}${E(cur.name)}${fc?'، '+E(fc):''}</span><span>${M(cur.price)}</span></div>`}${lp?`<div><span>${E(lp[0])}</span><span>${E(lp[1])}</span></div>`:''}${g?`<div><span>${GIFTS.map(x=>E(x[1])).join(' + ')}</span><span>مجاناً</span></div>`:''}<div class="tot"><span>المجموع</span><span>${M(tot)}${unk?'<br><small style="font-size:13px;color:var(--mut)">+ سعر العدسات</small>':''}</span></div></div>`;
  $('askwa').href=`https://wa.me/${WA}?text=`+encodeURIComponent('مرحباً، عندي سؤال عن '+cur.name)}
 function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
- imgs=[cur.image_url,...(cur.images||[])];cols=(cur.colors||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
+ imgs=[cur.image_url,...(cur.images||[])];cols=[];ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
  gal();opts();
  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
  const cl=isCL(cur),tags=cl?[]:[a.g,a.s,a.m,a.f?'مقاس '+a.f:''].filter(Boolean);

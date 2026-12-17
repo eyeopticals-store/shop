@@ -51,7 +51,7 @@ const ID_SCHEMA = {
     temple_mm: { type: "integer" },
     color_ar: { type: "string" },
     gender: { type: "string", enum: ["رجالي", "نسائي", "للجنسين", "أطفال"] },
-    shape: { type: "string", enum: ["مربع", "مستطيل", "دائري", "بيضوي", "فراشة", "عين القطة", "طيار", "سداسي"] },
+    shape: { type: "string", enum: ["مربع", "مستطيل", "دائري", "بيضوي", "فراشة", "طيار", "سداسي"] },
     material: { type: "string", enum: ["بلاستيك", "معدن", "تيتانيوم", "أسيتات", "مختلط"] },
     rim: { type: "string", enum: ["كامل", "نصف إطار", "بدون حواف"] },
     sunglasses: { type: "boolean" },
