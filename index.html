@@ -148,8 +148,13 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db=supabase.createClient('https://fpqmfeuijjmcdoppyxtx.supabase.co','sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG');
-// عداد الزوار: معرّف مجهول لكل جهاز، يُحسب مرة لكل فتح للصفحة (أجهزة الموظفين لا تُحسب)
-try{if(!localStorage.eo_staff&&!/bot|crawl|spider|preview/i.test(navigator.userAgent)){let vid=localStorage.eo_vid;if(!vid){vid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.eo_vid=vid}db.rpc('track_visit',{p_vid:vid}).then(()=>{},()=>{})}}catch(e){}
+// عداد الزوار: معرّف مجهول لكل جهاز (بدون أي بيانات شخصية). يسجل نوع الجهاز، مصدر الدخول، والمدينة التقريبية. أجهزة الموظفين لا تُحسب
+const TRK=(()=>{try{const ua=navigator.userAgent;return!localStorage.eo_staff&&!/bot|crawl|spider|preview|facebookexternalhit|whatsapp\//i.test(ua)}catch(e){return false}})();
+if(TRK)try{const ua=navigator.userAgent;let vid=localStorage.eo_vid;if(!vid){vid=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.eo_vid=vid}
+ const dev=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone|iPod/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'أخرى';
+ const u=new URLSearchParams(location.search),utm=(u.get('utm_source')||u.get('src')||'').toLowerCase(),ref=(document.referrer||'').toLowerCase(),has=x=>utm.includes(x)||ref.includes(x);
+ const src=/Instagram/.test(ua)||has('instagram')||has('ig')&&utm=='ig'?'Instagram':/FBAN|FBAV|FB_IAB/.test(ua)||has('facebook')||has('fb.')||utm=='fb'?'Facebook':/TikTok|musical_ly|BytedanceWebview/i.test(ua)||has('tiktok')?'TikTok':has('whatsapp')||has('wa.me')||utm=='wa'?'WhatsApp':/Snapchat/i.test(ua)||has('snapchat')?'Snapchat':has('telegram')||/Telegram/i.test(ua)?'Telegram':has('google')?'Google':ref&&!ref.includes(location.hostname)?'موقع آخر':'مباشر / واتساب';
+ db.rpc('track_visit2',{p_vid:vid,p_device:dev,p_source:src}).then(()=>{const d=new Date().toDateString();if(localStorage.eo_cd==d)return;fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(g=>{const c=g.city||g.region;if(c){localStorage.eo_cd=d;db.rpc('set_visit_city',{p_vid:vid,p_city:c}).then(()=>{},()=>{})}}).catch(()=>{})},()=>{})}catch(e){}
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=n=>Number(n).toLocaleString('ar-IQ')+' د.ع';
 // ===== إعدادات يسهل تعديلها =====
 // جمل شريط الثقة أعلى الصفحة
@@ -268,7 +273,7 @@ function sum3(){const sm=simple(cur),lp=lensPart(),g=!sm&&GIFTS.length;
  const off=inOff(cur),its=off?ofItems():[cur],tot=off?ofTot():+cur.price+(lp&&lp[2]?+lp[2]:0),unk=lp&&lp[2]===null;
  $('sm').innerHTML=`<div class="sum2">${off?its.map((p,i)=>`<div><span>${E(p.name)}${!i&&fc?'، '+E(fc):''}</span><span>${i?'ضمن العرض':''}</span></div>`).join('')+`<div><span>${E(OFFER.title)}: ${its.length} ${its.length==1?'نظارة':'نظارات'}</span><span>${M(tot)}</span></div>`:`<div><span>${sm?'':'الإطار: '}${E(cur.name)}${fc?'، '+E(fc):''}</span><span>${M(cur.price)}</span></div>`}${lp?`<div><span>${E(lp[0])}</span><span>${E(lp[1])}</span></div>`:''}${g?`<div><span>${GIFTS.map(x=>E(x[1])).join(' + ')}</span><span>مجاناً</span></div>`:''}<div class="tot"><span>المجموع</span><span>${M(tot)}${unk?'<br><small style="font-size:13px;color:var(--mut)">+ سعر العدسات</small>':''}</span></div></div>`;
  $('askwa').href=`https://wa.me/${WA}?text=`+encodeURIComponent('مرحباً، عندي سؤال عن '+cur.name)}
-function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;const a=cur._a,sm=simple(cur);
+function open1(id){cur=prods.find(x=>x.id==id);if(!cur)return;if(TRK)db.rpc('track_view',{p_id:String(cur.id)}).then(()=>{},()=>{});const a=cur._a,sm=simple(cur);
  imgs=[cur.image_url,...(cur.images||[])];cols=[];ext=[];pkOpen=false;ofdraw();fc='';lc='';file=null;rxc='';li=-1;
  gal();opts();
  $('sum').innerHTML=`<b style="font-size:22px">${E(cur.name)}</b><br><span style="color:var(--ol)">${PM(cur)}</span>${hasOff(cur)?` <span class="off" style="position:static">خصم ${offPct(cur)}%</span>`:''} ${sm?'':'<span style="color:var(--mut);font-size:14px">(سعر الإطار فقط)</span>'}`;
