@@ -102,7 +102,7 @@ h1,h2,h3,b,strong,.go{font-weight:700}
 .ny{position:relative;align-self:flex-start;background:#ffffff26;border:1px solid #ffffff55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:10px;text-shadow:0 1px 4px #0006}.ny[hidden]{display:none}
 header.nyon::after{content:'';position:absolute;left:0;right:0;top:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h200v9c-8 3-14 10-24 9s-12-8-22-7-14 11-26 10-12-9-23-8-15 9-27 8-11-7-21-6-13 8-23 7S4 13 0 10z'/%3E%3C/svg%3E") 0 0/220px 22px repeat-x;filter:drop-shadow(0 2px 3px #0003)}
 </style></head><body>
-<header><span class="ny" id="nyb" hidden>❄ عام سعيد 2027 ❄</span><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
 <div class="nyc" id="nyc" hidden><img src="ny/ali-newyear.jpg" alt="علي يحتفل برأس السنة" width="84" height="84" loading="lazy"><div><b>عام سعيد 2027</b><p>علي وفريق العين للبصريات يتمنون لكم سنة جديدة مليانة فرح ووضوح ✨</p></div></div>
@@ -355,7 +355,7 @@ fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEve
 </script><script>
 /* NY-THEME: ثلوج خفيفة + تهنئة. NY_END = آخر يوم للثيم */
 (function(){var NY_END=new Date('2027-01-15T23:59:59+03:00');if(new Date()>NY_END)return;
-document.querySelector('header').classList.add('nyon');document.querySelectorAll('#nyb,#nyc').forEach(function(e){e.hidden=false});
+document.querySelector('header').classList.add('nyon');document.querySelectorAll('#nyc').forEach(function(e){e.hidden=false});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
 var x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),F=[];
