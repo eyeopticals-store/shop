@@ -93,8 +93,12 @@ dialog::backdrop{background:#0006}
 .ok h2{margin:14px 0 2px}.num{display:inline-block;background:#fff;border:2px dashed var(--ol);border-radius:14px;padding:4px 20px;font-size:24px;color:var(--ol);margin:8px 0;letter-spacing:2px;direction:ltr}
 .out{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px solid var(--ol);background:none;color:var(--ol);font:inherit;font-size:17px;cursor:pointer}
 h1,h2,h3,b,strong,.go{font-weight:700}
+/* NY-THEME: ثيم رأس السنة — يختفي تلقائياً بعد 15 يناير 2027 (NY_END في آخر سكربت) */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.ny{position:relative;align-self:flex-start;background:#ffffff26;border:1px solid #ffffff55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:10px;text-shadow:0 1px 4px #0006}.ny[hidden]{display:none}
+header.nyon::after{content:'';position:absolute;left:0;right:0;top:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h200v9c-8 3-14 10-24 9s-12-8-22-7-14 11-26 10-12-9-23-8-15 9-27 8-11-7-21-6-13 8-23 7S4 13 0 10z'/%3E%3C/svg%3E") 0 0/220px 22px repeat-x;filter:drop-shadow(0 2px 3px #0003)}
 </style></head><body>
-<header><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<header><span class="ny" id="nyb" hidden>❄ عام سعيد 2027 ✨</span><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
 <button class="promo" id="promo" hidden></button>
@@ -343,4 +347,20 @@ const BUILD='2026-12-17c';
 async function fresh(){try{const r=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/const BUILD='([^']+)'/);
  if(m&&m[1]!==BUILD&&sessionStorage.getItem('rl')!==m[1]){sessionStorage.setItem('rl',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}}
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
+</script><script>
+/* NY-THEME: ثلوج خفيفة + تهنئة. NY_END = آخر يوم للثيم */
+(function(){var NY_END=new Date('2027-01-15T23:59:59+03:00');if(new Date()>NY_END)return;
+document.querySelector('header').classList.add('nyon');var b=document.getElementById('nyb');if(b)b.hidden=false;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),F=[];
+function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+var N=Math.round(Math.min(70,Math.max(30,innerWidth/14)));
+function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1.2+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,s:.4+Math.random()*.8}}
+for(var i=0;i<N;i++)F.push(mk());
+var on=true;document.addEventListener('visibilitychange',function(){var w=on;on=!document.hidden;if(on&&!w)requestAnimationFrame(t)});
+function t(){if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(90,120,150,.6)';x.shadowBlur=3;
+for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.w+=.012*f.s;f.x+=Math.sin(f.w)*.45;if(f.y>H+6){F[i]=mk(-6);continue}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+requestAnimationFrame(t)}requestAnimationFrame(t)})();
 </script></body></html>
