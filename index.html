@@ -360,12 +360,12 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
 var x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),F=[];
 function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
-var N=Math.round(Math.min(70,Math.max(30,innerWidth/14)));
-function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1.2+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,s:.4+Math.random()*.8,g:Math.random()<.35}}
+var N=Math.round(Math.min(35,Math.max(15,innerWidth/28)));
+function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:.8+Math.random()*1.6,v:.25+Math.random()*.5,w:Math.random()*6.28,s:.4+Math.random()*.8}}
 for(var i=0;i<N;i++)F.push(mk());
 var on=true;document.addEventListener('visibilitychange',function(){var w=on;on=!document.hidden;if(on&&!w)requestAnimationFrame(t)});
-function t(){if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(90,120,150,.6)';x.shadowBlur=3;
+function t(){if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';x.shadowColor='rgba(90,120,150,.6)';x.shadowBlur=3;
 for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.w+=.012*f.s;f.x+=Math.sin(f.w)*.45;if(f.y>H+6){F[i]=mk(-6);continue}
-if(f.g){x.font=(f.r*5+6)+'px sans-serif';x.fillText('❄',f.x,f.y)}else{x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
 requestAnimationFrame(t)}requestAnimationFrame(t)})();
 </script></body></html>
