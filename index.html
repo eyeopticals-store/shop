@@ -65,7 +65,7 @@ input[type=date]{min-height:48px;display:block;text-align:right}
 .clr{border:0;background:none;color:var(--ol);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .p{position:relative}.off{position:absolute;top:8px;left:8px;background:#C62828;color:#fff!important;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}s.was{color:var(--mut);font-size:.85em;margin-inline-start:6px}.fit{position:absolute;top:8px;right:8px;background:#EEF4E2;color:var(--ol);border:1px solid var(--pis);border-radius:99px;padding:0 10px;font-size:12px}
 .meas{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.meas em{font-style:normal;background:var(--bg);border-radius:6px;padding:0 6px;font-size:12px;color:var(--mut)}
-#fsh{position:fixed;inset:auto 0 0 0;top:auto;width:100%;max-width:560px;margin:0 auto;max-height:85vh;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:#fff}
+#fsh{position:fixed;inset:auto 0 0 0;top:auto;width:100%;max-width:560px;margin-inline:max(16px,calc(50% - 280px));margin:0 auto;max-height:85vh;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:#fff}
 dialog::backdrop{background:#0006}
 .lb2{font-size:14px;color:var(--mut);margin:10px 0 6px}
 .steps{display:flex;align-items:center;gap:6px;margin:0 0 14px}.steps[hidden]{display:none}
@@ -95,12 +95,22 @@ dialog::backdrop{background:#0006}
 h1,h2,h3,b,strong,.go{font-weight:700}
 /* NY-THEME: ثيم رأس السنة — يختفي تلقائياً بعد 15 يناير 2027 (NY_END في آخر سكربت) */
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.nyl{position:absolute;left:0;right:0;top:20px;height:44px;display:flex;justify-content:space-around;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q12.5 16 25 2T50 2T75 2T100 2' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='.6'/%3E%3C/svg%3E") 0 0/100% 20px no-repeat}
+.nyl i{width:11px;height:16px;border-radius:50% 50% 45% 45%;margin-top:var(--y);box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:nytw 1.6s infinite alternate;animation-delay:var(--d)}
+@keyframes nytw{from{opacity:1}to{opacity:.6;box-shadow:0 0 4px currentColor}}
+.nyo{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:nysw 3s ease-in-out infinite alternate;pointer-events:none}.nyo::before{content:'';width:1.5px;height:var(--h);background:#fffc}.nyo b{width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 30%),var(--c);box-shadow:0 3px 8px #0006}
+@keyframes nysw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.nyc[hidden],.nyl[hidden],.nyo[hidden]{display:none}.nyc{display:flex;align-items:center;gap:12px;margin:14px 16px 0;max-width:560px;margin-inline:max(16px,calc(50% - 280px));padding:10px 12px;border-radius:20px;background:linear-gradient(135deg,#1B2350,#0E1433);color:#fff;box-shadow:0 8px 22px #0e143340;position:relative;overflow:hidden}
+.nyc img{width:84px;height:84px;border-radius:50%;border:3px solid #E7C463;flex:none;object-fit:cover;box-shadow:0 0 0 4px #e7c46333}
+.nyc b{display:block;font-size:21px;color:#F3D57A}.nyc p{margin:2px 0 0;font-size:14px;line-height:1.5;opacity:.92}
+.nyc::after{content:'✨ 🎉 ✨';position:absolute;left:10px;top:6px;font-size:13px;opacity:.8}
 .ny{position:relative;align-self:flex-start;background:#ffffff26;border:1px solid #ffffff55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:10px;text-shadow:0 1px 4px #0006}.ny[hidden]{display:none}
 header.nyon::after{content:'';position:absolute;left:0;right:0;top:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h200v9c-8 3-14 10-24 9s-12-8-22-7-14 11-26 10-12-9-23-8-15 9-27 8-11-7-21-6-13 8-23 7S4 13 0 10z'/%3E%3C/svg%3E") 0 0/220px 22px repeat-x;filter:drop-shadow(0 2px 3px #0003)}
 </style></head><body>
-<header><span class="ny" id="nyb" hidden>❄ عام سعيد 2027 ✨</span><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
+<header><div class="nyl" id="nyl" hidden><i style="color:#ff4d4d;--y:6px;--d:0s"></i><i style="color:#ffd84d;--y:13px;--d:0.4s"></i><i style="color:#4dd2ff;--y:15px;--d:0.8s"></i><i style="color:#7dff6b;--y:9px;--d:0.2s"></i><i style="color:#ff7ae0;--y:4px;--d:0.6s"></i><i style="color:#ffd84d;--y:9px;--d:1s"></i><i style="color:#ff4d4d;--y:15px;--d:0.3s"></i><i style="color:#4dd2ff;--y:13px;--d:0.7s"></i><i style="color:#7dff6b;--y:6px;--d:0.1s"></i><i style="color:#ffd84d;--y:4px;--d:0.5s"></i></div><div class="nyo nyx" hidden style="left:18px;--h:46px;--s:22px;--c:#C8202B;animation-delay:0s"><b></b></div><div class="nyo nyx" hidden style="left:52px;--h:72px;--s:17px;--c:#E2B33C;animation-delay:0.8s"><b></b></div><div class="nyo nyx" hidden style="left:84px;--h:38px;--s:14px;--c:#1F7A4D;animation-delay:1.5s"><b></b></div><span class="ny" id="nyb" hidden>🎄 عام سعيد 2027 🎉</span><h1>العين للبصريات</h1><p>نظارات وعدسات لاصقة ومستلزمات العيون</p></header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <div class="cta"><a class="wa" href="https://wa.me/9647864642409" target="_blank" rel="noopener">تواصل عبر واتساب</a><button class="bk" id="bkopen">احجز موعد فحص</button></div>
+<div class="nyc" id="nyc" hidden><img src="ny/ali-newyear.jpg" alt="علي يحتفل برأس السنة" width="84" height="84" loading="lazy"><div><b>عام سعيد 2027</b><p>علي وفريق العين للبصريات يتمنون لكم سنة جديدة مليانة فرح ووضوح 🎆</p></div></div>
 <button class="promo" id="promo" hidden></button>
 <div class="chips" id="chips"></div>
 <div class="fl"><button class="fbtn" id="fopen">⚙ فلترة<i id="fcnt">0</i></button><button class="clr" id="fclr" hidden>مسح الفلاتر</button></div>
@@ -350,17 +360,17 @@ fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEve
 </script><script>
 /* NY-THEME: ثلوج خفيفة + تهنئة. NY_END = آخر يوم للثيم */
 (function(){var NY_END=new Date('2027-01-15T23:59:59+03:00');if(new Date()>NY_END)return;
-document.querySelector('header').classList.add('nyon');var b=document.getElementById('nyb');if(b)b.hidden=false;
+document.querySelector('header').classList.add('nyon');document.querySelectorAll('#nyb,#nyl,#nyc,.nyx').forEach(function(e){e.hidden=false});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
 var x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),F=[];
 function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
 var N=Math.round(Math.min(70,Math.max(30,innerWidth/14)));
-function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1.2+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,s:.4+Math.random()*.8}}
+function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1.2+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28,s:.4+Math.random()*.8,g:Math.random()<.35}}
 for(var i=0;i<N;i++)F.push(mk());
 var on=true;document.addEventListener('visibilitychange',function(){var w=on;on=!document.hidden;if(on&&!w)requestAnimationFrame(t)});
 function t(){if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(90,120,150,.6)';x.shadowBlur=3;
 for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.w+=.012*f.s;f.x+=Math.sin(f.w)*.45;if(f.y>H+6){F[i]=mk(-6);continue}
-x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+if(f.g){x.font=(f.r*5+6)+'px sans-serif';x.fillText('❄',f.x,f.y)}else{x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}
 requestAnimationFrame(t)}requestAnimationFrame(t)})();
 </script></body></html>
