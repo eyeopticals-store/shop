@@ -65,7 +65,7 @@ function omsg(o){const code=ocode(o),nt=onotes(o),lp=o.lens_type?Number(lensP[o.
  '👓 المنتج: '+o.product_name,'💰 سعر الإطار: '+M(o.price)];
  if(o.frame_color)L.push('🎨 لون الإطار: '+o.frame_color);
  if(o.lens_type)L.push('🔍 العدسات: '+o.lens_type+(o.lens_color?'، '+o.lens_color:'')+(lp?' ('+M(lp)+')':''));
- L.push('🧾 المجموع: '+M(Number(o.price||0)+lp)+(o.lens_type&&!lp?' + سعر العدسات يُحدد بعد التواصل':''));
+ L.push('🧾 المجموع: '+M(Number(o.price||0)+lp)+(o.lens_type&&!lp&&!/مجان|أشعة الموبايل/.test(o.lens_type)&&(lensP[o.lens_type]==null||lensP[o.lens_type]==='')?' + سعر العدسات يُحدد بعد التواصل':''));
  if(o.address)L.push('📍 العنوان: '+o.address);
  if(nt)L.push('📝 ملاحظات: '+nt);
  L.push('📦 حالة الطلب: '+(ST[o.status]||ST.new),'','نرجو تأكيد الطلب أو إخبارنا بأي تعديل. شكراً لاختيارك العين للبصريات 💙');return L.join('\n')}

@@ -125,7 +125,7 @@ header.nyon::after{content:'';position:absolute;left:0;right:0;top:0;height:22px
 <h3>هل تحتاج عدسات طبية؟</h3><div id="rxq"></div>
 <div id="rxw" hidden><h3>صورة الوصفة أو الفحص</h3>
 <label class="file"><span id="ft">اضغط لاختيار صورة الفحص</span><img id="fp" hidden><input id="fi" type="file" accept="image/*" hidden></label>
-<h3>اختر نوع العدسات</h3><p style="margin:-4px 0 8px;font-size:13px;color:#666">كل الأنواع تُصنع على درجة نظرك من الوصفة، والفرق بالطبقة أو الميزة الإضافية. إذا محتار، اختر الأقرب ونتصل بيك ونساعدك قبل التجهيز.</p><div id="lns"></div>
+<h3>اختر نوع العدسات</h3><p style="margin:-4px 0 8px;font-size:13px;color:#666">كل الأنواع تُصنع على درجة نظرك من الوصفة، والسعر المكتوب يُضاف على سعر الإطار. إذا محتار، اختر الأقرب ونساعدك عند تأكيد الطلب.</p><div id="lns"></div>
 <div id="lcw" hidden><h3>حدد لون العدسات</h3><div class="opts" id="lco"></div></div></div>
 <div id="msg2" style="margin-top:10px;min-height:1.6em;color:#B3261E"></div>
 <button class="go" id="n2">التالي ←</button><button class="back" data-go="1">رجوع</button></section>
@@ -339,7 +339,7 @@ $('go').onclick=async()=>{
  const o=await db.from('orders').insert({product_id:cur.id,product_name:its.map(p=>p.name).join(' + '),price:off?ofTot():cur.price,customer_name:n,phone:ph,address:ad,frame_color:fc||null,lens_type:x?x[0]:null,lens_color:x&&x[4]?lc:null,notes,rx_path:path});
  if(o.error){$('go').disabled=false;return say('تعذر إرسال الطلب، حاول مرة أخرى',1)}
  $('oc').textContent=code;
- $('okt').textContent=(sm||rxc=='none'?'سنتصل بك قريباً لتأكيد الطلب.':'سنتصل بك قريباً لتأكيد الطلب وإبلاغك بالسعر النهائي.')+' احتفظ برقم الطلب للمتابعة.';
+ $('okt').textContent=(sm||rxc=='none'?'سنتصل بك قريباً لتأكيد الطلب.':(rxc=='exam'||(x&&!FREE(x)&&x[2]==null)?'سنتصل بك قريباً لتأكيد الطلب وإبلاغك بالسعر النهائي.':'سنتصل بك قريباً لتأكيد الطلب.'))+' احتفظ برقم الطلب للمتابعة.';
  $('m4').innerHTML=mini(x?x[0]:'',0);show(4)};
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 $('bkopen').onclick=()=>{const t=new Date(Date.now()+864e5),m=new Date(Date.now()+90*864e5);$('bd').min=dstr(t);$('bd').max=dstr(m);['bn','ba','bp','bd','bt'].forEach(i=>$(i).value='');$('bmsg').textContent='';$('bmsg').style.color='';$('bkgo').disabled=false;$('bkgo').textContent='تأكيد الحجز';bkd.showModal()};
