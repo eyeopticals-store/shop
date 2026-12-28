@@ -1,0 +1,44 @@
+name: Light photos
+
+# Makes a light copy (t/<name>.webp) of every product photo, so visitors
+# download small files from this site instead of the full photos from Supabase
+# (free plan: 5 GB of downloads a month). New photos from the staff app are
+# picked up here every 3 hours; until then the store shows the original.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/thumbs.py, .github/workflows/light-photos.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: light-photos
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SB_URL: https://fpqmfeuijjmcdoppyxtx.supabase.co
+      SB_KEY: sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.3.0
+      - shell: bash
+        run: python3 tools/thumbs.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish new copies
+        run: |
+          git add t
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Light copies of new product photos"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # a push made by a workflow does not start a Pages build by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages build not requested"
