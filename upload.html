@@ -174,7 +174,7 @@ function bind(){
  $('pub').onclick=publish}
 
 // ---------- النشر ----------
-async function upload(blob){const path=crypto.randomUUID()+'.jpg',u=await db.storage.from('products').upload(path,blob,{contentType:'image/jpeg'});if(u.error)throw u.error;return db.storage.from('products').getPublicUrl(path).data.publicUrl}
+async function upload(blob){const path=crypto.randomUUID()+'.jpg',u=await db.storage.from('products').upload(path,blob,{cacheControl:'31536000',contentType:'image/jpeg'});if(u.error)throw u.error;return db.storage.from('products').getPublicUrl(path).data.publicUrl}
 const storPath=u=>decodeURIComponent((String(u||'').split('/object/public/products/')[1])||'');
 async function publish(){const list=items.filter(x=>x.on);
  for(const it of list){if(!it.name||!it.name.trim())return $('err').textContent='اكتب اسم كل إطار';if(!(+it.price>0))return $('err').textContent='اكتب سعر كل إطار: '+it.name}
