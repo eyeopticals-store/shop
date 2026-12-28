@@ -2,14 +2,14 @@
 """Light copies of the product photos for the store page.
 
 For every photo used by a visible product, write t/<file name>.webp
-(640 px wide). The original photo is only read, never changed or deleted. The store page
+(up to 750 px wide). The original photo is only read, never changed or deleted. The store page
 shows t/<name>.webp and falls back to the original when a copy is missing.
 """
 import io, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
 
-WIDTH, QUALITY = 640, 74
+WIDTH, QUALITY = 750, 82
 SB_URL, SB_KEY = os.environ["SB_URL"], os.environ["SB_KEY"]
 STORAGE = SB_URL + "/storage/v1/object/public/products/"
 PAGES = "https://eyeopticals-store.github.io/shop/products/"
