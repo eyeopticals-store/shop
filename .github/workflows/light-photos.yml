@@ -1,16 +1,18 @@
-name: Light photos
+name: Light photos and search pages
 
 # Makes a light copy (t/<name>.webp) of every product photo, so visitors
 # download small files from this site instead of the full photos from Supabase
 # (free plan: 5 GB of downloads a month). New photos from the staff app are
 # picked up here every 3 hours; until then the store shows the original.
+# Then tools/seo.py rebuilds the pages search engines read (p/, c/, sitemap.xml
+# and the product list inside index.html) from the visible products.
 on:
   schedule:
     - cron: "41 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tools/thumbs.py, .github/workflows/light-photos.yml]
+    paths: [index.html, tools/thumbs.py, tools/seo.py, .github/workflows/light-photos.yml]
 
 permissions:
   contents: write
@@ -31,13 +33,15 @@ jobs:
       - run: pip install --quiet pillow==11.3.0
       - shell: bash
         run: python3 tools/thumbs.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - shell: bash
+        run: python3 tools/seo.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish new copies
         run: |
-          git add t
+          git add -A t p c sitemap.xml index.html
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Light copies of new product photos"
+          git commit -qm "Update light photos and search pages"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
           # a push made by a workflow does not start a Pages build by itself
