@@ -85,7 +85,7 @@ def page(path, title, desc, image, data, body, kind="website"):
 {ld(data)}
 </head><body><div class="w">
 {body}
-<footer><b>{SHOP}</b><br>📍 {ADDR}<br>📞 <a href="tel:{PHONE}">{PHONE}</a><br>🚚 التوصيل مجاني على كل الطلبات<br><a href="../">كل منتجات المتجر</a></footer>
+<footer><b>{SHOP}</b><br>📍 {ADDR}<br>📞 <a href="tel:{PHONE}">{PHONE}</a><br>🕒 يومياً 3:30 إلى 9 مساءً، والجمعة أيضاً 8 إلى 12 صباحاً<br>🚚 التوصيل مجاني على كل الطلبات<br><a href="../">كل منتجات المتجر</a></footer>
 </div></body></html>
 """
 
