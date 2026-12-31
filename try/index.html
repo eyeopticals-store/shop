@@ -1,0 +1,177 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#23291C">
+<title>جرّب الإطار على وجهك | العين للبصريات</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8EF;--pis:#A8C686;--ol:#3E5230;--ink:#23291C;--line:#E3E8D5;--mut:#6B7560}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,a{font:inherit;color:inherit;border:0;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--pis);outline-offset:2px}
+#st{position:relative;flex:1;min-height:0;background:#23291C;overflow:hidden}
+#st canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#st.ph canvas{object-fit:contain}#st.mi canvas{transform:scaleX(-1)}
+video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+#in{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow:auto}
+#in img{width:min(74vw,330px);display:block}#in h1{font-size:26px;line-height:1.3;margin:0}#in p{margin:0;max-width:34ch;color:var(--mut)}
+.b{display:block;width:min(100%,330px);padding:13px;border-radius:14px;text-align:center;font-size:18px;background:var(--ol);color:var(--bg)}.b.s{background:none;color:var(--ol);border:1.5px solid var(--ol)}
+#er{color:#A3271B!important}
+#ms{position:absolute;z-index:2;inset:calc(64px + env(safe-area-inset-top)) 0 auto;margin:auto;width:max-content;max-width:88%;padding:6px 16px;border-radius:12px;background:rgba(35,41,28,.82);color:#fff;text-align:center;font-size:15px}[hidden]{display:none!important}
+#to{position:absolute;z-index:2;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:10px}#to [data-a=sw]{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px}
+#to button,#bk{width:44px;height:44px;border-radius:50%;background:rgba(251,248,239,.9);display:grid;place-items:center}
+#bk{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top));right:10px}svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pn{padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#nm{padding:0 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}#nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nm span{flex:none;color:var(--ol);font-weight:700}
+#fr{display:flex;gap:8px;overflow-x:auto;padding:2px 16px;scrollbar-width:none}#fr::-webkit-scrollbar{display:none}
+#fr button{flex:none;width:104px;height:62px;border-radius:12px;background:#fff;border:2px solid var(--line);padding:2px}#fr button[aria-pressed=true]{border-color:var(--ol)}#fr img{width:100%;height:100%;object-fit:contain;display:block}
+#ac{display:flex;gap:10px;padding:0 16px}#ac .b{flex:1;width:auto;font-size:17px;padding:11px 6px}
+</style></head><body>
+<div id="st"><canvas id="v"></canvas><canvas id="g"></canvas><video id="vd" playsinline muted autoplay></video>
+ <a id="bk" href="../" aria-label="رجوع للمتجر"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+ <div id="to" hidden>
+  <button data-a="sw" aria-label="تبديل بين الكاميرا والصورة"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5"/></svg></button>
+  <button data-a="big" aria-label="تكبير الإطار"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-a="sml" aria-label="تصغير الإطار"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button data-a="up" aria-label="رفع الإطار"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button data-a="dn" aria-label="إنزال الإطار"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+ <div id="ms" role="status" hidden></div>
+ <div id="in"><img src="frames/gucci-blue.webp" alt=""><h1>جرّب الإطار على وجهك</h1>
+  <p>شغّل الكاميرا وانظر إلى الهاتف كأنه مرآة، ثم بدّل بين الإطارات من الأسفل.</p>
+  <button class="b" id="cam">تشغيل الكاميرا</button><button class="b s" id="pic">استخدام صورة من الهاتف</button>
+  <p id="er" role="alert" hidden></p><p style="font-size:14px">صورتك تبقى في هاتفك ولا تُرسل إلينا. المقاس الظاهر تقريبي، والقياس الدقيق في العيادة.</p></div>
+</div>
+<input id="fl" type="file" accept="image/*" hidden>
+<div id="pn" hidden><div id="nm"><b></b><span></span></div><div id="fr"></div>
+ <div id="ac"><a class="b" id="or">اطلب هذا الإطار</a><button class="b s" id="sv">حفظ الصورة</button></div></div>
+<script type="module">
+// Trial page: glasses try-on. Everything runs on the visitor's phone; no picture leaves it.
+// mm = width of the picture in mm; x = left/right edge of the frame, hy = hinge height, both in mm from the lens centre line; c = temple colour; t = temple thickness.
+const FR=[
+ {"k": "armani-black", "id": "4617b9df-5227-48ce-9362-6d16bbffd775", "n": "جورجيو أرماني مستطيل أسود", "p": 30000, "mm": 161.9, "x": [-68.9, 70.5], "hy": [15.8, 16.6], "c": [14, 20, 23], "t": 6},
+ {"k": "armani-bluegrey", "id": "5b3513bc-f801-4abd-a330-7159afe3eb50", "n": "جورجيو أرماني مستطيل أزرق رمادي", "p": 30000, "mm": 156.6, "x": [-68.1, 71.4], "hy": [15.6, 17.0], "c": [22, 31, 40], "t": 6},
+ {"k": "gucci-blue", "id": "c510e8e5-51d4-4734-b516-9acebf15e839", "n": "غوتشي بانتو أزرق", "p": 30000, "mm": 150.5, "x": [-67.0, 66.9], "hy": [14.1, 12.8], "c": [21, 33, 52], "t": 6},
+ {"k": "swarovski", "id": "c46e434c-4efd-4bb5-a231-e213d25c5309", "n": "سواروفسكي نبيتي", "p": 45000, "mm": 150.2, "x": [-70.7, 71.4], "hy": [19.1, 19.2], "c": [3, 2, 2], "t": 6},
+ {"k": "miumiu", "id": "8cbcc688-148b-4b6e-a03b-878d7d313b92", "n": "ميو ميو أسود", "p": 25000, "mm": 148.1, "x": [-68.2, 71.3], "hy": [12.7, 12.0], "c": [28, 31, 34], "t": 6},
+ {"k": "rayban-7056", "id": "70d8c760-9f2d-40d7-bdf4-644cc1393a43", "n": "ريبان 7056 كحلي شفاف", "p": 25000, "mm": 152.3, "x": [-69.3, 69.9], "hy": [15.0, 13.8], "c": [15, 21, 26], "t": 6},
+ {"k": "olivia", "id": "eb78c43a-b50c-4d97-9a1e-982500d63198", "n": "أوليفيا براون مربع معدني كحلي", "p": 30000, "mm": 146.7, "x": [-68.3, 70.8], "hy": [14.3, 14.2], "c": [10, 22, 34], "t": 3},
+ {"k": "moscot-blue", "id": "e0142adf-4ade-49a4-a52d-964c943c2b38", "n": "موسكوت شمسية مربع أسود، عدسة زرقاء", "p": 15000, "mm": 156.2, "x": [-69.9, 68.9], "hy": [16.2, 16.3], "c": [14, 30, 45], "t": 6},
+ {"k": "moscot-aviator", "id": "621252c4-057c-4d16-b1cc-3c8c9cb88edc", "n": "موسكوت شمسية جسر مزدوج أسود", "p": 15000, "mm": 162.2, "x": [-72.4, 72.9], "hy": [14.9, 15.0], "c": [57, 72, 86], "t": 6},
+ {"k": "moscot-round", "id": "bd1be9bb-80c5-48b3-af52-956b1f991c2b", "n": "موسكوت شمسية دائري بني", "p": 15000, "mm": 155.9, "x": [-69.1, 68.5], "hy": [16.1, 16.3], "c": [109, 62, 53], "t": 6}
+];
+const MPB=window.MP_BASE||'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',MDL=window.MP_MODEL||'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const $=i=>document.getElementById(i),V=$('v'),G=$('g'),vd=$('vd'),st=$('st'),c2=V.getContext('2d');
+let cur=0,adj={s:1,y:0},mode='',LM=null,lmDel='',lmMode='',run=0,photo=null,last=null,ratio=1,P=null,seen=0;
+const say=t=>{$('ms').hidden=!t;$('ms').textContent=t||''};
+const fmt=p=>Number(p).toLocaleString('en-US')+' د.ع';
+
+// ---------- face detection ----------
+let mp=null;
+async function lm(m,del){
+ mp=mp||await import(MPB+'/vision_bundle.mjs');
+ if(LM&&(!del||del===lmDel)){if(lmMode!==m){await LM.setOptions({runningMode:m});lmMode=m}return LM}
+ const fs=await mp.FilesetResolver.forVisionTasks(MPB+'/wasm'),mk=d=>mp.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MDL,delegate:d},runningMode:m,numFaces:1,outputFacialTransformationMatrixes:true});
+ if(LM){LM.close();LM=null}
+ const first=del||'GPU';try{LM=await mk(first);lmDel=first}catch(e){if(first==='CPU')throw e;LM=await mk('CPU');lmDel='CPU'}
+ lmMode=m;return LM}
+
+// ---------- head pose from the landmarks ----------
+const dist=(a,b,W,H)=>Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
+function pose(r,W,H,smooth){
+ const L=r.faceLandmarks&&r.faceLandmarks[0],M=r.facialTransformationMatrixes&&r.facialTransformationMatrixes[0];if(!L||!M)return null;
+ const m=M.data,nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+ // image axes: x right, y DOWN, z toward the viewer
+ let R=[nrm([m[0],-m[1],m[2]]),nrm([m[4],-m[5],m[6]]),nrm([m[8],-m[9],m[10]])];
+ const D=Math.max(120,Math.abs(m[14])*10-50),f=H/2/Math.tan(31.5*Math.PI/180);let k=f/D; // px per mm for an average face
+ // the iris is 11.7 mm wide in nearly everyone: it corrects the average for this face
+ if(L.length>=478&&Math.abs(R[2][0])<.35){const ir=(dist(L[469],L[471],W,H)+dist(L[474],L[476],W,H))/2/Math.sqrt(1-R[2][0]**2),q=Math.min(1.1,Math.max(.9,ir/11.7/k));ratio=smooth&&seen>5?ratio+(q-ratio)*.04:q}
+ k*=ratio;
+ const a=L[168],px=[a.x*W,a.y*H];let ey=0;for(const i of [33,133,362,263]){const e=L[i];ey+=((e.x-a.x)*W*R[1][0]+(e.y-a.y)*H*R[1][1]+(a.z-e.z)*W*R[1][2])/k/4}
+ let n={px,R,k,ey,D};
+ if(smooth&&P){const mv=Math.hypot(px[0]-P.px[0],px[1]-P.px[1])/k,rt=Math.hypot(R[2][0]-P.R[2][0],R[2][1]-P.R[2][1])*60,t=Math.min(1,.3+Math.max(mv/6,rt/8)),mx=(x,y)=>x+(y-x)*t;
+  n={px:px.map((v,i)=>mx(P.px[i],v)),R:R.map((q,i)=>nrm(q.map((v,j)=>mx(P.R[i][j],v)))),k:mx(P.k,k),ey:P.ey+(ey-P.ey)*.15,D:mx(P.D,D)}}
+ n.L=L;P=n;seen++;return n}
+
+// ---------- drawing (WebGL) ----------
+const gl=G.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec2 u;varying vec2 q;uniform vec2 s;void main(){q=u;gl_Position=vec4(p.x/s.x*2.-1.,1.-p.y/s.y*2.,-p.z/400.,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 q;uniform sampler2D t;uniform int m;uniform vec3 c;void main(){if(m==0)gl_FragColor=texture2D(t,q);else if(m==1){float a=texture2D(t,q,3.5).a*.26;gl_FragColor=vec4(0.,0.,0.,a);}else if(m==2){float e=smoothstep(0.,.18,q.y)*smoothstep(1.,.82,q.y),a=1.-smoothstep(.3,.95,q.x);gl_FragColor=vec4(c*(.8+.45*e),1.)*a;}else gl_FragColor=vec4(0.);}'));
+gl.linkProgram(pr);gl.useProgram(pr);
+const U=n=>gl.getUniformLocation(pr,n),uS=U('s'),uM=U('m'),uC=U('c'),bp=gl.createBuffer(),bu=gl.createBuffer(),ap=gl.getAttribLocation(pr,'p'),au=gl.getAttribLocation(pr,'u');
+gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(au);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);
+const tris=(m,p,u)=>{gl.uniform1i(uM,m);gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(p),gl.STREAM_DRAW);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,bu);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(u),gl.STREAM_DRAW);gl.vertexAttribPointer(au,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,p.length/3)};
+function tex(i){const f=FR[i];return f.tx=f.tx||new Promise((ok,no)=>{const im=new Image;im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);f.t=t;ok(t)};
+ im.onerror=()=>{f.tx=null;no(Error('img'))};im.src='frames/'+f.k+'.webp'})}
+let TRI=null;const faceTris=()=>{if(!TRI){const e=mp.FaceLandmarker.FACE_LANDMARKS_TESSELATION;TRI=[];for(let i=0;i+2<e.length;i+=3)TRI.push(e[i].start,e[i+1].start,e[i+2].start)}return TRI};
+function draw(o){
+ gl.viewport(0,0,G.width,G.height);gl.depthMask(true);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const f=FR[cur];if(!o||!f.t)return;const W=G.width,H=G.height,{px,R,k,D,L}=o,S=adj.s;gl.uniform2f(uS,W,H);gl.bindTexture(gl.TEXTURE_2D,f.t);
+ const oy=o.ey-3+adj.y,oz=4,at=(x,y,z,b=0)=>{y+=oy;z+=oz;const X=x*R[0][0]+y*R[1][0]+z*R[2][0],Y=x*R[0][1]+y*R[1][1]+z*R[2][1],Z=x*R[0][2]+y*R[1][2]+z*R[2][2],q=k*D/(D-Z);return[px[0]+X*q,px[1]+Y*q,Z+b]};
+ // the face itself, invisible, hides the parts of the temples behind it
+ const a=L[168],p=[],u=[];for(const i of faceTris()){const l=L[i];p.push(l.x*W,l.y*H,(a.z-l.z)*W/k-2);u.push(0,0)}
+ gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.colorMask(false,false,false,false);tris(3,p,u);gl.colorMask(true,true,true,true);gl.enable(gl.BLEND);gl.depthMask(false);
+ const wrap=x=>-x*x/840,w=f.mm*S,h=w/2,N=20;
+ const front=(dy,dz,b)=>{const p=[],u=[];for(let i=0;i<N;i++){const x0=(i/N-.5)*w,x1=((i+1)/N-.5)*w,A=at(x0,h/2+dy,wrap(x0)+dz,b),B=at(x1,h/2+dy,wrap(x1)+dz,b),C=at(x0,-h/2+dy,wrap(x0)+dz,b),E=at(x1,-h/2+dy,wrap(x1)+dz,b);
+  p.push(...A,...B,...C,...C,...B,...E);const a=i/N,c=(i+1)/N;u.push(a,0,c,0,a,1,a,1,c,0,c,1)}return[p,u]};
+ // soft shadow on the skin
+ gl.disable(gl.DEPTH_TEST);tris(1,...front(-3.5,-8,0));
+ // temples
+ gl.enable(gl.DEPTH_TEST);gl.uniform3f(uC,...f.c.map(v=>v/255));const T=f.t_/2;
+ for(const s of [0,1]){const x=f.x[s]*S,sg=s?1:-1,y=f.hy[s]*S,p=[],u=[],n=8,len=92;for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,X=t=>x-sg*1.2+sg*2.5*Math.sin(t*Math.PI*.7),Z=t=>wrap(x)-t*len,hh=t=>T*(1-.25*t),Y=t=>y-13*t;
+   const A=at(X(a),Y(a)+hh(a),Z(a),3),B=at(X(b),Y(b)+hh(b),Z(b),3),C=at(X(a),Y(a)-hh(a),Z(a),3),E=at(X(b),Y(b)-hh(b),Z(b),3);p.push(...A,...B,...C,...C,...B,...E);u.push(a,0,b,0,a,1,a,1,b,0,b,1)}tris(2,p,u)}
+ tris(0,...front(0,0,14))}
+
+// ---------- camera and photo ----------
+const size=(w,h)=>{for(const c of [V,G])if(c.width!==w||c.height!==h){c.width=w;c.height=h}};
+function stop(){run++;const s=vd.srcObject;if(s)s.getTracks().forEach(t=>t.stop());vd.srcObject=null}
+const intro=t=>{stop();mode='';$('in').hidden=false;$('pn').hidden=$('to').hidden=true;say('');$('er').hidden=!t;$('er').textContent=t||'';busy(false)};
+const busy=b=>{$('cam').disabled=$('pic').disabled=b;$('cam').textContent=b?'جاري التحضير…':'تشغيل الكاميرا'};
+const open=m=>{mode=m;st.className=m==='cam'?'mi':'ph';$('in').hidden=true;$('pn').hidden=$('to').hidden=false;busy(false)};
+async function camera(){
+ busy(true);stop();const id=run;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return intro('الكاميرا لا تعمل داخل هذا التطبيق. افتح الرابط في Safari أو Chrome، أو استخدم صورة من الهاتف.');
+ let s;try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}})}catch(e){
+  return intro(e.name==='NotAllowedError'?'لم يُسمح بالكاميرا. اسمح بها من إعدادات المتصفح ثم أعد المحاولة، أو استخدم صورة من الهاتف.':'تعذر تشغيل الكاميرا. تأكد أنها غير مستخدمة في تطبيق آخر، أو استخدم صورة من الهاتف.')}
+ if(id!==run){s.getTracks().forEach(t=>t.stop());return}
+ vd.srcObject=s;try{await vd.play()}catch(e){}
+ P=null;seen=0;photo=null;open('cam');say('جاري تجهيز المرآة…');let ready=false,t0=0,lost=0,tm=-1,lt=0;
+ Promise.all([lm('VIDEO'),tex(cur)]).then(()=>{ready=true;t0=performance.now()},()=>{if(id===run)intro('تعذر تحميل أداة التجربة. تأكد من الإنترنت ثم أعد المحاولة.')});
+ const step=async()=>{if(id!==run)return;
+  if(vd.readyState>=2&&vd.currentTime!==tm){tm=vd.currentTime;size(vd.videoWidth,vd.videoHeight);let r=null;
+   if(ready){const now=Math.max(lt+1,performance.now());lt=now;try{r=LM.detectForVideo(vd,now)}catch(e){console.warn(e)}}
+   c2.drawImage(vd,0,0,V.width,V.height);last=r&&pose(r,V.width,V.height,true);
+   if(last){lost=0;say('')}else if(ready&&++lost>12){P=null;say('ضع وجهك أمام الكاميرا في مكان مضيء')}
+   draw(last);
+   // some phones cannot run the graphics version: switch to the plain one once
+   if(ready&&!seen&&lmDel==='GPU'&&performance.now()-t0>7000){ready=false;try{await lm('VIDEO','CPU');ready=true}catch(e){intro('تعذر تشغيل التجربة على هذا الهاتف. جرّب استخدام صورة.')}}}
+  if(id===run)requestAnimationFrame(step)};step()}
+async function picture(file){
+ busy(true);stop();const id=run;let im;
+ try{im=new Image;im.src=URL.createObjectURL(file);await im.decode()}catch(e){return intro('تعذر فتح هذه الصورة. اختر صورة أخرى.')}
+ const q=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));photo=document.createElement('canvas');photo.width=Math.round(im.naturalWidth*q);photo.height=Math.round(im.naturalHeight*q);photo.getContext('2d').drawImage(im,0,0,photo.width,photo.height);URL.revokeObjectURL(im.src);
+ let r;try{await lm('IMAGE');await tex(cur);r=LM.detect(photo);if(!(r.faceLandmarks||[]).length&&lmDel==='GPU'){await lm('IMAGE','CPU');r=LM.detect(photo)}}catch(e){console.warn(e);return intro('تعذر تحميل أداة التجربة. تأكد من الإنترنت ثم أعد المحاولة.')}
+ if(id!==run)return;P=null;seen=0;size(photo.width,photo.height);last=pose(r,photo.width,photo.height,false);
+ if(!last)return intro('لم نجد وجهاً واضحاً في الصورة. اختر صورة أمامية للوجه بإضاءة جيدة وبدون نظارة.');
+ open('pic');c2.drawImage(photo,0,0);draw(last);say('')}
+
+// ---------- controls ----------
+const redraw=()=>{if(mode==='pic')draw(last)};
+function list(){$('fr').innerHTML='';FR.forEach((f,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',f.n);b.innerHTML='<img alt="" src="frames/'+f.k+'.webp">';b.onclick=()=>pick(i);$('fr').append(b)});pick(Math.min(cur,FR.length-1))}
+async function pick(i){cur=i;const f=FR[i];[...$('fr').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('nm').children[0].textContent=f.n;$('nm').children[1].textContent=fmt(f.p);$('or').href='../?p='+f.id;
+ const b=$('fr').children[i];$('fr').scrollTo({left:b.offsetLeft-($('fr').clientWidth-b.offsetWidth)/2,behavior:'smooth'});try{await tex(i)}catch(e){say('تعذر تحميل صورة هذا الإطار')}redraw()}
+$('to').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a==='sw')return mode==='cam'?$('fl').click():camera();
+ if(a==='big')adj.s=Math.min(1.25,adj.s+.03);if(a==='sml')adj.s=Math.max(.8,adj.s-.03);if(a==='up')adj.y=Math.min(14,adj.y+1.5);if(a==='dn')adj.y=Math.max(-14,adj.y-1.5);redraw()};
+$('cam').onclick=camera;$('pic').onclick=()=>$('fl').click();$('fl').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)picture(f)};
+$('sv').onclick=async()=>{const c=document.createElement('canvas');c.width=V.width;c.height=V.height;const x=c.getContext('2d');if(mode==='cam'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(V,0,0);x.drawImage(G,0,0);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),f=new File([b],'eye-opticals-'+FR[cur].k+'.jpg',{type:'image/jpeg'});
+ if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9e3)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='cam')intro('')});
+FR.forEach(f=>{f.t_=f.t;f.t=null});list();
+// live names and prices; frames that are sold out or hidden leave the list
+fetch('https://fpqmfeuijjmcdoppyxtx.supabase.co/rest/v1/products?select=id,name,price,hidden&id=in.('+FR.map(f=>f.id)+')',{headers:{apikey:'sb_publishable_taNLLiwO7mG1ReiIEa2pNg_3d0gtAyG'}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ if(!d.length)return;const id=FR[cur].id;for(let i=FR.length-1;i>=0;i--){const q=d.find(x=>x.id===FR[i].id);if(!q||q.hidden)FR.splice(i,1);else{FR[i].p=q.price}}if(!FR.length)return;cur=Math.max(0,FR.findIndex(f=>f.id===id));list()}).catch(()=>{});
+</script></body></html>
